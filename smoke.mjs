@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { createScanner } from './scanner.mjs';
+const element = width => ({ selector: '#button', interactive: true, visible: true, bounds: { width, height: 44 } });
+const scan = createScanner();
+const capture = async width => ({ elements: [element(width)] });
+const { runs } = await scan({ scenarios: [43, 44], capture });
+assert.deepEqual(runs.map(r => r.findings.length), [1, 0]);
+assert.equal((await scan({ scenarios: [43], capture, config: { 'small-touch-target': { enabled: false } } })).runs[0].findings.length, 0);
+assert.equal((await scan({ scenarios: [43], capture: () => { throw Error('offline'); } })).runs[0].status, 'failed');
+console.log('Smoke checks passed');
