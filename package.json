@@ -1,0 +1,7 @@
+{
+  "name": "p04-web-adaptation-scanner",
+  "private": true,
+  "scripts": {
+    "test": "node smoke.mjs"
+  }
+}
