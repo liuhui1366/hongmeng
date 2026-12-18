@@ -1,6 +1,46 @@
 # P04 Web 多屏适配智能检测工具
 
-本仓库包含课程项目的扫描器原型及五人协作计划。新成员先打开[项目任务需求与上手指南](./P04项目任务需求与上手指南.md)，运行模拟按钮练习，再按角色认领第 1 天任务。
+本仓库包含浏览器驱动、扫描器和五人协作计划。当前版本在同一网页的两个视口上检查保存按钮，输出实测矩形、截图和问题记录。以下是 A 的浏览器联调版本，已接入触控检测。其余三条规则、C 的正式报告、D 的独立评估和鸿蒙窗口验证还需联调。
+
+## 五分钟复现
+
+在包含 `package.json` 的仓库根目录打开终端。需要 Node.js 20 或更高版本，Windows 默认使用已安装的 Microsoft Edge。验证环境为 Node.js 20.15.0、Edge 159.0.4402.55。页面是随仓库提供的 [HTML 文件](./fixtures/save.html)，无需启动 Web 服务。
+
+```powershell
+npm ci
+npm test
+npm run scan
+```
+
+用浏览器打开 `artifacts/save/index.html`。也可直接查看仓库内[本次结果](./docs/examples/save/report.json)。两个场景都应为 `ok`。
+
+| 场景 | 实际视口宽度 | 保存按钮 | 触控问题 | 原始采集 | 截图 |
+| --- | ---: | --- | ---: | --- | --- |
+| save-narrow | 599 CSS px | 32 × 44 | 1 | [JSON](./docs/examples/save/captures/save-narrow.json) | [PNG](./docs/examples/save/screenshots/save-narrow.png) |
+| save-wide | 601 CSS px | 48 × 44 | 0 | [JSON](./docs/examples/save/captures/save-wide.json) | [PNG](./docs/examples/save/screenshots/save-wide.png) |
+
+### 进阶复现与交接
+
+- `npm run test:driver` 在真实浏览器验证断点、截图、选择器、命中点、容器裁切、文本度量、等待及故障恢复。原来的 `npm test` 仅验证模拟输入。
+- `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[存档结果](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
+- 自定义运行示例为 `npm run scan -- config/save.json artifacts/trial-01`。使用独立目录保留每轮证据。同名输出会更新，以该轮的 `report.json` 为准。退出码 0 表示完整执行，1 表示一个或多个场景失败或部分失败，2 表示配置、启动或导出出错。
+- Windows 下没有 Edge 时，可先运行 `npx playwright-core install chromium`，在 PowerShell 设置 `$env:P04_BROWSER = "chromium"` 再启动。macOS 或 Linux 默认使用 Playwright Chromium，首次运行前执行相同的安装命令。已安装 Chrome 时也可选 `chrome`。
+
+### 换成自己的页面
+
+复制 [config/save.json](./config/save.json)，用 `defaults` 写共用值，由 `scenarios` 中的同名字段覆盖。每个 `id` 必须唯一。页面 `url` 使用相对仓库根目录的 HTML 路径，或已启动的 HTTP(S) 页面地址。仅扫描你有权测试的页面，发布前检查截图和配置中是否含有私人信息。
+
+| 字段 | 含义 |
+| --- | --- |
+| `viewport.width/height`、`scroll.x/y` | 请求视口和滚动位置，单位 CSS px。采集文件里同名顶层字段为实测值 |
+| `waitFor`、`selectors` | 等待可见的目标与需要采集的候选元素，两者都是 CSS 选择器。可用逗号选择多个候选 |
+| `stableMs`、`timeoutMs` | 目标和候选矩形连续不变的时长，以及从打开场景到取得截图的总时限，单位 ms |
+| `deviceScaleFactor` | 请求设备像素比。PNG 固定使用视口 CSS 像素，滚动后无需再次加上滚动量 |
+| `config["small-touch-target"]` | 用 `enabled` 启停规则，`minSize` 设宽高阈值，单位 CSS px |
+
+若未检出问题，先核对 `status`、规则开关、`captures/<id>.json` 中实际选到的元素和视口。若等待超时，检查 CSS 选择器、网络和动画。若截图错位，核对场景 ID、PNG 尺寸、滚动和页面缩放。批次 JSON、页面快照与相对路径截图可整目录交接，详见 [A 的设计与接口说明](./docs/A-设计与交接.md)。
+
+## 小组计划
 
 | 你想了解什么 | 从哪里开始 |
 | --- | --- |

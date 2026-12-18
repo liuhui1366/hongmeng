@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "small-touch-target": {
+      "enabled": true,
+      "minSize": 44
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#save",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 2,
+        "url": "fixtures/save.html?scroll",
+        "viewport": {
+          "width": 600,
+          "height": 480
+        },
+        "selectors": "#save",
+        "id": "before-scroll"
+      },
+      "timings": {
+        "loadMs": 335,
+        "waitMs": 377,
+        "collectMs": 6,
+        "screenshotMs": 134,
+        "rulesMs": 0,
+        "totalMs": 871
+      },
+      "screenshot": "screenshots/before-scroll.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/before-scroll.json",
+      "viewport": {
+        "width": 600,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 2,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 600,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#missing",
+        "timeoutMs": 1800,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 2,
+        "url": "fixtures/save.html?scroll",
+        "viewport": {
+          "width": 600,
+          "height": 480
+        },
+        "selectors": "#save",
+        "id": "missing-target"
+      },
+      "timings": {
+        "loadMs": 197,
+        "waitMs": 1607,
+        "totalMs": 1817
+      },
+      "status": "failed",
+      "stage": "wait",
+      "error": "Error: missing-target 超过 1800 ms，阶段 wait，等待 #missing，采集 #save"
+    },
+    {
+      "scenario": {
+        "waitFor": "#save",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 100
+        },
+        "deviceScaleFactor": 2,
+        "url": "fixtures/save.html?scroll",
+        "viewport": {
+          "width": 600,
+          "height": 480
+        },
+        "selectors": "#save",
+        "id": "after-scroll"
+      },
+      "timings": {
+        "loadMs": 191,
+        "waitMs": 207,
+        "collectMs": 3,
+        "screenshotMs": 31,
+        "rulesMs": 0,
+        "totalMs": 445
+      },
+      "screenshot": "screenshots/after-scroll.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/after-scroll.json",
+      "viewport": {
+        "width": 600,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 100
+      },
+      "devicePixelRatio": 2,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 600,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#save",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 2,
+        "url": "fixtures/save.html?delay",
+        "viewport": {
+          "width": 600,
+          "height": 480
+        },
+        "selectors": "#save",
+        "id": "delayed"
+      },
+      "timings": {
+        "loadMs": 182,
+        "waitMs": 439,
+        "collectMs": 4,
+        "screenshotMs": 30,
+        "rulesMs": 0,
+        "totalMs": 668
+      },
+      "screenshot": "screenshots/delayed.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/delayed.json",
+      "viewport": {
+        "width": 600,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 2,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 600,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    }
+  ],
+  "timings": {
+    "reportMs": 7,
+    "batchMs": 4526
+  }
+}

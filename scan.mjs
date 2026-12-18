@@ -1,0 +1,38 @@
+import { resolve, basename } from 'node:path';
+import { createScanner, touchRule } from './scanner.mjs';
+import { createCapture, launchBrowser } from './src/driver/browser.mjs';
+import { loadConfig } from './src/scheduler/config.mjs';
+import { writeEvidence } from './src/scheduler/evidence.mjs';
+
+async function main() {
+  const [, , path = 'config/save.json', output = 'artifacts/' + basename(path, '.json')] = process.argv;
+  const options = await loadConfig(path);
+  const plugins = [touchRule];
+  for (const id of Object.keys(options.config)) {
+    if (!plugins.some(rule => rule.id === id)) throw new Error('未注册规则 ' + id);
+  }
+
+  const outputDir = resolve(output);
+  const started = performance.now();
+  const browser = await launchBrowser();
+  try {
+    const scan = createScanner(plugins);
+    const result = await scan({
+      ...options,
+      capture: createCapture(browser, outputDir),
+      report: ({ runs }) => writeEvidence({ runs, config: options.config, outputDir, started })
+    });
+    for (const run of result.runs) {
+      console.log(run.scenario.id, run.status, run.error ?? (run.findings.length + ' 条问题'));
+    }
+    console.log('联调报告', resolve(outputDir, 'index.html'));
+    if (result.runs.some(run => run.status !== 'ok')) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => {
+  console.error('无法运行检测：' + error.message);
+  process.exitCode = 2;
+});

@@ -1,0 +1,137 @@
+{
+  "scenario": {
+    "waitFor": "#save",
+    "timeoutMs": 8000,
+    "stableMs": 180,
+    "scroll": {
+      "x": 0,
+      "y": 100
+    },
+    "deviceScaleFactor": 2,
+    "url": "fixtures/save.html?scroll",
+    "viewport": {
+      "width": 600,
+      "height": 480
+    },
+    "selectors": "#save",
+    "id": "after-scroll"
+  },
+  "viewport": {
+    "width": 600,
+    "height": 480
+  },
+  "scroll": {
+    "x": 0,
+    "y": 100
+  },
+  "devicePixelRatio": 2,
+  "visualViewport": {
+    "width": 600,
+    "height": 480,
+    "offsetLeft": 0,
+    "offsetTop": 0,
+    "scale": 1
+  },
+  "elements": [
+    {
+      "selector": "#save",
+      "interactive": true,
+      "visible": true,
+      "disabled": false,
+      "bounds": {
+        "x": 447,
+        "y": 214.09375,
+        "width": 48,
+        "height": 44
+      },
+      "visibleBounds": {
+        "x": 447,
+        "y": 214.09375,
+        "width": 48,
+        "height": 44
+      },
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3)",
+        "bounds": {
+          "x": 105,
+          "y": 197.09375,
+          "width": 390,
+          "height": 61
+        },
+        "clientWidth": 390,
+        "clientHeight": 60,
+        "scrollWidth": 390,
+        "scrollHeight": 60,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 48,
+        "clientHeight": 44,
+        "scrollWidth": 48,
+        "scrollHeight": 44,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 471,
+          "y": 236.09375,
+          "hitSelector": "#save",
+          "withinTarget": true
+        },
+        {
+          "x": 459,
+          "y": 225.09375,
+          "hitSelector": "#save",
+          "withinTarget": true
+        },
+        {
+          "x": 483,
+          "y": 225.09375,
+          "hitSelector": "#save",
+          "withinTarget": true
+        },
+        {
+          "x": 459,
+          "y": 247.09375,
+          "hitSelector": "#save",
+          "withinTarget": true
+        },
+        {
+          "x": 483,
+          "y": 247.09375,
+          "hitSelector": "#save",
+          "withinTarget": true
+        }
+      ]
+    }
+  ],
+  "screenshot": "screenshots/after-scroll.png",
+  "timings": {
+    "loadMs": 191,
+    "waitMs": 207,
+    "collectMs": 3,
+    "screenshotMs": 31
+  },
+  "image": {
+    "type": "viewport",
+    "origin": "top-left",
+    "unit": "CSS px",
+    "scale": 1,
+    "width": 600,
+    "height": 480
+  },
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "159.0.4402.55",
+    "os": "win32",
+    "node": "v20.15.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "url": "fixtures/save.html",
+    "waitFor": "#save",
+    "selectors": "#save",
+    "timeoutMs": 8000,
+    "stableMs": 180
+  },
+  "config": { "small-touch-target": { "enabled": true, "minSize": 44 } },
+  "scenarios": [
+    { "id": "save-narrow", "viewport": { "width": 599, "height": 480 } },
+    { "id": "save-wide", "viewport": { "width": 601, "height": 480 } }
+  ]
+}

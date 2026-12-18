@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P04 · 编辑便签</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f0f4f7; color: #152e36; font: 15px/1.7 "Microsoft YaHei", sans-serif }
+    main { max-width: 480px; margin: 44px auto; padding: 0 20px }
+    header, footer { display: flex; align-items: center; justify-content: space-between }
+    header { padding-bottom: 14px; font-weight: bold; letter-spacing: 1px }
+    small, time { color: #54707a; font-weight: 400; font-size: 13px }
+    article { border: 1px solid #d5e0e4; border-radius: 14px; padding: 24px; background: white }
+    h1 { font-size: 23px; margin: 0 0 8px }
+    p { margin: 0 0 28px; color: #415761 }
+    footer { border-top: 1px solid #e1e8ec; padding-top: 16px }
+    #save { width: 32px; height: 44px; padding: 0; border: none; border-radius: 8px; color: white; background: #006c60; font-size: 16px }
+    @media (min-width: 600px) { #save { width: 48px } }
+    body.scrollable { min-height: 1400px; padding-top: 88px }
+  </style>
+</head>
+<body>
+  <main>
+    <header>随手记 <small>我的便签</small></header>
+    <article>
+      <h1>多屏适配检查</h1>
+      <p>在不同窗口宽度下检查保存按钮，确保手指能够准确点击。</p>
+      <footer><small id="status">修改尚未保存</small><button id="save" aria-label="保存">存</button></footer>
+    </article>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (query.has('scroll')) document.body.classList.add('scrollable');
+    const save = document.querySelector('#save');
+    save.onclick = () => { document.querySelector('#status').textContent = '已保存'; };
+    if (query.has('delay')) {
+      save.remove();
+      setTimeout(() => {
+        save.style.transform = 'translateX(-40px)';
+        document.querySelector('footer').append(save);
+        setTimeout(() => { save.style.transform = ''; }, 80);
+      }, 150);
+    }
+  </script>
+</body>
+</html>

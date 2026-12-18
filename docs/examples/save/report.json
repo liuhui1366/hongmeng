@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "small-touch-target": {
+      "enabled": true,
+      "minSize": 44
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#save",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "fixtures/save.html",
+        "selectors": "#save",
+        "id": "save-narrow",
+        "viewport": {
+          "width": 599,
+          "height": 480
+        }
+      },
+      "timings": {
+        "loadMs": 380,
+        "waitMs": 497,
+        "collectMs": 6,
+        "screenshotMs": 150,
+        "rulesMs": 0,
+        "totalMs": 1053
+      },
+      "screenshot": "screenshots/save-narrow.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#save",
+          "bounds": {
+            "x": 462.5,
+            "y": 226.09375,
+            "width": 32,
+            "height": 44
+          },
+          "measured": {
+            "width": 32,
+            "height": 44
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "reason": "触控区域宽度或高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/save-narrow.json",
+      "viewport": {
+        "width": 599,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 599,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#save",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "fixtures/save.html",
+        "selectors": "#save",
+        "id": "save-wide",
+        "viewport": {
+          "width": 601,
+          "height": 480
+        }
+      },
+      "timings": {
+        "loadMs": 199,
+        "waitMs": 208,
+        "collectMs": 4,
+        "screenshotMs": 31,
+        "rulesMs": 0,
+        "totalMs": 457
+      },
+      "screenshot": "screenshots/save-wide.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/save-wide.json",
+      "viewport": {
+        "width": 601,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 601,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    }
+  ],
+  "timings": {
+    "reportMs": 6,
+    "batchMs": 2129
+  }
+}
