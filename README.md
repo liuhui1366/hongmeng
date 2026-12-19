@@ -1,6 +1,6 @@
 # P04 Web 多屏适配智能检测工具
 
-本仓库包含浏览器驱动、扫描器和五人协作计划。当前版本在同一网页的两个视口上检查保存按钮，输出实测矩形、截图和问题记录。已接入触控目标过小与布局溢出检测。非预期遮挡、非预期文字截断、C 的正式报告、D 的独立评估和鸿蒙窗口验证还需联调。
+本仓库包含浏览器驱动、扫描器和五人协作计划。当前版本在同一网页的两个视口上检查保存按钮，输出实测矩形、截图和问题记录。已接入触控目标过小、布局溢出检测，以及 C 的文字截断规则 v0 与正式报告（HTML/JSON）。非预期遮挡、D 的独立评估和鸿蒙窗口验证还需联调。
 
 ## 五分钟复现
 
@@ -14,6 +14,8 @@ npm run scan
 
 用浏览器打开 `artifacts/save/index.html`。也可直接查看仓库内[本次结果](./docs/examples/save/report.json)。两个场景都应为 `ok`。
 
+C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts/text/index.html`。预期 `#truncate`、`#cut` 两条 error，`#ellipsis` 与 `#clamp` 为设计允许的 info，`#scroll` 不报。规则边界与报告字段见 [C 的设计与交接](./docs/C-设计与交接.md)。
+
 | 场景 | 实际视口宽度 | 保存按钮 | 触控问题 | 原始采集 | 截图 |
 | --- | ---: | --- | ---: | --- | --- |
 | save-narrow | 599 CSS px | 32 × 44 | 1 | [JSON](./docs/examples/save/captures/save-narrow.json) | [PNG](./docs/examples/save/screenshots/save-narrow.png) |
@@ -22,7 +24,7 @@ npm run scan
 ### 进阶复现与交接
 
 - `npm run test:driver` 在真实浏览器验证断点、截图、选择器、命中点、容器裁切、文本度量、等待及故障恢复。原来的 `npm test` 仅验证模拟输入。
-- `npm run test:rules` 验证插件注册、启停、单规则错误隔离和 `layout-overflow` 规则；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md)。
+- `npm run test:rules` 验证插件注册、启停、单规则错误隔离、`layout-overflow`，以及 C 的触控/文字规则与报告；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md) 与 [C 的设计与交接](./docs/C-设计与交接.md)。
 - `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[存档结果](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
 - 自定义运行示例为 `npm run scan -- config/save.json artifacts/trial-01`。使用独立目录保留每轮证据。同名输出会更新，以该轮的 `report.json` 为准。退出码 0 表示完整执行，1 表示一个或多个场景失败或部分失败，2 表示配置、启动或导出出错。
 - Windows 下没有 Edge 时，可先运行 `npx playwright-core install chromium`，在 PowerShell 设置 `$env:P04_BROWSER = "chromium"` 再启动。macOS 或 Linux 默认使用 Playwright Chromium，首次运行前执行相同的安装命令。已安装 Chrome 时也可选 `chrome`。
@@ -39,6 +41,7 @@ npm run scan
 | `deviceScaleFactor` | 请求设备像素比。PNG 固定使用视口 CSS 像素，滚动后无需再次加上滚动量 |
 | `config["small-touch-target"]` | 用 `enabled` 启停规则，`minSize` 设宽高阈值，单位 CSS px |
 | `config["layout-overflow"]` | 用 `enabled` 启停规则，`tolerance` 设容差（CSS px，默认 0）；按直接父容器四边判溢出，可滚动轴按约定不报 |
+| `config["unexpected-text-truncation"]` | 用 `enabled` 启停规则，`tolerance` 设溢出容差（CSS px，默认 1），`includeInfo` 默认 true：设计允许的省略（ellipsis/line-clamp）输出 info 并折叠显示 |
 
 若未检出问题，先核对 `status`、规则开关、`captures/<id>.json` 中实际选到的元素和视口。若等待超时，检查 CSS 选择器、网络和动画。若截图错位，核对场景 ID、PNG 尺寸、滚动和页面缩放。批次 JSON、页面快照与相对路径截图可整目录交接，详见 [A 的设计与接口说明](./docs/A-设计与交接.md)。
 
@@ -51,6 +54,7 @@ npm run scan
 | 今天交给谁、哪天联调 | [一周分工表](./P04项目分工方案.md) |
 | 采用什么接口、怎样评估、如何提交 | [详细分工计划书](./P04详细分工计划书.md) |
 | 插件怎样注册、如何隔离单规则错误、溢出怎么判 | [B 的插件与布局规则](./docs/B-插件与布局规则.md) |
+| 触控/文字规则与正式报告接口 | [C 的设计与交接](./docs/C-设计与交接.md) |
 
 ## 开发目录
 
@@ -65,7 +69,7 @@ npm run scan
 
 ## 原型的运行方式与接口
 
-在项目根目录运行 `npm test` 或 `node smoke.mjs` 验证核心流程。测试使用模拟采集数据。根入口 `scanner.mjs` 导出 `createScanner`、`touchRule` 和 `overflowRule`，默认启用触控检测与布局溢出。遮挡和文字截断两个规则文件已预留，待实现后注册。
+在项目根目录运行 `npm test` 或 `node smoke.mjs` 验证核心流程。测试使用模拟采集数据。根入口 `scanner.mjs` 导出 `createScanner`、`touchRule` 和 `overflowRule`，默认启用触控检测与布局溢出；正式入口 `scan.mjs` 另外注册 C 的文字截断规则 `textRule`。遮挡规则 `overlap.mjs` 待实现后注册。
 
 驱动接入 createScanner 返回函数的 capture(scenario)，返回 elements 和可选 screenshot。元素提供 selector、interactive、visible、可选 disabled 以及 bounds（CSS 像素的视口坐标和尺寸）。报告接入 report({ runs })，每条运行记录包含 scenario、status，以及 findings 或 error。
 

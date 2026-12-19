@@ -1,13 +1,14 @@
 import { resolve, basename } from 'node:path';
 import { createScanner, touchRule, overflowRule } from './scanner.mjs';
+import { textRule } from './src/rules/text.mjs';
 import { createCapture, launchBrowser } from './src/driver/browser.mjs';
 import { loadConfig } from './src/scheduler/config.mjs';
-import { writeEvidence } from './src/scheduler/evidence.mjs';
+import { writeReport } from './src/report/report.mjs';
 
 async function main() {
   const [, , path = 'config/save.json', output = 'artifacts/' + basename(path, '.json')] = process.argv;
   const options = await loadConfig(path);
-  const plugins = [touchRule, overflowRule];
+  const plugins = [touchRule, overflowRule, textRule];
   for (const id of Object.keys(options.config)) {
     if (!plugins.some(rule => rule.id === id)) throw new Error('未注册规则 ' + id);
   }
@@ -20,12 +21,16 @@ async function main() {
     const result = await scan({
       ...options,
       capture: createCapture(browser, outputDir),
-      report: ({ runs }) => writeEvidence({ runs, config: options.config, outputDir, started })
+      report: ({ runs }) => writeReport({ runs, config: options.config, outputDir, started })
     });
     for (const run of result.runs) {
-      console.log(run.scenario.id, run.status, run.error ?? (run.findings.length + ' 条问题'));
+      const findings = run.findings ?? [];
+      const issues = findings.filter(finding => finding.level !== 'info').length;
+      const infos = findings.length - issues;
+      console.log(run.scenario.id, run.status,
+        run.error ?? `${issues} 条问题${infos ? `（${infos} 条设计允许信息）` : ''}`);
     }
-    console.log('联调报告', resolve(outputDir, 'index.html'));
+    console.log('报告', resolve(outputDir, 'index.html'));
     if (result.runs.some(run => run.status !== 'ok')) process.exitCode = 1;
   } finally {
     await browser.close();
