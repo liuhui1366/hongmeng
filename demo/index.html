@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多屏适配样例 · P04</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #162e32;
+      background: #f3f6f5;
+      font: 15px/1.5 "Microsoft YaHei", system-ui, sans-serif;
+    }
+    button { font: inherit; border: 0; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #df942b; outline-offset: 3px; }
+    header { background: #133e40; color: white; }
+    .wrap { width: min(1120px, 94%); margin: auto; }
+    header .wrap, .toolbar, .brand, h2, nav {
+      display: flex;
+      align-items: center;
+    }
+    header .wrap, .toolbar { justify-content: space-between; }
+    header .wrap { height: 66px; }
+    .brand { gap: 12px; font-weight: 700; }
+    .mark {
+      width: 29px;
+      height: 21px;
+      border: 2px solid #aaf0cb;
+      border-radius: 4px;
+      position: relative;
+    }
+    .mark::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 9px;
+      height: 15px;
+      background: #133e40;
+      border: 2px solid #aaf0cb;
+      border-radius: 3px;
+    }
+    #viewport { font: 14px monospace; color: #c4ece1; }
+    .toolbar { gap: 14px; flex-wrap: wrap; margin: 32px 0 24px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(26px, 3vw, 34px); }
+    .toolbar p, section > p { color: #536b6e; margin-top: 5px; }
+    nav { padding: 4px; background: #e2eae7; border-radius: 13px; }
+    nav button {
+      padding: 0 18px;
+      height: 44px;
+      color: #365658;
+      background: transparent;
+      border-radius: 10px;
+    }
+    nav button[aria-pressed=true] {
+      background: white;
+      color: #126355;
+      font-weight: 700;
+      box-shadow: 0 1px 5px #14363120;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+    section {
+      padding: 22px;
+      background: white;
+      border: 1px solid #dce6e2;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px #16393705;
+    }
+    h2 { gap: 10px; font-size: 20px; }
+    h2 span {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: #e3f3ef;
+      color: #126959;
+      border-radius: 10px;
+      font: bold 21px Georgia, serif;
+    }
+    section > p { font-size: 14px; }
+    .pair { display: flex; gap: 12px; margin-top: 18px; }
+    article {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background: #f6f8f8;
+      border-radius: 13px;
+    }
+    .label { font-size: 13px; font-weight: bold; color: #087359; }
+    .label::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 6px 2px 0;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .defect .label { color: #b43e27; }
+    .stage { height: 100px; display: grid; place-items: center; }
+    output { display: block; font-size: 13px; color: #40595e; text-align: center; font-variant-numeric: tabular-nums; }
+    .frame {
+      width: calc(100% - 38px);
+      max-width: 180px;
+      position: relative;
+    }
+    .scene {
+      height: 58px;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 72% 30%, #ffe196 0 9px, transparent 10px),
+        linear-gradient(155deg, transparent 58%, #287369 59%),
+        linear-gradient(32deg, #489987 45%, transparent 46%),
+        linear-gradient(156deg, transparent 57%, #74b9a5 58%), #c9e8ea;
+    }
+    #overflow-defect { width: calc(100% + 24px); }
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: -5px 0 -5px -5px;
+      border: 2px dashed #164f48;
+    }
+    .defect .frame::after { border-right-color: #d4472b; }
+    .ticket, .star {
+      background: #126e61;
+      color: white;
+      font-weight: bold;
+      border-radius: 11px;
+    }
+    .ticket { width: 100%; height: 48px; font-size: 14px; }
+    .ticket:hover, .star:hover { background: #0c534a; }
+    .ticket-box { width: min(100%, 142px); position: relative; }
+    #cover {
+      position: absolute;
+      inset: 0;
+      border-radius: 11px;
+      background: repeating-linear-gradient(-45deg, #91331d99 0 7px, #ec84658c 7px 14px);
+      border: 2px solid #ba462c;
+      cursor: not-allowed;
+    }
+    .star {
+      display: grid;
+      place-items: center;
+      padding: 0;
+      width: 48px;
+      height: 48px;
+      font: 22px/1 Arial, sans-serif;
+    }
+    .star[aria-pressed=true] { color: #ffe193; }
+    #touch-defect { width: 32px; height: 32px; border-radius: 8px; }
+    .guide { width: 44px; height: 44px; border: 1px dashed #708987; pointer-events: none; }
+    .target-area { display: grid; place-items: center; width: 60px; height: 60px; }
+    .target-area > * { grid-area: 1 / 1; }
+    .copy { width: min(100%, 180px); font-size: 14px; line-height: 24px; }
+    #text-defect { height: 34px; overflow: hidden; }
+    @media (max-width: 950px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .toolbar { margin: 20px 0 16px; }
+      section { padding: 16px; }
+      .stage { height: 88px; }
+    }
+    @media (max-width: 520px) {
+      header .wrap { height: 54px; }
+      .brand, .toolbar p, section > p { font-size: 13px; }
+      #viewport { font-size: 12px; }
+      nav { width: 100%; }
+      nav button { flex: 1; padding: 0 4px; font-size: 14px; }
+      article { padding: 9px; }
+      .pair { gap: 8px; margin-top: 12px; }
+      h2 { font-size: 18px; }
+      output { font-size: 12px; }
+    }
+    @media (max-width: 349px) {
+      .pair { flex-direction: column; }
+      .brand { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>P04 多屏适配实验室</div>
+      <span id="viewport"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <div>
+        <h1>多屏适配样例</h1>
+        <p>调整窗口宽度观察实测值，点击票券和星标体验操作差异。</p>
+      </div>
+      <nav aria-label="显示样例">
+        <button data-mode="all">全部对照</button>
+        <button data-mode="normal">仅正常</button>
+        <button data-mode="defect">仅异常</button>
+      </nav>
+    </div>
+    <div class="grid">
+      <section>
+        <h2><span aria-hidden="true">↔</span>布局溢出</h2>
+        <p>虚线标出容器边界，观察图片右侧是否越界。</p>
+        <div class="pair">
+          <article class="normal">
+            <div class="label">正常</div>
+            <div class="stage"><div class="frame"><div class="scene" data-sample id="overflow-normal"></div></div></div>
+            <output></output>
+          </article>
+          <article class="defect">
+            <div class="label">异常</div>
+            <div class="stage"><div class="frame"><div class="scene" data-sample id="overflow-defect"></div></div></div>
+            <output></output>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">◫</span>元素遮挡</h2>
+        <p>点击领取票券，条纹覆盖层会拦截点击。</p>
+        <div class="pair">
+          <article class="normal">
+            <div class="label">正常</div>
+            <div class="stage"><div class="ticket-box">
+              <button class="ticket" data-sample id="overlap-normal">领取票券</button>
+            </div></div>
+            <output></output>
+          </article>
+          <article class="defect">
+            <div class="label">异常</div>
+            <div class="stage"><div class="ticket-box">
+              <button class="ticket" data-sample id="overlap-defect">领取票券</button>
+              <div id="cover"></div>
+            </div></div>
+            <output></output>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">◎</span>触控目标过小</h2>
+        <p>点击星标切换收藏。虚线框为 44 × 44 CSS px。</p>
+        <div class="pair">
+          <article class="normal">
+            <div class="label">正常</div>
+            <div class="stage"><div class="target-area">
+              <button class="star" aria-label="收藏大按钮" aria-pressed="false" data-sample id="touch-normal">☆</button>
+              <div class="guide"></div>
+            </div></div>
+            <output></output>
+          </article>
+          <article class="defect">
+            <div class="label">异常</div>
+            <div class="stage"><div class="target-area">
+              <button class="star" aria-label="收藏小按钮" aria-pressed="false" data-sample id="touch-defect">☆</button>
+              <div class="guide"></div>
+            </div></div>
+            <output></output>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">T</span>文字截断</h2>
+        <p>两段通知内容相同，观察第二行的入场信息是否完整。</p>
+        <div class="pair">
+          <article class="normal">
+            <div class="label">正常</div>
+            <div class="stage">
+              <p class="copy" data-sample id="text-normal">周六开放日<br>请凭票从东门入场。</p>
+            </div>
+            <output></output>
+          </article>
+          <article class="defect">
+            <div class="label">异常</div>
+            <div class="stage">
+              <p class="copy" data-sample id="text-defect">周六开放日<br>请凭票从东门入场。</p>
+            </div>
+            <output></output>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    function measure() {
+      document.querySelector('#viewport').textContent = innerWidth + ' × ' + innerHeight + ' px';
+      for (const article of document.querySelectorAll('article:not([hidden])')) {
+        const target = article.querySelector('[data-sample]');
+        const box = target.getBoundingClientRect();
+        const output = article.querySelector('output');
+        if (target.classList.contains('scene')) {
+          const delta = box.right - target.parentElement.getBoundingClientRect().right;
+          output.textContent = '右侧越界 ' + Math.round(delta) + ' px';
+        } else if (target.classList.contains('ticket')) {
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          output.textContent = !hit ? '滚动至按钮查看' : target.contains(hit) ? '中心命中按钮' : '中心被遮挡';
+        } else if (target.classList.contains('star')) {
+          output.textContent = box.width + ' × ' + box.height + ' px';
+        } else {
+          output.textContent = '裁切高度 ' + (target.scrollHeight - target.clientHeight) + ' px';
+        }
+      }
+    }
+
+    const modes = document.querySelectorAll('[data-mode]');
+    function show(mode) {
+      for (const button of modes) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+      for (const article of document.querySelectorAll('article')) {
+        article.hidden = mode !== 'all' && !article.classList.contains(mode);
+      }
+      measure();
+    }
+    for (const button of modes) button.onclick = () => show(button.dataset.mode);
+    for (const button of document.querySelectorAll('.ticket')) {
+      button.onclick = () => {
+        button.textContent = button.textContent === '领取票券' ? '已领取' : '领取票券';
+      };
+    }
+    for (const button of document.querySelectorAll('.star')) {
+      button.onclick = () => {
+        const selected = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', selected);
+        button.textContent = selected ? '★' : '☆';
+      };
+    }
+    const initial = new URLSearchParams(location.search).get('mode');
+    show(['normal', 'defect'].includes(initial) ? initial : 'all');
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, { passive: true });
+  </script>
+</body>
+</html>
