@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "layout-overflow": {
+      "enabled": true,
+      "tolerance": 0
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#overflow-card",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "fixtures/layout-overflow-defect.html",
+        "viewport": {
+          "width": 320,
+          "height": 480
+        },
+        "selectors": "#layout-overflow-container, #overflow-card",
+        "id": "overflow-defect"
+      },
+      "timings": {
+        "loadMs": 326,
+        "waitMs": 203,
+        "collectMs": 8,
+        "screenshotMs": 32,
+        "rulesMs": 1,
+        "totalMs": 593
+      },
+      "screenshot": "screenshots/overflow-defect.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#overflow-card",
+          "bounds": {
+            "x": 0,
+            "y": 122.1875,
+            "width": 344,
+            "height": 84.6875
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": "#layout-overflow-container",
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 320,
+                "height": 230.875
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 24,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 24
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 24 CSS px；超过容器 #layout-overflow-container 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/overflow-defect.json",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 320,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v24.22.3"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#overflow-card",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "fixtures/layout-overflow-defect.html?fit",
+        "viewport": {
+          "width": 320,
+          "height": 480
+        },
+        "selectors": "#layout-overflow-container, #overflow-card",
+        "id": "overflow-fit"
+      },
+      "timings": {
+        "loadMs": 229,
+        "waitMs": 193,
+        "collectMs": 5,
+        "screenshotMs": 40,
+        "rulesMs": 0,
+        "totalMs": 484
+      },
+      "screenshot": "screenshots/overflow-fit.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/overflow-fit.json",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 320,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v24.22.3"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#layout-overflow-scroll",
+        "timeoutMs": 8000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "fixtures/layout-overflow-scroll.html",
+        "viewport": {
+          "width": 320,
+          "height": 480
+        },
+        "selectors": "#layout-overflow-container, #layout-overflow-scroll, #overflow-list, .tile",
+        "id": "overflow-scroll"
+      },
+      "timings": {
+        "loadMs": 240,
+        "waitMs": 206,
+        "collectMs": 10,
+        "screenshotMs": 32,
+        "rulesMs": 0,
+        "totalMs": 507
+      },
+      "screenshot": "screenshots/overflow-scroll.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/overflow-scroll.json",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 320,
+        "height": 480
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.55",
+        "os": "win32",
+        "node": "v24.22.3"
+      }
+    }
+  ],
+  "timings": {
+    "reportMs": 9,
+    "batchMs": 2089
+  }
+}

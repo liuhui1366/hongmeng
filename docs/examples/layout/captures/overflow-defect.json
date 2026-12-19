@@ -1,0 +1,215 @@
+{
+  "scenario": {
+    "waitFor": "#overflow-card",
+    "timeoutMs": 8000,
+    "stableMs": 180,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "deviceScaleFactor": 1,
+    "url": "fixtures/layout-overflow-defect.html",
+    "viewport": {
+      "width": 320,
+      "height": 480
+    },
+    "selectors": "#layout-overflow-container, #overflow-card",
+    "id": "overflow-defect"
+  },
+  "viewport": {
+    "width": 320,
+    "height": 480
+  },
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "devicePixelRatio": 1,
+  "visualViewport": {
+    "width": 320,
+    "height": 480,
+    "offsetLeft": 0,
+    "offsetTop": 0,
+    "scale": 1
+  },
+  "elements": [
+    {
+      "selector": "#layout-overflow-container",
+      "interactive": false,
+      "visible": true,
+      "disabled": false,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 230.875
+      },
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 230.875
+      },
+      "container": {
+        "selector": ":root > :nth-child(2)",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 230.875
+        },
+        "clientWidth": 320,
+        "clientHeight": 231,
+        "scrollWidth": 344,
+        "scrollHeight": 231,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 320,
+        "clientHeight": 231,
+        "scrollWidth": 344,
+        "scrollHeight": 231,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 160,
+          "y": 115.4375,
+          "hitSelector": "#layout-overflow-container",
+          "withinTarget": true
+        },
+        {
+          "x": 80,
+          "y": 57.71875,
+          "hitSelector": "#layout-overflow-container",
+          "withinTarget": true
+        },
+        {
+          "x": 240,
+          "y": 57.71875,
+          "hitSelector": "#layout-overflow-container",
+          "withinTarget": true
+        },
+        {
+          "x": 80,
+          "y": 173.15625,
+          "hitSelector": "#overflow-card > :nth-child(2)",
+          "withinTarget": true
+        },
+        {
+          "x": 240,
+          "y": 173.15625,
+          "hitSelector": "#overflow-card > :nth-child(2)",
+          "withinTarget": true
+        }
+      ]
+    },
+    {
+      "selector": "#overflow-card",
+      "interactive": false,
+      "visible": true,
+      "disabled": false,
+      "bounds": {
+        "x": 0,
+        "y": 122.1875,
+        "width": 344,
+        "height": 84.6875
+      },
+      "visibleBounds": {
+        "x": 0,
+        "y": 122.1875,
+        "width": 320,
+        "height": 84.6875
+      },
+      "container": {
+        "selector": "#layout-overflow-container",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 230.875
+        },
+        "clientWidth": 320,
+        "clientHeight": 231,
+        "scrollWidth": 344,
+        "scrollHeight": 231,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 344,
+        "clientHeight": 85,
+        "scrollWidth": 344,
+        "scrollHeight": 85,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 160,
+          "y": 164.53125,
+          "hitSelector": "#overflow-card",
+          "withinTarget": true
+        },
+        {
+          "x": 80,
+          "y": 143.359375,
+          "hitSelector": "#overflow-card > :nth-child(1)",
+          "withinTarget": true
+        },
+        {
+          "x": 240,
+          "y": 143.359375,
+          "hitSelector": "#overflow-card > :nth-child(1)",
+          "withinTarget": true
+        },
+        {
+          "x": 80,
+          "y": 185.703125,
+          "hitSelector": "#overflow-card > :nth-child(2)",
+          "withinTarget": true
+        },
+        {
+          "x": 240,
+          "y": 185.703125,
+          "hitSelector": "#overflow-card > :nth-child(2)",
+          "withinTarget": true
+        }
+      ]
+    }
+  ],
+  "screenshot": "screenshots/overflow-defect.png",
+  "timings": {
+    "loadMs": 326,
+    "waitMs": 203,
+    "collectMs": 8,
+    "screenshotMs": 32
+  },
+  "image": {
+    "type": "viewport",
+    "origin": "top-left",
+    "unit": "CSS px",
+    "scale": 1,
+    "width": 320,
+    "height": 480
+  },
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "159.0.4402.55",
+    "os": "win32",
+    "node": "v24.22.3"
+  }
+}

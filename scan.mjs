@@ -1,5 +1,5 @@
 import { resolve, basename } from 'node:path';
-import { createScanner, touchRule } from './scanner.mjs';
+import { createScanner, touchRule, overflowRule } from './scanner.mjs';
 import { createCapture, launchBrowser } from './src/driver/browser.mjs';
 import { loadConfig } from './src/scheduler/config.mjs';
 import { writeEvidence } from './src/scheduler/evidence.mjs';
@@ -7,7 +7,7 @@ import { writeEvidence } from './src/scheduler/evidence.mjs';
 async function main() {
   const [, , path = 'config/save.json', output = 'artifacts/' + basename(path, '.json')] = process.argv;
   const options = await loadConfig(path);
-  const plugins = [touchRule];
+  const plugins = [touchRule, overflowRule];
   for (const id of Object.keys(options.config)) {
     if (!plugins.some(rule => rule.id === id)) throw new Error('未注册规则 ' + id);
   }
