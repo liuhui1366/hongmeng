@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P04 · 布局溢出样例（缺陷）</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f0f4f7; color: #152e36; font: 15px/1.7 "Microsoft YaHei", sans-serif }
+    main { width: 320px; margin: 0 auto; padding: 20px 0 24px; background: white }
+    h1 { margin: 0 16px 8px; font-size: 20px }
+    p { margin: 0 16px 16px; color: #54707a; font-size: 13px }
+    #overflow-card { width: 344px; padding: 16px; border-radius: 10px; background: #006c60; color: white }
+    #overflow-card.fit { width: 320px }
+    #overflow-card strong { display: block; font-size: 16px }
+  </style>
+</head>
+<body>
+  <main id="layout-overflow-container">
+    <h1>订单卡片</h1>
+    <p>窄屏下卡片仍固定为 344 CSS px，父容器宽 320 CSS px。</p>
+    <section id="overflow-card">
+      <strong>今日待办</strong>
+      <span>卡片右边缘越过容器右边缘 24 CSS px。</span>
+    </section>
+  </main>
+  <script>
+    // ?fit 把卡片宽度改为 320，用于验证“右边缘对齐后报警消失”。
+    if (new URLSearchParams(location.search).has('fit')) {
+      document.getElementById('overflow-card').classList.add('fit');
+    }
+  </script>
+</body>
+</html>

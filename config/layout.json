@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "url": "fixtures/layout-overflow-defect.html",
+    "viewport": { "width": 320, "height": 480 },
+    "waitFor": "#overflow-card",
+    "selectors": "#layout-overflow-container, #overflow-card",
+    "timeoutMs": 8000,
+    "stableMs": 180
+  },
+  "config": { "layout-overflow": { "enabled": true, "tolerance": 0 } },
+  "scenarios": [
+    { "id": "overflow-defect" },
+    { "id": "overflow-fit", "url": "fixtures/layout-overflow-defect.html?fit" },
+    {
+      "id": "overflow-scroll",
+      "url": "fixtures/layout-overflow-scroll.html",
+      "waitFor": "#layout-overflow-scroll",
+      "selectors": "#layout-overflow-container, #layout-overflow-scroll, #overflow-list, .tile"
+    }
+  ]
+}

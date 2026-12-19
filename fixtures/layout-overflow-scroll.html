@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P04 · 布局溢出样例（允许横向滚动）</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f0f4f7; color: #152e36; font: 15px/1.7 "Microsoft YaHei", sans-serif }
+    main { width: 320px; margin: 0 auto; padding: 20px 0 24px; background: white; overflow: hidden }
+    h1 { margin: 0 16px 8px; font-size: 20px }
+    p { margin: 0 16px 16px; color: #54707a; font-size: 13px }
+    #layout-overflow-scroll { overflow-x: auto; overflow-y: hidden; width: 320px }
+    #overflow-list { display: flex; gap: 12px; width: max-content; margin: 0; padding: 0 16px; list-style: none }
+    .tile { width: 120px; flex: none; height: 72px; border-radius: 10px; background: #dbece9; padding: 12px; color: #00685e }
+  </style>
+</head>
+<body>
+  <main id="layout-overflow-container">
+    <h1>横向列表</h1>
+    <p>列表在自己的滚动容器内横向滚动，超出部分属于设计允许，不应报溢出。</p>
+    <div id="layout-overflow-scroll">
+      <ul id="overflow-list">
+        <li class="tile">收件箱</li>
+        <li class="tile">待处理</li>
+        <li class="tile">已完成</li>
+        <li class="tile">已归档</li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    // 滚到中间，验证滚动位置造成的负坐标不会被误报成左侧越界。
+    document.getElementById('layout-overflow-scroll').scrollLeft = 120;
+  </script>
+</body>
+</html>

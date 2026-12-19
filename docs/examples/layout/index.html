@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>P04 · 浏览器联调</title>
+  <style>
+  *{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:4vw;background:#f6f8fa;color:#173641;font:15px/1.6 system-ui,sans-serif}
+  h1{font-size:26px;margin:0}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+  article{background:white;border:1px solid #dae3e8;padding:20px;border-radius:12px;overflow-wrap:anywhere}
+  header{display:flex;justify-content:space-between;gap:8px}strong{font-size:18px}p{color:#4a6067}
+  img{display:block;width:100%;margin-bottom:12px}a,.ok{color:#00685e}a{text-underline-offset:3px}
+  .warn{color:#8d4600}.fail{color:#a32229}ul{padding-left:20px}li{margin-top:8px}
+  </style><h1>多屏适配检查 · 浏览器联调</h1>
+  <p>已完整执行 3 / 3 个场景 · 触控目标尺寸检测 · <a href="report.json">批次 JSON</a></p>
+  <main><article>
+    <header><strong>overflow-defect</strong><span class="warn">1 条问题</span></header>
+    <p>实际视口 320 × 480 CSS px · 593 ms</p>
+    <a href="screenshots/overflow-defect.png"><img src="screenshots/overflow-defect.png" alt="overflow-defect 视口截图"></a>
+    <a href="captures/overflow-defect.json">采集 JSON</a>　<a href="screenshots/overflow-defect.png">原始截图</a>
+    <ul><li><b>#overflow-card</b> · layout-overflow<br>
+      右侧溢出 24 CSS px；超过容器 #layout-overflow-container 的边界（容差 0 CSS px） · 344 × 84.6875 CSS px
+       · 阈值 0</li></ul>
+
+
+  </article>
+<article>
+    <header><strong>overflow-fit</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 320 × 480 CSS px · 484 ms</p>
+    <a href="screenshots/overflow-fit.png"><img src="screenshots/overflow-fit.png" alt="overflow-fit 视口截图"></a>
+    <a href="captures/overflow-fit.json">采集 JSON</a>　<a href="screenshots/overflow-fit.png">原始截图</a>
+
+
+
+  </article>
+<article>
+    <header><strong>overflow-scroll</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 320 × 480 CSS px · 507 ms</p>
+    <a href="screenshots/overflow-scroll.png"><img src="screenshots/overflow-scroll.png" alt="overflow-scroll 视口截图"></a>
+    <a href="captures/overflow-scroll.json">采集 JSON</a>　<a href="screenshots/overflow-scroll.png">原始截图</a>
+
+
+
+  </article></main></html>

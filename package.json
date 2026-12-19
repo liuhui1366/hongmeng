@@ -4,6 +4,7 @@
   "scripts": {
     "test": "node smoke.mjs",
     "test:driver": "node --test tests/driver/dom.test.mjs tests/driver/scan.test.mjs",
+    "test:rules": "node --test tests/plugins/runner.test.mjs tests/rules/overflow.test.mjs tests/rules/overflow.browser.test.mjs",
     "scan": "node scan.mjs"
   },
   "dependencies": {
