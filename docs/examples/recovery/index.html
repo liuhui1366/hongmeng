@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>P04 · 浏览器联调</title>
+  <style>
+  *{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:4vw;background:#f6f8fa;color:#173641;font:15px/1.6 system-ui,sans-serif}
+  h1{font-size:26px;margin:0}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+  article{background:white;border:1px solid #dae3e8;padding:20px;border-radius:12px;overflow-wrap:anywhere}
+  header{display:flex;justify-content:space-between;gap:8px}strong{font-size:18px}p{color:#4a6067}
+  img{display:block;width:100%;margin-bottom:12px}a,.ok{color:#00685e}a{text-underline-offset:3px}
+  .warn{color:#8d4600}.fail{color:#a32229}ul{padding-left:20px}li{margin-top:8px}
+  </style><h1>多屏适配检查 · 浏览器联调</h1>
+  <p>已完整执行 3 / 4 个场景 · 触控目标尺寸检测 · <a href="report.json">批次 JSON</a></p>
+  <main><article>
+    <header><strong>before-scroll</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 600 × 480 CSS px · 871 ms</p>
+    <a href="screenshots/before-scroll.png"><img src="screenshots/before-scroll.png" alt="before-scroll 视口截图"></a>
+    <a href="captures/before-scroll.json">采集 JSON</a>　<a href="screenshots/before-scroll.png">原始截图</a>
+
+
+
+  </article>
+<article>
+    <header><strong>missing-target</strong><span class="fail">运行失败</span></header>
+    <p>请求视口 600 × 480 CSS px · 1817 ms</p>
+
+
+    <p class="fail">wait · Error: missing-target 超过 1800 ms，阶段 wait，等待 #missing，采集 #save</p>
+
+  </article>
+<article>
+    <header><strong>after-scroll</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 600 × 480 CSS px · 445 ms</p>
+    <a href="screenshots/after-scroll.png"><img src="screenshots/after-scroll.png" alt="after-scroll 视口截图"></a>
+    <a href="captures/after-scroll.json">采集 JSON</a>　<a href="screenshots/after-scroll.png">原始截图</a>
+
+
+
+  </article>
+<article>
+    <header><strong>delayed</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 600 × 480 CSS px · 668 ms</p>
+    <a href="screenshots/delayed.png"><img src="screenshots/delayed.png" alt="delayed 视口截图"></a>
+    <a href="captures/delayed.json">采集 JSON</a>　<a href="screenshots/delayed.png">原始截图</a>
+
+
+
+  </article></main></html>

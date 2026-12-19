@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { launchBrowser } from '../../src/driver/browser.mjs';
+import { readPage } from '../../src/driver/dom.mjs';
+
+let browser;
+before(async () => { browser = await launchBrowser(); });
+after(async () => { await browser?.close(); });
+
+async function fixture(t, html) {
+  const page = await browser.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: 2 });
+  t.after(() => page.close());
+  await page.setContent('<!doctype html><style>body { margin: 0 }</style>' + html);
+  return page;
+}
+
+test('keeps full bounds, clipped area and scroll policy distinct in CSS pixels', async t => {
+  const page = await fixture(t, `
+    <style>
+      section { width: 320px }
+      .card { width: 344px; height: 64px }
+    </style>
+    <section id="outer"><div class="card"></div></section>
+    <section id="list" style="overflow-x:auto"><div class="card"></div></section>
+  `);
+  const data = await page.evaluate(readPage, { selectors: '.card' });
+  assert.deepEqual(data.viewport, { width: 600, height: 400 });
+  assert.equal(data.devicePixelRatio, 2);
+  assert.equal(data.visualViewport.scale, 1);
+  const [card, allowed] = data.elements;
+  assert.equal(card.container.selector, '#outer');
+  assert.equal(card.bounds.width - card.container.bounds.width, 24);
+  assert.equal(card.visibleBounds.width, 344);
+  assert.equal(allowed.bounds.width, 344);
+  assert.equal(allowed.visibleBounds.width, 320);
+  assert.equal(allowed.container.overflowX, 'auto');
+  assert.equal(allowed.container.scrollWidth, 344);
+});
+
+test('distinguishes hits on a child from hits on an overlay', async t => {
+  const page = await fixture(t, `
+    <button id="save" style="display:block;width:100px;height:60px;padding:0;border:0">
+      <span id="icon" style="display:block;height:100%"></span>
+    </button>
+    <div id="cover" style="position:fixed;top:0;left:60px;width:40px;height:60px"></div>
+  `);
+  const { elements: [save] } = await page.evaluate(readPage, { selectors: '#save' });
+  assert.equal(save.interactive, true);
+  assert.equal(save.visible, true);
+  assert.equal(save.hitTests.length, 5);
+  assert.deepEqual(save.hitTests[0], { x: 50, y: 30, hitSelector: '#icon', withinTarget: true });
+  assert.equal(save.hitTests.filter(p => !p.withinTarget && p.hitSelector === '#cover').length, 2);
+});
+
+test('reports text clipping and control state without serializing content', async t => {
+  const page = await fixture(t, `
+    <p style="width:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">private-note</p>
+    <fieldset disabled><input value="private-input"></fieldset>
+    <div inert><button>private-label</button></div>
+    <div role="button" aria-disabled="true"></div>
+    <button hidden></button>
+    <div style="opacity:0"><button>invisible</button></div>
+  `);
+  const data = await page.evaluate(readPage, { selectors: 'p,input,button,[role]' });
+  const [text, input, inert, aria, hidden, transparent] = data.elements;
+  assert.equal(text.interactive, false);
+  assert.ok(text.textMetrics.scrollWidth > text.textMetrics.clientWidth);
+  assert.equal(text.textMetrics.whiteSpace, 'nowrap');
+  assert.equal(text.textMetrics.textOverflow, 'ellipsis');
+  for (const el of [input, inert, aria]) assert.ok(el.interactive && el.disabled);
+  for (const el of [hidden, transparent]) {
+    assert.equal(el.visible, false);
+    assert.equal(el.visibleBounds, null);
+    assert.deepEqual(el.hitTests, []);
+  }
+  assert.doesNotMatch(JSON.stringify(data), /private-/);
+});
+
+test('selectors round-trip after scrolling even with duplicate or unusual IDs', async t => {
+  const page = await fixture(t, `
+    <div style="height:500px"></div>
+    <main id="1:panel"><button id="dup"></button><button id="dup"></button><button></button></main>
+    <div style="height:500px"></div>
+  `);
+  const options = { selectors: 'main,button' };
+  const before = await page.evaluate(readPage, options);
+  assert.equal(before.elements[0].visible, false);
+  await page.evaluate(() => window.scrollTo(0, 420));
+  const { elements, scroll } = await page.evaluate(readPage, options);
+  assert.deepEqual(scroll, { x: 0, y: 420 });
+  const paths = elements.map(el => el.selector);
+  assert.deepEqual(paths, before.elements.map(el => el.selector));
+  assert.equal(elements[0].bounds.y, before.elements[0].bounds.y - 420);
+  assert.ok(elements.every(el => el.visible));
+  assert.ok(await page.evaluate(({ paths, selectors }) => {
+    const nodes = document.querySelectorAll(selectors);
+    return paths.every((path, i) => document.querySelectorAll(path).length === 1 &&
+      document.querySelector(path) === nodes[i]);
+  }, { paths, ...options }));
+});

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>P04 · 浏览器联调</title>
+  <style>
+  *{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:4vw;background:#f6f8fa;color:#173641;font:15px/1.6 system-ui,sans-serif}
+  h1{font-size:26px;margin:0}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+  article{background:white;border:1px solid #dae3e8;padding:20px;border-radius:12px;overflow-wrap:anywhere}
+  header{display:flex;justify-content:space-between;gap:8px}strong{font-size:18px}p{color:#4a6067}
+  img{display:block;width:100%;margin-bottom:12px}a,.ok{color:#00685e}a{text-underline-offset:3px}
+  .warn{color:#8d4600}.fail{color:#a32229}ul{padding-left:20px}li{margin-top:8px}
+  </style><h1>多屏适配检查 · 浏览器联调</h1>
+  <p>已完整执行 2 / 2 个场景 · 触控目标尺寸检测 · <a href="report.json">批次 JSON</a></p>
+  <main><article>
+    <header><strong>save-narrow</strong><span class="warn">1 条问题</span></header>
+    <p>实际视口 599 × 480 CSS px · 1053 ms</p>
+    <a href="screenshots/save-narrow.png"><img src="screenshots/save-narrow.png" alt="save-narrow 视口截图"></a>
+    <a href="captures/save-narrow.json">采集 JSON</a>　<a href="screenshots/save-narrow.png">原始截图</a>
+    <ul><li><b>#save</b> · small-touch-target<br>
+      触控区域宽度或高度低于配置阈值 · 32 × 44 CSS px
+       · 阈值 44</li></ul>
+
+
+  </article>
+<article>
+    <header><strong>save-wide</strong><span class="ok">未发现问题</span></header>
+    <p>实际视口 601 × 480 CSS px · 457 ms</p>
+    <a href="screenshots/save-wide.png"><img src="screenshots/save-wide.png" alt="save-wide 视口截图"></a>
+    <a href="captures/save-wide.json">采集 JSON</a>　<a href="screenshots/save-wide.png">原始截图</a>
+
+
+
+  </article></main></html>

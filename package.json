@@ -2,6 +2,11 @@
   "name": "p04-web-adaptation-scanner",
   "private": true,
   "scripts": {
-    "test": "node smoke.mjs"
+    "test": "node smoke.mjs",
+    "test:driver": "node --test tests/driver/dom.test.mjs tests/driver/scan.test.mjs",
+    "scan": "node scan.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
   }
 }

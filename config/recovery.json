@@ -1,0 +1,18 @@
+{
+  "defaults": {
+    "url": "fixtures/save.html?scroll",
+    "viewport": { "width": 600, "height": 480 },
+    "waitFor": "#save",
+    "selectors": "#save",
+    "timeoutMs": 8000,
+    "stableMs": 180,
+    "deviceScaleFactor": 2
+  },
+  "config": { "small-touch-target": { "enabled": true, "minSize": 44 } },
+  "scenarios": [
+    { "id": "before-scroll" },
+    { "id": "missing-target", "waitFor": "#missing", "timeoutMs": 1800 },
+    { "id": "after-scroll", "scroll": { "x": 0, "y": 100 } },
+    { "id": "delayed", "url": "fixtures/save.html?delay" }
+  ]
+}
