@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "url": "fixtures/text.html",
+    "waitFor": "#truncate",
+    "selectors": "#truncate, #cut, #ellipsis, #clamp, #scroll, #save",
+    "timeoutMs": 8000,
+    "stableMs": 180
+  },
+  "config": {
+    "small-touch-target": { "enabled": true, "minSize": 44 },
+    "unexpected-text-truncation": { "enabled": true }
+  },
+  "scenarios": [
+    { "id": "text-360", "viewport": { "width": 360, "height": 640 } }
+  ]
+}

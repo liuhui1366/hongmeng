@@ -1,0 +1,42 @@
+﻿sequenceDiagram
+  actor Dev as 开发者
+  participant CLI as scan.mjs main
+  participant Sched as runScenarios
+  participant Cap as capture / readPage
+  participant Page as 浏览器页面
+  participant Runner as runRules (B)
+  participant Rules as touchRule / textRule
+  participant Report as writeReport (C)
+  participant Files as 报告文件
+  Dev->>CLI: npm run scan -- config/text.json
+  CLI->>CLI: loadConfig 并检查规则已注册
+  CLI->>Sched: scan({scenarios, capture, config, report})
+  loop 每个 scenario
+    Sched->>Cap: capture(scenario)
+    Cap->>Page: newContext / goto / evaluate(readPage)
+    Page-->>Cap: elements, textMetrics, viewport, screenshot
+    alt 采集成功
+      Cap-->>Sched: context（含 screenshot）
+      Sched->>Runner: runRules(context, config)
+      loop 每条启用的规则
+        Runner->>Rules: run(context, options)
+        Rules-->>Runner: finding[] 或抛出异常
+      end
+      alt 所有规则正常
+        Runner-->>Sched: findings + ruleErrors=[]
+        Sched->>Sched: status=ok
+      else 某条规则失败
+        Runner-->>Sched: findings + ruleErrors[...]
+        Sched->>Sched: status=partial
+      end
+    else 采集失败或超时
+      Cap-->>Sched: 抛出 Error(stage, timings)
+      Sched->>Sched: status=failed + stage + error
+    end
+  end
+  Sched->>Report: report({runs})
+  Report->>Files: 写 captures/<id>.json、index.html、report.json
+  Report-->>Sched: result（summary、timings）
+  Sched-->>CLI: result
+  CLI-->>Dev: 输出场景状态与报告路径
+  Dev->>Files: 浏览器打开 index.html，按场景/规则/失败筛选

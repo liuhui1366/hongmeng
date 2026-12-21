@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P04 文字截断样例</title>
+<style>
+  body { margin: 16px; font: 15px/22px system-ui, "Microsoft YaHei", sans-serif; }
+  .box { width: 260px; margin-bottom: 12px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+  .box > * { margin: 0; }
+  .truncate { height: 44px; overflow: hidden; }
+  .hard-cut { white-space: nowrap; overflow: hidden; }
+  .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .scroll { height: 44px; overflow-y: auto; }
+</style>
+</head>
+<body>
+  <h1 id="title">文字截断规则样例</h1>
+  <div class="box">
+    <p id="truncate" class="truncate">这是一段正文，容器高度只有两行，内容却有三行以上，因此会被裁掉，属于非预期文字截断。</p>
+  </div>
+  <div class="box">
+    <p id="cut" class="hard-cut">这一段文字不换行又被隐藏溢出，没有省略号，横向直接被裁掉。</p>
+  </div>
+  <div class="box">
+    <h2 id="ellipsis" class="ellipsis">标题很长很长很长很长很长很长很长，按设计显示省略号</h2>
+  </div>
+  <div class="box">
+    <p id="clamp" class="clamp">这是一段按设计限制为两行的正文，超出部分用省略号表示，不属于缺陷，用来验证 line-clamp 正常反例。</p>
+  </div>
+  <div class="box">
+    <p id="scroll" class="scroll">这是一个可滚动区域，内容超过容器高度，但用户可以滚动查看，因此不算截断。</p>
+  </div>
+  <button id="save" style="width:48px;height:48px;padding:0">存</button>
+</body>
+</html>
