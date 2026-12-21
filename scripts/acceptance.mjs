@@ -13,7 +13,8 @@ const touch = 'small-touch-target';
 const targets = {
   [touch]: '#touch-defect',
   'layout-overflow': '#overflow-defect',
-  'unexpected-text-truncation': '#text-defect'
+  'unexpected-text-truncation': '#text-defect',
+  'unexpected-overlap': '#overlap-defect'
 };
 
 // Exercise the public CLI, including its exit codes, rather than a mock reporter.
@@ -45,7 +46,7 @@ async function checkCapture(dir, run, html) {
   assert.equal(png.readUInt32BE(16), capture.viewport.width);
   assert.equal(png.readUInt32BE(20), capture.viewport.height);
 
-  // Verify the input for B's pending overlap rule without counting a fourth finding.
+  // Verify the raw hit-test input that the fourth rule (unexpected-overlap) consumes.
   const element = selector => capture.elements.find(e => e.selector === selector);
   if (id !== 'defect-only') {
     const hits = element('#overlap-normal').hitTests;
@@ -94,7 +95,7 @@ async function verify({ name, scenarios, config = {}, exit }) {
       assert.match(run.ruleErrors[0].error, /minSize/);
       assert.match(html, /部分失败/);
     }
-    const wanted = id === normal.id ? [] : active.filter(rule => !failedRules.includes(rule));
+    const wanted = id === normal.id ? [] : active.filter(rule => !failedRules.includes(rule)).sort();
     assert.deepEqual(run.findings.map(f => f.ruleId).sort(), wanted);
     for (const finding of run.findings) {
       assert.equal(finding.selector, targets[finding.ruleId]);

@@ -1,0 +1,19 @@
+{
+  "defaults": {
+    "url": "fixtures/overlap-modal.html",
+    "viewport": { "width": 480, "height": 320 },
+    "waitFor": "#modal-layer",
+    "selectors": "button",
+    "timeoutMs": 8000,
+    "stableMs": 180
+  },
+  "config": {
+    "small-touch-target": { "enabled": false },
+    "layout-overflow": { "enabled": false },
+    "unexpected-text-truncation": { "enabled": false },
+    "unexpected-overlap": { "enabled": true, "allowedOccluders": ["#modal-layer"] }
+  },
+  "scenarios": [
+    { "id": "overlap-modal-allowed" }
+  ]
+}

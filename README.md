@@ -1,6 +1,6 @@
 # P04 Web 多屏适配智能检测工具
 
-本工具批量检查网页在不同视口下的触控目标、布局溢出和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器联调三条规则。非预期遮挡、D 的独立评估和鸿蒙窗口验证仍待完成。
+本工具批量检查网页在不同视口下的触控目标、布局溢出、非预期遮挡和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器接入四条规则：`small-touch-target`、`layout-overflow`、`unexpected-overlap`、`unexpected-text-truncation`。D 的独立评估和鸿蒙窗口验证仍待完成。
 
 ## 五分钟复现
 
@@ -21,7 +21,7 @@ C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts
 | save-narrow | 599 CSS px | 32 × 44 | 1 | [JSON](./docs/examples/save/captures/save-narrow.json) | [PNG](./docs/examples/save/screenshots/save-narrow.png) |
 | save-wide | 601 CSS px | 48 × 44 | 0 | [JSON](./docs/examples/save/captures/save-wide.json) | [PNG](./docs/examples/save/screenshots/save-wide.png) |
 
-### 验收三条规则
+### 验收四条规则
 
 从 ZIP 复现时，先进入解压后的 `hongmeng` 目录，按上文安装依赖。以下命令直接使用仓库内的[公共演示页](./demo/index.html)。
 
@@ -40,7 +40,8 @@ npm run benchmark
 ### 进阶复现与交接
 
 - `npm run test:driver` 在真实浏览器验证断点、截图、选择器、命中点、容器裁切、文本度量、等待及故障恢复。原来的 `npm test` 仅验证模拟输入。
-- `npm run test:rules` 验证插件注册、启停、单规则错误隔离、`layout-overflow`，以及 C 的触控/文字规则与报告；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md) 与 [C 的设计与交接](./docs/C-设计与交接.md)。
+- `npm run test:rules` 验证插件注册、启停、单规则错误隔离、B 的 `layout-overflow` / `unexpected-overlap`，以及 C 的触控/文字规则与报告；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md) 与 [C 的设计与交接](./docs/C-设计与交接.md)。
+- `npm run scan -- config/overlap.json` 运行设计允许的模态弹层样例：弹层覆盖背景按钮，但 `unexpected-overlap.allowedOccluders` 声明 `#modal-layer` 后不计为问题。`config/demo.json` 的异常组会同时报出 `unexpected-overlap:#overlap-defect`（`#cover` 拦截全部 5 个采样点），正常 `#overlap-normal` 为零条。
 - `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[首轮存档](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
 - 自定义运行示例为 `npm run scan -- config/save.json artifacts/trial-01`。使用独立目录保留每轮证据。同名输出会更新，以该轮的 `report.json` 为准。退出码 0 表示完整执行，1 表示一个或多个场景失败或部分失败，2 表示配置、启动或导出出错。
 - Windows 下没有 Edge 时，可先运行 `npx playwright-core install chromium`，在 PowerShell 设置 `$env:P04_BROWSER = "chromium"` 再启动。macOS 或 Linux 默认使用 Playwright Chromium，首次运行前执行相同的安装命令。已安装 Chrome 时也可选 `chrome`。
@@ -57,6 +58,7 @@ npm run benchmark
 | `deviceScaleFactor` | 请求设备像素比。PNG 固定使用视口 CSS 像素，滚动后无需再次加上滚动量 |
 | `config["small-touch-target"]` | 用 `enabled` 启停规则，`minSize` 设宽高阈值，单位 CSS px |
 | `config["layout-overflow"]` | 用 `enabled` 启停规则，`tolerance` 设容差（CSS px，默认 0）；按直接父容器四边判溢出，可滚动轴按约定不报 |
+| `config["unexpected-overlap"]` | 用 `enabled` 启停规则，`allowedOccluders` 声明设计允许的遮挡层（命中选择器或祖先 id 前缀），`minBlockedRatio` 为 0–1 的采样占比阈值（默认 0） |
 | `config["unexpected-text-truncation"]` | 用 `enabled` 启停规则，`tolerance` 设溢出容差（CSS px，默认 1），`includeInfo` 默认 true：设计允许的省略（ellipsis/line-clamp）输出 info 并折叠显示 |
 
 若未检出问题，先核对 `status`、规则开关、`captures/<id>.json` 中实际选到的元素和视口。若等待超时，检查 CSS 选择器、网络和动画。若截图错位，核对场景 ID、PNG 尺寸、滚动和页面缩放。批次 JSON、页面快照与相对路径截图可整目录交接，详见 [A 的设计与接口说明](./docs/A-设计与交接.md)。
@@ -86,7 +88,7 @@ npm run benchmark
 
 ## 原型的运行方式与接口
 
-在项目根目录运行 `npm test` 或 `node smoke.mjs` 验证核心流程。测试使用模拟采集数据。根入口 `scanner.mjs` 导出 `createScanner`、`touchRule` 和 `overflowRule`，默认启用触控检测与布局溢出；正式入口 `scan.mjs` 另外注册 C 的文字截断规则 `textRule`。遮挡规则 `overlap.mjs` 待实现后注册。
+在项目根目录运行 `npm test` 或 `node smoke.mjs` 验证核心流程。测试使用模拟采集数据。根入口 `scanner.mjs` 导出 `createScanner`、`touchRule`、`overflowRule` 和 `overlapRule`，默认启用触控、布局溢出和非预期遮挡；正式入口 `scan.mjs` 另外注册 C 的文字截断规则 `textRule`。
 
 驱动接入 createScanner 返回函数的 capture(scenario)，返回 elements 和可选 screenshot。元素提供 selector、interactive、visible、可选 disabled 以及 bounds（CSS 像素的视口坐标和尺寸）。报告接入 report({ runs })，每条运行记录包含 scenario、status，以及 findings 或 error。
 

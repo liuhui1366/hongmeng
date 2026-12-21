@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { launchBrowser, createCapture } from '../src/driver/browser.mjs';
 import { loadConfig } from '../src/scheduler/config.mjs';
-import { createScanner, overflowRule, touchRule } from '../scanner.mjs';
+import { createScanner, overflowRule, overlapRule, touchRule } from '../scanner.mjs';
 
 test('demo captures four pairs and isolates normal and defective targets', async t => {
   const browser = await launchBrowser();
@@ -13,7 +13,7 @@ test('demo captures four pairs and isolates normal and defective targets', async
   const dir = await mkdtemp(join(tmpdir(), 'p04-demo-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const options = await loadConfig('config/demo.json');
-  const scan = createScanner([touchRule, overflowRule]);
+  const scan = createScanner([touchRule, overflowRule, overlapRule]);
   const { runs } = await scan({ ...options, capture: createCapture(browser, dir) });
   for (const run of runs) {
     assert.equal(run.status, 'ok', run.error);
@@ -38,7 +38,7 @@ test('demo captures four pairs and isolates normal and defective targets', async
     }
     const issues = run.findings.map(f => f.ruleId + ':' + f.selector).sort();
     assert.deepEqual(issues, mode === 'normal' ? [] :
-      ['layout-overflow:#overflow-defect', 'small-touch-target:#touch-defect']);
+      ['layout-overflow:#overflow-defect', 'small-touch-target:#touch-defect', 'unexpected-overlap:#overlap-defect']);
   }
 });
 
