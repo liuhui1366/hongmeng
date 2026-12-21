@@ -192,3 +192,23 @@ test('disabling every registered rule shows the disabled badge', async () => {
   assert.match(html, /规则已停用/);
   assert.doesNotMatch(html, /未发现问题/);
 });
+
+test('explains sampled occlusion in Chinese and escapes the blocking selector', async () => {
+  const outputDir = join(root, 'overlap');
+  const finding = {
+    ruleId: 'unexpected-overlap', selector: '#save', level: 'error',
+    measured: { blockedPoints: 2, sampledPoints: 5, blockedRatio: 0.4, threshold: 0,
+      occluders: [{ selector: '#a<b>', hitPoints: 1 }, { selector: '#b', hitPoints: 1 }],
+      affectedPoints: [{ x: 1, y: 2 }] }
+  };
+  await writeReport({ outputDir, started: performance.now(), config: { 'layout-overflow': {} },
+    runs: [{ scenario: { id: 'overlay' }, status: 'ok', findings: [finding], timings: {} }] });
+  const html = await readFile(join(outputDir, 'index.html'), 'utf8');
+  assert.match(html, /非预期遮挡（unexpected-overlap）/);
+  assert.match(html, /布局溢出（layout-overflow）/);
+  assert.match(html, /受阻采样点 2\/5（40%）/);
+  assert.match(html, /#a&lt;b&gt;（1 点）、#b（1 点）/);
+  assert.doesNotMatch(html, /affectedPoints|#a<b>/);
+  const saved = JSON.parse(await readFile(join(outputDir, 'report.json'), 'utf8'));
+  assert.deepEqual(saved.runs[0].findings[0].measured, finding.measured);
+});

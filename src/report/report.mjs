@@ -6,6 +6,8 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
 const RULE_LABELS = {
+  'layout-overflow': '布局溢出',
+  'unexpected-overlap': '非预期遮挡',
   'small-touch-target': '触控目标过小',
   'unexpected-text-truncation': '非预期文字截断'
 };
@@ -21,6 +23,21 @@ function describeMeasure(finding) {
   const measured = finding?.measured;
   if (!measured || typeof measured !== 'object') return '';
   const unit = finding.unit ? ' ' + finding.unit : '';
+  if (finding.ruleId === 'unexpected-overlap' && measured.sampledPoints > 0
+      && Number.isFinite(measured.blockedPoints)) {
+    const { blockedPoints, sampledPoints, occluders, threshold } = measured;
+    const percent = ratio => Number((ratio * 100).toFixed(2)) + '%';
+    const parts = [`受阻采样点 ${blockedPoints}/${sampledPoints}（${percent(blockedPoints / sampledPoints)}）`];
+    if (Number.isFinite(threshold)) parts.push(threshold === 0 ? '任一点受阻即提示' : '阈值 ' + percent(threshold));
+    if (Array.isArray(occluders) && occluders.length) {
+      parts.push('遮挡元素 ' + occluders.map(item => `${item.selector}（${item.hitPoints} 点）`).join('、'));
+    }
+    return parts.join(' · ');
+  }
+  if (finding.ruleId === 'unexpected-text-truncation' && 'clientWidth' in measured) {
+    return `可见区 ${measured.clientWidth} × ${measured.clientHeight}${unit}`
+      + ` · 内容 ${measured.scrollWidth} × ${measured.scrollHeight}${unit}`;
+  }
   if ('width' in measured && 'height' in measured) {
     let text = `实测 ${measured.width} × ${measured.height}${unit}`;
     if (finding.threshold != null) text += ` · 阈值 ${finding.threshold}${unit}`;

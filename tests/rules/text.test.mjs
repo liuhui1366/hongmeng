@@ -62,3 +62,23 @@ test('validates tolerance option and never crashes on missing element fields', (
   assert.equal(finding.threshold, null);
   assert.equal(finding.unit, 'CSS px');
 });
+
+test('uses captured text presence to exclude clipped graphics without suppressing real text', async () => {
+  const { launchBrowser } = await import('../../src/driver/browser.mjs');
+  const { readPage } = await import('../../src/driver/dom.mjs');
+  const browser = await launchBrowser();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<style>
+      section { width:80px; height:50px; overflow:hidden; white-space:nowrap }
+      div { width:100px; height:50px; background:teal }
+      </style><section id="photo"><div></div></section>
+      <section id="title"><span>一段确实超过八十像素的文字标题</span></section>`);
+    const captured = await page.evaluate(readPage, { selectors: 'section' });
+    assert.equal(captured.elements[0].hasText, false);
+    assert.equal(captured.elements[0].textMetrics.scrollWidth, 100);
+    assert.deepEqual(textRule.run(captured).map(f => f.selector), ['#title']);
+  } finally {
+    await browser.close();
+  }
+});

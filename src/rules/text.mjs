@@ -1,6 +1,4 @@
-// 非预期文字截断 v0：只依赖 A 已采集的 textMetrics，不读取正文内容。
-// 已知边界：无法确认元素是否承载文字、无法定位裁剪祖先、不检查 display；
-// 这些字段待 A 补齐后再升级判定。详见 docs/C-设计与交接.md。
+// 旧采集未提供 hasText 时，仍用尺寸和裁剪样式判定。
 const CLIPPING = new Set(['hidden', 'clip']);
 const NO_WRAP = new Set(['nowrap', 'pre']);
 
@@ -15,7 +13,7 @@ export const textRule = {
     const findings = [];
     for (const element of elements) {
       const metrics = element.textMetrics;
-      if (!metrics || element.visible === false) continue;
+      if (!metrics || element.visible === false || element.hasText === false) continue;
       const {
         clientWidth, clientHeight, scrollWidth, scrollHeight,
         overflowX, overflowY, whiteSpace, textOverflow, lineClamp
