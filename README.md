@@ -2,6 +2,12 @@
 
 本工具批量检查网页在不同视口下的触控目标、布局溢出、非预期遮挡和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器接入四条规则：`small-touch-target`、`layout-overflow`、`unexpected-overlap`、`unexpected-text-truncation`。D 的独立评估和鸿蒙窗口验证仍待完成。
 
+## 交付与验证
+
+[交付清单与分工](docs/交付与彩排.md) · [离线窗口验证页](docs/窗口验证.html) · [七批验收](docs/examples/acceptance/summary.json)
+
+检测代码 `876af5c` 已排除纯图形容器的文字裁切误报。窗口验证页可直接复制到设备浏览器，采集当前窗口的测量记录。设备端结论需要实际运行。
+
 ## 五分钟复现
 
 在包含 `package.json` 的仓库根目录打开终端。需要 Node.js 20 或更高版本，Windows 默认使用已安装的 Microsoft Edge。验证环境为 Node.js 20.15.0、Edge 159.0.4402.72。页面是随仓库提供的 [HTML 文件](./fixtures/save.html)，无需启动 Web 服务。
@@ -77,7 +83,7 @@ npm run benchmark
 | 插件怎样注册、如何隔离单规则错误、溢出怎么判 | [B 的插件与布局规则](./docs/B-插件与布局规则.md) |
 | B 的设计文档供稿（模板 2.2、2.4—2.6） | [B 设计文档 2.4—2.6](./docs/B-设计文档-2.4-2.6.md) |
 | DOM 度量 vs 最小像素基线的实测与选型 | [B 技术路线对照](./docs/B-技术路线对照.md) |
-| 答辩 PPT 草稿（待 D 评估数据补指标页） | [P04答辩PPT-草稿.pptx](./docs/P04答辩PPT-草稿.pptx)（同目录 PDF 预览） |
+| 答辩演示 | [答辩稿](./docs/P04答辩PPT.pptx)、[PDF](./docs/P04答辩PPT.pdf)、[演示视频](./docs/演示视频.mp4) |
 | 触控/文字规则与正式报告接口 | [C 的设计与交接](./docs/C-设计与交接.md) |
 | C 负责的设计文档 2.4—2.7 与 UI 截图 | [C 设计文档 2.4—2.7](./docs/C-设计文档-2.4-2.7.md)（Word 版同目录 `.docx`） |
 

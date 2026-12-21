@@ -28,8 +28,8 @@
         }
       },
       "timings": {
-        "reportMs": 13,
-        "batchMs": 3449
+        "reportMs": 4,
+        "batchMs": 2093
       }
     },
     {
@@ -52,8 +52,8 @@
         }
       },
       "timings": {
-        "reportMs": 8,
-        "batchMs": 2067
+        "reportMs": 3,
+        "batchMs": 1079
       }
     },
     {
@@ -77,8 +77,8 @@
         }
       },
       "timings": {
-        "reportMs": 7,
-        "batchMs": 1756
+        "reportMs": 2,
+        "batchMs": 986
       }
     },
     {
@@ -101,8 +101,8 @@
         }
       },
       "timings": {
-        "reportMs": 6,
-        "batchMs": 1734
+        "reportMs": 3,
+        "batchMs": 683
       }
     },
     {
@@ -125,8 +125,8 @@
         }
       },
       "timings": {
-        "reportMs": 9,
-        "batchMs": 2243
+        "reportMs": 4,
+        "batchMs": 1093
       }
     },
     {
@@ -149,8 +149,8 @@
         }
       },
       "timings": {
-        "reportMs": 6,
-        "batchMs": 1688
+        "reportMs": 2,
+        "batchMs": 706
       }
     },
     {
@@ -173,8 +173,8 @@
         }
       },
       "timings": {
-        "reportMs": 5,
-        "batchMs": 1596
+        "reportMs": 2,
+        "batchMs": 713
       }
     }
   ]

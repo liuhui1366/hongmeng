@@ -7,7 +7,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `src/rules/touch.mjs` | 触控目标过小规则 `small-touch-target`（加固：触发方向 `kind`、`level`） |
-| `src/rules/text.mjs` | 非预期文字截断规则 `unexpected-text-truncation`（v0，基于 A 的 `textMetrics`） |
+| `src/rules/text.mjs` | 非预期文字截断规则 `unexpected-text-truncation`（使用 hasText 与 textMetrics） |
 | `src/report/report.mjs` | 正式报告 `writeReport`：HTML + JSON + captures 落盘、汇总、筛选、截图标注；兼容 B 的 `layout-overflow` 测量结构 |
 | `fixtures/text.html`、`config/text.json` | 文字截断正反例页面与场景配置 |
 | `tests/rules/touch.test.mjs`、`tests/rules/text.test.mjs`、`tests/report/report.test.mjs` | C 的规则与报告单元测试 |
@@ -25,19 +25,19 @@
 - 边界：43×44 报、44×44 不报、44×43 报；隐藏、禁用、非交互不报；无 `bounds` 的元素跳过。
 - 局限：只度量输入矩形（盒模型），命中区域（padding、伪元素、事件代理放大）看不到；`inline` 元素尺寸不可靠。
 
-### 2.2 非预期文字截断（`unexpected-text-truncation`，v0）
+### 2.2 非预期文字截断（`unexpected-text-truncation`）
 
-只用 A 已采集的 `textMetrics`，**不读取正文内容**（A 的采集有意不序列化文本，见 `tests/driver/dom.test.mjs`）。判定分三步：
+先排除 hasText 为 false 的元素，再使用 textMetrics 判断。旧版采集缺少该字段时沿用几何判断，不读取正文。
 
-1. 可见元素且 `textMetrics` 存在；`clientWidth > 0 && clientHeight > 0`（跳过 inline/零尺寸）。
+1. 可见元素且 `hasText !== false`、`textMetrics` 存在；`clientWidth > 0 && clientHeight > 0`（跳过 inline/零尺寸）。
 2. 溢出：`scrollWidth - clientWidth > tolerance`（横向）或 `scrollHeight - clientHeight > tolerance`（纵向），`tolerance` 默认 1 CSS px；且对应 `overflowX/Y ∈ {hidden, clip}`。`auto/scroll/visible` 不算"被裁掉看不见"。
 3. 是否设计允许：`line-clamp` 数值 > 0 且纵向裁切 → 允许；`white-space: nowrap|pre` 且 `text-overflow: ellipsis` 且横向裁切 → 允许。允许项输出 `level:'info'`（报告里折叠显示、不计入问题数），可用 `includeInfo:false` 关闭；其余输出 `level:'error'`。
 
 输出字段：`selector / bounds / measured{clientWidth,clientHeight,scrollWidth,scrollHeight} / unit:'CSS px' / direction:'horizontal'|'vertical'|'both' / level / reason / whiteSpace / textOverflow / lineClamp`，附带 `visibleBounds`；若驱动以后提供 `text` 会一并带上。
 
-**已知局限（等 A 补字段后升级）**：
-- 无法确认元素是否真的承载文字（例如只有图片/背景的 `overflow:hidden` 容器可能被误报）——需要 `hasText`（布尔）而非正文；
-- 无法指出是哪一层裁剪祖先——现在只有直接父元素的 `container` 与 `visibleBounds`；
+**判定范围**：
+- 纯图形容器不会触发文字裁切。混排内容仍需结合截图确认实际裁切对象。
+- 可在采集文件的 clippedBy 中查看最近裁剪祖先。本规则只判断元素自身的裁切。
 - 不检查 `display`，只能靠 `clientWidth/Height > 0` 排除 inline；
 - 阈值容差与"设计允许"的判定是工程初值，最终需结合 D 的标注样例评估（正反例见 `config/text.json`）。
 
@@ -56,8 +56,8 @@
 
 - 规则接口（B 的执行器负责调用并添加 `ruleId`）：`run(context, options) → finding[]`。两条规则都不依赖页面对象，仅读 `context.elements`/`textMetrics`。
 - 报告接口：`writeReport({ runs, config, outputDir, started }) → result`。`runs[]` 由调度器产出（`scenario / status / findings / ruleErrors / stage / error / timings / screenshot / context`）。
-- 与 A 的采集契约：使用 `bounds / visibleBounds / container / textMetrics / image / environment`；单位 CSS px，视口左上原点，截图 scale 1。
-- 需要 A 后续补充（优先级从高到低）：`hasText` 布尔（不序列化正文）、最近裁剪祖先 `clippedBy{selector,bounds}`（现有 `visiblePart` 已遍历 overflow 祖先但未暴露）、`display`、`fontSize`、`lineHeight`。
+- 与 A 的采集契约：使用 `bounds / visibleBounds / container / hasText / textMetrics / image / environment`；单位 CSS px，视口左上原点，截图 scale 1。
+- 驱动已经提供 hasText、clippedBy、display、fontSize 和 lineHeight，采集文件可用于复核。
 - B 的 `runner.mjs` 已合入 main，单规则异常隔离返回 `{findings, ruleErrors}`；调度器产出 `partial`，报告已按该结构渲染。
 - 报告对 B 的 `layout-overflow` finding（`measured.overflow/directions/container/maxOverflow`）做了专门渲染，不会出现 `[object Object]`；无 `level` 字段的规则 finding 按 error 统计。
 
@@ -81,3 +81,7 @@ npm run scan -- config/text.json
 - 2.6 调用接口/提供接口清单（本文件第 4 节可改写为表格）。
 - 2.7 UI 设计：候选版报告截图，标注筛选区、问题列表、截图定位、运行失败提示。
 - 视频脚本：分工 → 输入场景 → 自动检测 → 缺陷定位 → 实验结果；报告截图交 B 用于答辩 PPT。
+
+## 四规则报告与回归
+
+运行 `npm run test:rules`。真实浏览器中 80 px 宽的纯图形容器包含宽 100 px 的子块，只有同页的超长标题触发文字截断。非预期遮挡报告按遮挡元素列出命中点数，比例按受阻点除以采样点计算。

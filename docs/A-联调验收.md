@@ -1,6 +1,6 @@
 # A 的四规则浏览器联调验收
 
-本轮以 [PR #5 合入后的 dc93f6d](https://github.com/liuhui1366/hongmeng/commit/dc93f6d09345addd2bad04ac8fd5a51fb14a8f6e) 为基础。实测环境为 Windows、Node.js 20.15.0、Playwright Core 1.66.1、Microsoft Edge 159.0.4402.72。窄屏来自桌面浏览器设置的视口。鸿蒙设备、窗口行为和 D 的独立标注评估仍待验证。
+本轮检测代码为 `876af5c`，在 Windows、Node.js 24.18.0、Edge 155.0.4283.45 上复跑。窄屏来自桌面浏览器设置的视口。鸿蒙设备、窗口行为和 D 的独立标注评估仍待验证。
 
 ## 复现本轮验收
 
@@ -12,7 +12,7 @@ npm run test:all
 npm run acceptance
 ```
 
-本轮冒烟检查和 **54 项自动化测试全部通过**。另外，[验收脚本](../scripts/acceptance.mjs)调用真实命令行入口执行 7 批、13 个场景。查看 `artifacts/acceptance/summary.json`，总结果应为 `passed: true`。复跑结果和[本轮归档](./examples/acceptance/summary.json)分开保存。
+本轮冒烟检查和 **56 项自动化测试全部通过**。另外，[验收脚本](../scripts/acceptance.mjs)调用真实命令行入口执行 7 批、13 个场景。查看 `artifacts/acceptance/summary.json`，总结果应为 `passed: true`。复跑结果和[本轮归档](./examples/acceptance/summary.json)分开保存。
 
 | 配置 | 场景数 | 问题数 | 退出码 | 核对重点 | 证据 |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -37,7 +37,7 @@ npm run acceptance
 
 ## 同页面、同规则的性能对照
 
-运行 `npm run benchmark`。脚本使用 [demo.json](../config/demo.json)，每轮分别执行串行和双并发，交替先后顺序，每批重启浏览器。共 10 批、40 次场景运行。除计时外，报告中的场景顺序、状态、环境、问题、矩形和测量值均一致。四条规则各检出 3 条问题，每批共 12 条。
+下表保留 PR #6 的历史数据，环境为 Node.js 20.15.0 和 Edge 159.0.4402.72。可运行 `npm run benchmark` 复测。脚本使用 [demo.json](../config/demo.json)，每轮分别执行串行和双并发，交替先后顺序，每批重启浏览器。共 10 批、40 次场景运行。除计时外，报告中的场景顺序、状态、环境、问题、矩形和测量值均一致。四条规则各检出 3 条问题，每批共 12 条。
 
 | 并发数 | 第 1 轮 | 第 2 轮 | 第 3 轮 | 第 4 轮 | 第 5 轮 | 中位数 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

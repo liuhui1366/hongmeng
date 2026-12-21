@@ -35,8 +35,8 @@
         "id": "missing-page"
       },
       "timings": {
-        "loadMs": 524,
-        "totalMs": 577
+        "loadMs": 216,
+        "totalMs": 237
       },
       "status": "failed",
       "stage": "load",
@@ -61,12 +61,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 405,
-        "waitMs": 327,
-        "collectMs": 25,
-        "screenshotMs": 81,
-        "rulesMs": 2,
-        "totalMs": 855
+        "loadMs": 251,
+        "waitMs": 191,
+        "collectMs": 14,
+        "screenshotMs": 60,
+        "rulesMs": 1,
+        "totalMs": 530
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -257,9 +257,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     }
   ],
@@ -278,7 +278,7 @@
     }
   },
   "timings": {
-    "reportMs": 7,
-    "batchMs": 1756
+    "reportMs": 2,
+    "batchMs": 986
   }
 }

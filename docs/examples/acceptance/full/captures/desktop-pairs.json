@@ -1742,10 +1742,10 @@
   ],
   "screenshot": "screenshots/desktop-pairs.png",
   "timings": {
-    "loadMs": 674,
-    "waitMs": 477,
-    "collectMs": 27,
-    "screenshotMs": 88
+    "loadMs": 230,
+    "waitMs": 186,
+    "collectMs": 17,
+    "screenshotMs": 68
   },
   "image": {
     "type": "viewport",
@@ -1758,8 +1758,8 @@
   "environment": {
     "mode": "browser-viewport",
     "browser": "msedge",
-    "version": "159.0.4402.72",
+    "version": "155.0.4283.45",
     "os": "win32",
-    "node": "v20.15.0"
+    "node": "v24.18.0"
   }
 }

@@ -36,12 +36,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 837,
-        "waitMs": 400,
-        "collectMs": 22,
-        "screenshotMs": 89,
-        "rulesMs": 2,
-        "totalMs": 1368
+        "loadMs": 221,
+        "waitMs": 187,
+        "collectMs": 11,
+        "screenshotMs": 54,
+        "rulesMs": 1,
+        "totalMs": 486
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "partial",
@@ -218,9 +218,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     }
   ],
@@ -238,7 +238,7 @@
     }
   },
   "timings": {
-    "reportMs": 6,
-    "batchMs": 1734
+    "reportMs": 3,
+    "batchMs": 683
   }
 }

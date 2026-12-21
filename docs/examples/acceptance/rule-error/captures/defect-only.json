@@ -1478,10 +1478,10 @@
   ],
   "screenshot": "screenshots/defect-only.png",
   "timings": {
-    "loadMs": 837,
-    "waitMs": 400,
-    "collectMs": 22,
-    "screenshotMs": 89
+    "loadMs": 221,
+    "waitMs": 187,
+    "collectMs": 11,
+    "screenshotMs": 54
   },
   "image": {
     "type": "viewport",
@@ -1494,8 +1494,8 @@
   "environment": {
     "mode": "browser-viewport",
     "browser": "msedge",
-    "version": "159.0.4402.72",
+    "version": "155.0.4283.45",
     "os": "win32",
-    "node": "v20.15.0"
+    "node": "v24.18.0"
   }
 }

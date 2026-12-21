@@ -319,7 +319,7 @@ foreach ($round in 1..5) {
 
 ## 3.3 参考与鸿蒙交接记录
 
-本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L72)、[命中采样](../src/driver/dom.mjs#L120)、[插件执行](../src/plugins/runner.mjs#L21)、[遮挡判定](../src/rules/overlap.mjs#L52)和[报告导出](../src/report/report.mjs#L303)。归档时以重跑所用提交固定这些位置。
+本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L72)、[命中采样](../src/driver/dom.mjs#L120)、[插件执行](../src/plugins/runner.mjs#L21)、[遮挡判定](../src/rules/overlap.mjs#L52)和[报告导出](../src/report/report.mjs#L320)。归档时以重跑所用提交固定这些位置。
 
 当前证据来自桌面浏览器。鸿蒙设备型号、系统版本、窗口能力及源码链路均待 A、D 实测。若设备支持双窗口，可选 [OpenHarmony 窗口管理](https://gitcode.com/openharmony/window_window_manager) 的焦点切换作为追踪对象。
 

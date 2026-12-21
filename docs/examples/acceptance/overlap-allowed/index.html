@@ -57,7 +57,7 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
     <span>设计允许信息 <b>0</b></span></div>
   <div class="filters">
     <label>场景 <select id="filter-scenario"><option value="">全部场景</option><option value="defect-only">defect-only</option></select></label>
-    <label>规则 <select id="filter-rule"><option value="">全部规则</option><option value="layout-overflow">layout-overflow</option><option value="small-touch-target">触控目标过小（small-touch-target）</option><option value="unexpected-overlap">unexpected-overlap</option><option value="unexpected-text-truncation">非预期文字截断（unexpected-text-truncation）</option></select></label>
+    <label>规则 <select id="filter-rule"><option value="">全部规则</option><option value="layout-overflow">布局溢出（layout-overflow）</option><option value="small-touch-target">触控目标过小（small-touch-target）</option><option value="unexpected-overlap">非预期遮挡（unexpected-overlap）</option><option value="unexpected-text-truncation">非预期文字截断（unexpected-text-truncation）</option></select></label>
     <label><input type="checkbox" id="filter-failed"> 只看失败 / 部分失败</label>
     <span>显示 <b id="visible-count">1</b> / 1 个场景</span>
     <a href="report.json">批次 JSON</a>
@@ -83,7 +83,7 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
 <p class="empty" id="empty-note" hidden>没有符合筛选条件的场景。</p>
 <main><article class="card" data-scenario="defect-only" data-status="ok">
     <header><h2>defect-only</h2><span class="badge warn">3 条问题</span></header>
-    <p class="meta">实际视口 1280 × 960 CSS px · 1263 ms</p>
+    <p class="meta">实际视口 1280 × 960 CSS px · 501 ms</p>
     <div class="shot"><img src="screenshots/defect-only.png" alt="defect-only 视口截图"><span class="box" style="left:26.484%;top:70.208%;width:2.500%;height:3.333%" title="small-touch-target · #touch-defect"></span><span class="box" style="left:20.703%;top:36.875%;width:15.937%;height:6.042%" title="layout-overflow · #overflow-defect"></span><span class="box" style="left:65.234%;top:70.104%;width:14.063%;height:3.542%" title="unexpected-text-truncation · #text-defect"></span></div>
 
     <ul class="findings"><li class="finding error" data-rule="small-touch-target">
@@ -94,7 +94,7 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
 
     </li><li class="finding error" data-rule="layout-overflow">
       <div class="finding-head"><code>#overflow-defect</code>
-      <span class="rule">layout-overflow</span></div>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
       <p>右侧溢出 24 CSS px；超过容器 :root &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) 的边界（容差 0 CSS px）</p>
       <p class="measure">越界：右侧 24 CSS px · 容差 0 CSS px · 容器 :root &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) · 最大 24 CSS px</p>
 
@@ -102,7 +102,7 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
       <div class="finding-head"><code>#text-defect</code>
       <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
       <p>文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略</p>
-      <p class="measure">clientWidth 180 · clientHeight 34 · scrollWidth 180 · scrollHeight 48 CSS px</p>
+      <p class="measure">可见区 180 × 34 CSS px · 内容 180 × 48 CSS px</p>
 
     </li></ul>
 

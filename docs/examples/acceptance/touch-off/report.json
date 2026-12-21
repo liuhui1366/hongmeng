@@ -35,12 +35,12 @@
         "id": "normal-only"
       },
       "timings": {
-        "loadMs": 683,
-        "waitMs": 396,
-        "collectMs": 31,
-        "screenshotMs": 69,
-        "rulesMs": 2,
-        "totalMs": 1199
+        "loadMs": 221,
+        "waitMs": 194,
+        "collectMs": 11,
+        "screenshotMs": 41,
+        "rulesMs": 1,
+        "totalMs": 478
       },
       "screenshot": "screenshots/normal-only.png",
       "status": "ok",
@@ -67,9 +67,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     },
     {
@@ -91,12 +91,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 240,
-        "waitMs": 191,
-        "collectMs": 11,
-        "screenshotMs": 78,
+        "loadMs": 144,
+        "waitMs": 192,
+        "collectMs": 9,
+        "screenshotMs": 48,
         "rulesMs": 1,
-        "totalMs": 536
+        "totalMs": 404
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -268,9 +268,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     }
   ],
@@ -288,7 +288,7 @@
     }
   },
   "timings": {
-    "reportMs": 8,
-    "batchMs": 2067
+    "reportMs": 3,
+    "batchMs": 1079
   }
 }

@@ -35,12 +35,12 @@
         "id": "desktop-pairs"
       },
       "timings": {
-        "loadMs": 674,
-        "waitMs": 477,
-        "collectMs": 27,
-        "screenshotMs": 88,
-        "rulesMs": 2,
-        "totalMs": 1290
+        "loadMs": 230,
+        "waitMs": 186,
+        "collectMs": 17,
+        "screenshotMs": 68,
+        "rulesMs": 1,
+        "totalMs": 516
       },
       "screenshot": "screenshots/desktop-pairs.png",
       "status": "ok",
@@ -231,9 +231,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     },
     {
@@ -255,12 +255,12 @@
         "id": "mobile-pairs"
       },
       "timings": {
-        "loadMs": 312,
-        "waitMs": 201,
-        "collectMs": 16,
-        "screenshotMs": 66,
+        "loadMs": 177,
+        "waitMs": 189,
+        "collectMs": 11,
+        "screenshotMs": 40,
         "rulesMs": 0,
-        "totalMs": 610
+        "totalMs": 429
       },
       "screenshot": "screenshots/mobile-pairs.png",
       "status": "ok",
@@ -451,9 +451,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     },
     {
@@ -475,12 +475,12 @@
         "id": "normal-only"
       },
       "timings": {
-        "loadMs": 285,
-        "waitMs": 201,
-        "collectMs": 13,
-        "screenshotMs": 73,
+        "loadMs": 183,
+        "waitMs": 190,
+        "collectMs": 7,
+        "screenshotMs": 55,
         "rulesMs": 0,
-        "totalMs": 587
+        "totalMs": 445
       },
       "screenshot": "screenshots/normal-only.png",
       "status": "ok",
@@ -507,9 +507,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     },
     {
@@ -531,12 +531,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 272,
-        "waitMs": 193,
-        "collectMs": 12,
-        "screenshotMs": 85,
+        "loadMs": 165,
+        "waitMs": 187,
+        "collectMs": 8,
+        "screenshotMs": 57,
         "rulesMs": 0,
-        "totalMs": 579
+        "totalMs": 427
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -727,9 +727,9 @@
       "environment": {
         "mode": "browser-viewport",
         "browser": "msedge",
-        "version": "159.0.4402.72",
+        "version": "155.0.4283.45",
         "os": "win32",
-        "node": "v20.15.0"
+        "node": "v24.18.0"
       }
     }
   ],
@@ -748,7 +748,7 @@
     }
   },
   "timings": {
-    "reportMs": 13,
-    "batchMs": 3449
+    "reportMs": 4,
+    "batchMs": 2093
   }
 }

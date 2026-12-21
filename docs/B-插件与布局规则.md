@@ -1,6 +1,6 @@
 # P04 插件机制与布局规则设计 · 成员 B
 
-本稿对应详细分工计划书第五节，记录成员 B 的插件契约、最小插件示例、`layout-overflow` 与 `unexpected-overlap` 两条布局规则、正反例和验证结果。采集字段与调度接口来自 A 的驱动与验收版本（当前 main `168fa82d`）。第 1–2 天的溢出规则见第 3 节，第 3 天起的遮挡规则见第 4 节；差异样例修复与 DOM/像素路线实验另行记录。
+本稿对应详细分工计划书第五节，记录成员 B 的插件契约、最小插件示例、`layout-overflow` 与 `unexpected-overlap` 两条布局规则、正反例和验证结果。采集字段与调度接口来自 A 的驱动与验收版本（原采集基线 `168fa82d`）。第 1–2 天的溢出规则见第 3 节，第 3 天起的遮挡规则见第 4 节；差异样例修复与 DOM/像素路线实验另行记录。
 
 ## 1 插件契约（B → A、C）
 
@@ -100,9 +100,9 @@ const { runs } = await scan({
 
 ## 2 布局规则所需字段清单（B → A）
 
-当前 main（`168fa82d`）的 `src/driver/dom.mjs` 已按 B 首轮提出的需求补齐 `hitBounds`、`pointerEvents`、`ancestors`、`scrollContainer`、`clippedBy` 等字段。下表字段均可从 `captures/<id>.json` 读取：坐标统一为 CSS px，原点为视口左上角；`container` 是直接父元素，`ancestors` 从直接父元素向外逐层列出 `selector`、`bounds`、`overflowX/Y`。
+原采集基线（`168fa82d`）的 `src/driver/dom.mjs` 已按 B 首轮提出的需求补齐 `hitBounds`、`pointerEvents`、`ancestors`、`scrollContainer`、`clippedBy` 等字段。下表字段均可从 `captures/<id>.json` 读取：坐标统一为 CSS px，原点为视口左上角；`container` 是直接父元素，`ancestors` 从直接父元素向外逐层列出 `selector`、`bounds`、`overflowX/Y`。
 
-| 规则 | 字段 | 用途 | 现状（当前 main） |
+| 规则 | 字段 | 用途 | 现状（原采集基线） |
 | --- | --- | --- | --- |
 | 溢出 | `element.selector`、`visible`、`bounds` | 定位、跳过不可见、计算四条边 | 已提供 |
 | 溢出 | `element.container.selector`、`container.bounds` | 越界边界与判定理由 | 已提供（直接父元素） |
@@ -295,7 +295,7 @@ npm run acceptance
 
 本地实际结果（Windows，Node.js v24.22.3，Edge 159.0.4402.55，2026-12-21）：
 
-- `node --test --test-concurrency=2`：**53 项全部通过**（原 41 项 + 遮挡 10 项单元/采集测试 + 2 项浏览器测试）。
+- `node --test --test-concurrency=2`：**PR #5 阶段 53 项全部通过**（原 41 项 + 遮挡 10 项单元/采集测试 + 2 项浏览器测试）。
 - `node scan.mjs config/demo.json artifacts/review-demo`：`desktop-pairs`、`mobile-pairs`、`defect-only` 各 4 条（四条规则各 1 条，含 `unexpected-overlap:#overlap-defect`），`normal-only` 0 条，退出码 0。
 - `node scan.mjs config/overlap.json artifacts/review-overlap`：`overlap-modal-allowed` ok，0 条问题，退出码 0。
 - `node scripts/acceptance.mjs artifacts/acceptance-check`：`passed: true`，四规则全部登记；`full` 12 条（每规则 3 条），`touch-off` 3 条（不再有触控），`load-failure` 4 条并保留后续场景，`rule-error` 3 条且仅触控失败、其余规则结果保留；后两批退出码 1 符合预期。
@@ -315,10 +315,10 @@ npm run acceptance
 
 - **技术路线预实验**：[`docs/B-技术路线对照.md`](./B-技术路线对照.md)、`fixtures/route-compare.html`、`config/route.json`、`scripts/route-compare.mjs`，原始数据与截图归档在 [`docs/examples/route/`](./examples/route/summary.json)。
 - **设计文档供稿**：[`docs/B-设计文档-2.4-2.6.md`](./B-设计文档-2.4-2.6.md)（2.2 的 B 部分、2.4 模块/实体、2.5 异常分支片段、2.6 调用/提供接口、单规则异常样例、代码锚点）；Mermaid 图源在 `docs/mermaid/b-2.4-plugin-entities.mmd`、`docs/mermaid/b-2.6-single-rule-error.mmd`。
-- **答辩 PPT 草稿**：[`docs/P04答辩PPT-草稿.pptx`](./P04答辩PPT-草稿.pptx)（16 页，另有同目录 PDF 预览）；生成脚本 `docs/ppt/build-defense-ppt.py`。
+- [四规则答辩稿](./P04答辩PPT.pptx)与[预览版](./P04答辩PPT.pdf)包含工程验收、性能对照和实验边界。
 
-仍待别人或数据：
+独立标注到位后再进行阈值校准。
 
 - 用 D 的独立标签与误报/漏报样例固定页面、视口和配置，调整 `minBlockedRatio` / `allowedOccluders` 或补充规则例外；每次改动同时复跑正常反例。D 目前没有仓库交付。
-- A 合并 PR #5 并更新 A 的三规则旧文档/归档；最终版本冻结。
-- C 为 `unexpected-overlap` 补中文规则标签和更友好的实测展示，并按可用的最终版本更新演示素材；D 的评估数据补入 PPT 指标页后由 B/组长定稿。
+
+当前检测版本 `876af5c` 共通过 56 项测试与七批验收。布局容差和遮挡比例阈值均保留默认值 0。复跑两种视口的内部路线对照，24 px 越界、5 个受阻点均可复现。正式误报率和漏报率须由独立样本计算。
