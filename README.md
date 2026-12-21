@@ -31,11 +31,13 @@ npm run acceptance
 npm run benchmark
 ```
 
-- `test:all` 运行基础检查和全部自动化测试，包含真实浏览器测试。
-- `acceptance` 逐批验证全启用、关闭触控、加载失败后继续、单条规则出错。查看 `artifacts/acceptance/summary.json` 的 `passed` 和 `artifacts/acceptance/full/index.html`。后两批故意引入错误，验收脚本会核对错误类型及其余检测结果。仅运行正常批次时可用 `npm run scan -- config/demo.json`。
-- `benchmark` 可选。它交替运行 5 轮串行和 5 轮双并发，检查场景顺序、判定和测量值，结果保存在 `artifacts/benchmark/summary.json`。
+- `test:all` 运行基础检查及所有自动化测试，包括打开离线报告、筛选遮挡问题和核对窄屏截图。
+- `acceptance` 运行 7 批、13 个场景。它核对四规则全启用、分别停用触控或遮挡、加载失败后续跑、两种错误阈值和允许指定遮挡层。脚本会检查故意触发的失败，最终以 `artifacts/acceptance/summary.json` 的 `passed` 为准。
+- `benchmark` 交替运行 5 轮串行和 5 轮双并发，逐批核对四条规则、场景顺序和测量值。查看 `artifacts/benchmark/summary.json` 或[本轮性能记录](./docs/examples/benchmark.json)。要另存一轮结果，可运行 `npm run benchmark -- artifacts/benchmark-02`。
 
-[联调验收记录](./docs/A-联调验收.md)列出预期结果和交接步骤。也可直接查看[归档摘要](./docs/examples/acceptance/summary.json)与[完整报告数据](./docs/examples/acceptance/full/report.json)（归档为三规则版本，四规则结果请重新运行 `npm run acceptance` 生成）。离线查看时保留各批目录内的截图、采集文件和 HTML 的相对位置。
+**直接看报告**　解压后双击 `docs/examples/acceptance/full/index.html`，保留同级的截图和采集目录。在规则筛选框中选择 `unexpected-overlap`，应有 3 个场景命中 `#overlap-defect`。取消筛选后，4 个场景共 12 条问题，纯正常页为 0 条。只重跑这一批可用 `npm run scan -- config/demo.json`，然后查看 `artifacts/demo/index.html`。
+
+[联调验收记录](./docs/A-联调验收.md)列出七批结果和 D 的复现步骤。另见[四规则归档摘要](./docs/examples/acceptance/summary.json)与[完整报告数据](./docs/examples/acceptance/full/report.json)。
 
 ### 进阶复现与交接
 

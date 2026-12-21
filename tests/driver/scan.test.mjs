@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { after, before, test } from 'node:test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -90,7 +91,10 @@ test('600: missing target times out, scroll uses CSS pixels at DPR 2, delayed ta
 test('load failure and rule errors keep their stage and do not stop later scenes', async () => {
   const { scenarios } = await loadConfig('config/save.json');
   const [first, second] = scenarios;
-  const config = { [touchRule.id]: { enabled: false }, 'layout-overflow': { enabled: false } };
+  const config = {
+    [touchRule.id]: { enabled: false }, 'layout-overflow': { enabled: false },
+    'unexpected-overlap': { enabled: false }
+  };
   const started = performance.now();
   const { runs } = await createScanner()({
     scenarios: [{ ...second, url: 'fixtures/does-not-exist.html' }, first], capture, config,
@@ -144,4 +148,35 @@ test('concurrency is bounded, opt-in and preserves order after a failure', async
   assert.deepEqual(result.runs.map(r => r.scenario), [1, 2, 3]);
   assert.deepEqual(result.runs.map(r => r.status), ['ok', 'failed', 'ok']);
   assert.match(result.runs[1].error, /expected failure/);
+});
+
+test('offline demo report filters overlap findings by scenario and restores all four rules', async () => {
+  const dir = join(outputDir, 'demo-report');
+  execFileSync(process.execPath, ['scan.mjs', 'config/demo.json', dir], { timeout: 90000 });
+  const page = await browser.newPage();
+  try {
+    await page.goto(pathToFileURL(join(dir, 'index.html')).href);
+    const cards = page.locator('.card:visible');
+    const issues = page.locator('.finding:visible');
+    assert.equal(await cards.count(), 4);
+    assert.equal(await issues.count(), 12);
+    await page.selectOption('#filter-rule', 'unexpected-overlap');
+    assert.deepEqual(await cards.evaluateAll(rows => rows.map(row => row.dataset.scenario)),
+      ['desktop-pairs', 'mobile-pairs', 'defect-only']);
+    assert.equal(await issues.count(), 3);
+    for (const text of await issues.allTextContents()) assert.match(text, /#overlap-defect/);
+    await page.selectOption('#filter-scenario', 'mobile-pairs');
+    assert.equal(await cards.count(), 1);
+    assert.equal(await issues.count(), 1);
+    assert.equal(await cards.locator('img').evaluate(img => img.naturalWidth), 390);
+    await page.selectOption('#filter-scenario', 'normal-only');
+    assert.equal(await cards.count(), 0);
+    assert.equal(await page.locator('#empty-note').isVisible(), true);
+    await page.selectOption('#filter-scenario', '');
+    await page.selectOption('#filter-rule', '');
+    assert.equal(await issues.count(), 12);
+    assert.equal(await page.locator('#empty-note').isVisible(), false);
+  } finally {
+    await page.close();
+  }
 });

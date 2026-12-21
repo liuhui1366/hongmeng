@@ -10,11 +10,12 @@ const normal = demo.scenarios.find(s => s.id === 'normal-only');
 const defect = demo.scenarios.find(s => s.id === 'defect-only');
 const missing = { id: 'missing-page', url: 'fixtures/acceptance-missing.html' };
 const touch = 'small-touch-target';
+const overlap = 'unexpected-overlap';
 const targets = {
   [touch]: '#touch-defect',
   'layout-overflow': '#overflow-defect',
   'unexpected-text-truncation': '#text-defect',
-  'unexpected-overlap': '#overlap-defect'
+  [overlap]: '#overlap-defect'
 };
 
 // Exercise the public CLI, including its exit codes, rather than a mock reporter.
@@ -22,7 +23,19 @@ const batches = [
   { name: 'full', scenarios: demo.scenarios, exit: 0 },
   { name: 'touch-off', scenarios: [normal, defect], config: { [touch]: { enabled: false } }, exit: 0 },
   { name: 'load-failure', scenarios: [missing, defect], exit: 1 },
-  { name: 'rule-error', scenarios: [defect], config: { [touch]: { minSize: 0 } }, exit: 1 }
+  {
+    name: 'rule-error', scenarios: [defect], config: { [touch]: { minSize: 0 } }, exit: 1,
+    failure: { rule: touch, parameter: /minSize/ }
+  },
+  { name: 'overlap-off', scenarios: [normal, defect], config: { [overlap]: { enabled: false } }, exit: 0 },
+  {
+    name: 'overlap-error', scenarios: [defect], config: { [overlap]: { minBlockedRatio: 2 } }, exit: 1,
+    failure: { rule: overlap, parameter: /minBlockedRatio/ }
+  },
+  {
+    name: 'overlap-allowed', scenarios: [defect], exit: 0,
+    config: { [overlap]: { allowedOccluders: ['#cover'] } }, exempt: overlap
+  }
 ];
 
 async function readEvidence(path) {
@@ -62,11 +75,23 @@ async function checkCapture(dir, run, html) {
       assert.equal(withinTarget, false);
       assert.ok(box && x >= box.x && x < box.x + box.width && y >= box.y && y < box.y + box.height);
     }
+    // The same raw hits must survive disabling the rule, a bad threshold or an exemption.
+    const finding = run.findings.find(f => f.ruleId === overlap);
+    if (finding) {
+      const { measured } = finding;
+      assert.equal(measured.sampledPoints, 5);
+      assert.equal(measured.blockedPoints, 5);
+      assert.equal(measured.blockedRatio, 1);
+      assert.equal(measured.occluders.length, 1);
+      assert.equal(measured.occluders[0].selector, '#cover');
+      assert.deepEqual(measured.occluders[0].bounds, covered.hitTests[0].hitBounds);
+      assert.deepEqual(measured.affectedPoints, covered.hitTests.map(({ x, y, hitSelector }) => ({ x, y, hitSelector })));
+    }
     assert.equal(element('#text-defect').hasText, true);
   }
 }
 
-async function verify({ name, scenarios, config = {}, exit }) {
+async function verify({ name, scenarios, config = {}, exit, failure, exempt }) {
   const dir = join(output, name);
   await mkdir(dir, { recursive: true });
   const input = join(dir, 'config.json');
@@ -77,11 +102,16 @@ async function verify({ name, scenarios, config = {}, exit }) {
   const report = JSON.parse(await readEvidence(join(dir, 'report.json')));
   const html = await readEvidence(join(dir, 'index.html'));
   assert.deepEqual(report.runs.map(r => r.scenario.id), scenarios.map(s => s.id));
-  const active = Object.keys(targets).filter(id => config[id]?.enabled !== false);
-  assert.deepEqual(Object.keys(report.config).filter(id => report.config[id].enabled).sort(), active.sort());
+  const effective = Object.fromEntries(Object.keys(targets).map(id => [id, { enabled: true, ...config[id] }]));
+  assert.deepEqual(report.config, effective);
+  const active = Object.keys(effective).filter(id => effective[id].enabled);
+  const expectedSummary = {
+    scenarios: scenarios.length, ok: 0, partial: 0, failed: 0, findings: 0, info: 0, byRule: {}
+  };
   for (const run of report.runs) {
     const id = run.scenario.id;
-    const expected = id === missing.id ? 'failed' : name === 'rule-error' ? 'partial' : 'ok';
+    const expected = id === missing.id ? 'failed' : failure ? 'partial' : 'ok';
+    expectedSummary[expected]++;
     assert.equal(run.status, expected, name + '/' + id);
     assert.ok(html.includes('data-scenario="' + id + '" data-status="' + expected + '"'));
     if (expected === 'failed') {
@@ -89,14 +119,17 @@ async function verify({ name, scenarios, config = {}, exit }) {
       assert.ok(run.error && !run.capture && !run.screenshot && !run.findings);
       continue;
     }
-    const failedRules = expected === 'partial' ? [touch] : [];
-    assert.deepEqual(run.ruleErrors.map(e => e.ruleId), failedRules);
-    if (failedRules.length) {
-      assert.match(run.ruleErrors[0].error, /minSize/);
+    assert.deepEqual(run.ruleErrors.map(e => e.ruleId), failure ? [failure.rule] : []);
+    if (failure) {
+      assert.match(run.ruleErrors[0].error, failure.parameter);
       assert.match(html, /部分失败/);
     }
-    const wanted = id === normal.id ? [] : active.filter(rule => !failedRules.includes(rule)).sort();
+    const wanted = id === normal.id ? [] : active.filter(rule => rule !== failure?.rule && rule !== exempt).sort();
     assert.deepEqual(run.findings.map(f => f.ruleId).sort(), wanted);
+    expectedSummary.findings += wanted.length;
+    for (const rule of wanted) {
+      expectedSummary.byRule[rule] = (expectedSummary.byRule[rule] ?? 0) + 1;
+    }
     for (const finding of run.findings) {
       assert.equal(finding.selector, targets[finding.ruleId]);
       assert.notEqual(finding.level, 'info');
@@ -105,6 +138,7 @@ async function verify({ name, scenarios, config = {}, exit }) {
     if (!wanted.length) assert.match(html, /未发现问题/);
     await checkCapture(dir, run, html);
   }
+  assert.deepEqual(report.summary, expectedSummary);
   console.log(name, '通过', report.runs.map(r => r.scenario.id + '=' + r.status).join(' '));
   return {
     name, exitCode: result.status, config: name + '/config.json', html: name + '/index.html',

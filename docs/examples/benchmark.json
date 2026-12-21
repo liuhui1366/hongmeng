@@ -26,6 +26,10 @@
           "selector": "#overflow-defect"
         },
         {
+          "ruleId": "unexpected-overlap",
+          "selector": "#overlap-defect"
+        },
+        {
           "ruleId": "unexpected-text-truncation",
           "selector": "#text-defect"
         }
@@ -46,6 +50,10 @@
         {
           "ruleId": "layout-overflow",
           "selector": "#overflow-defect"
+        },
+        {
+          "ruleId": "unexpected-overlap",
+          "selector": "#overlap-defect"
         },
         {
           "ruleId": "unexpected-text-truncation",
@@ -79,6 +87,10 @@
           "selector": "#overflow-defect"
         },
         {
+          "ruleId": "unexpected-overlap",
+          "selector": "#overlap-defect"
+        },
+        {
           "ruleId": "unexpected-text-truncation",
           "selector": "#text-defect"
         }
@@ -89,127 +101,127 @@
     {
       "round": 1,
       "concurrency": 1,
-      "batchMs": 3344,
-      "reportMs": 10,
+      "batchMs": 3727,
+      "reportMs": 17,
       "sceneMs": {
-        "desktop-pairs": 1344,
-        "mobile-pairs": 581,
-        "normal-only": 555,
-        "defect-only": 545
+        "desktop-pairs": 1320,
+        "mobile-pairs": 819,
+        "normal-only": 687,
+        "defect-only": 544
       }
     },
     {
       "round": 1,
       "concurrency": 2,
-      "batchMs": 2582,
-      "reportMs": 14,
+      "batchMs": 3066,
+      "reportMs": 12,
       "sceneMs": {
-        "desktop-pairs": 1429,
-        "mobile-pairs": 1435,
-        "normal-only": 689,
-        "defect-only": 751
+        "desktop-pairs": 1611,
+        "mobile-pairs": 1790,
+        "normal-only": 910,
+        "defect-only": 942
       }
     },
     {
       "round": 2,
       "concurrency": 2,
-      "batchMs": 2518,
-      "reportMs": 9,
+      "batchMs": 3125,
+      "reportMs": 20,
       "sceneMs": {
-        "desktop-pairs": 1399,
-        "mobile-pairs": 1412,
-        "normal-only": 672,
-        "defect-only": 742
+        "desktop-pairs": 1607,
+        "mobile-pairs": 1621,
+        "normal-only": 966,
+        "defect-only": 1050
       }
     },
     {
       "round": 2,
       "concurrency": 1,
-      "batchMs": 2960,
-      "reportMs": 13,
-      "sceneMs": {
-        "desktop-pairs": 1100,
-        "mobile-pairs": 531,
-        "normal-only": 514,
-        "defect-only": 493
-      }
-    },
-    {
-      "round": 3,
-      "concurrency": 1,
-      "batchMs": 3012,
-      "reportMs": 10,
-      "sceneMs": {
-        "desktop-pairs": 1097,
-        "mobile-pairs": 547,
-        "normal-only": 499,
-        "defect-only": 501
-      }
-    },
-    {
-      "round": 3,
-      "concurrency": 2,
-      "batchMs": 2569,
+      "batchMs": 3564,
       "reportMs": 14,
       "sceneMs": {
-        "desktop-pairs": 1457,
-        "mobile-pairs": 1445,
-        "normal-only": 750,
-        "defect-only": 750
+        "desktop-pairs": 1372,
+        "mobile-pairs": 675,
+        "normal-only": 576,
+        "defect-only": 554
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 1,
+      "batchMs": 3663,
+      "reportMs": 15,
+      "sceneMs": {
+        "desktop-pairs": 1400,
+        "mobile-pairs": 686,
+        "normal-only": 577,
+        "defect-only": 600
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 2,
+      "batchMs": 2978,
+      "reportMs": 15,
+      "sceneMs": {
+        "desktop-pairs": 1741,
+        "mobile-pairs": 1752,
+        "normal-only": 748,
+        "defect-only": 842
       }
     },
     {
       "round": 4,
       "concurrency": 2,
-      "batchMs": 2478,
-      "reportMs": 16,
-      "sceneMs": {
-        "desktop-pairs": 1504,
-        "mobile-pairs": 1344,
-        "normal-only": 729,
-        "defect-only": 664
-      }
-    },
-    {
-      "round": 4,
-      "concurrency": 1,
-      "batchMs": 3056,
-      "reportMs": 13,
-      "sceneMs": {
-        "desktop-pairs": 1134,
-        "mobile-pairs": 542,
-        "normal-only": 532,
-        "defect-only": 517
-      }
-    },
-    {
-      "round": 5,
-      "concurrency": 1,
-      "batchMs": 3175,
-      "reportMs": 10,
-      "sceneMs": {
-        "desktop-pairs": 1176,
-        "mobile-pairs": 507,
-        "normal-only": 509,
-        "defect-only": 505
-      }
-    },
-    {
-      "round": 5,
-      "concurrency": 2,
-      "batchMs": 2427,
+      "batchMs": 2746,
       "reportMs": 11,
       "sceneMs": {
-        "desktop-pairs": 1214,
-        "mobile-pairs": 1372,
-        "normal-only": 724,
-        "defect-only": 662
+        "desktop-pairs": 1447,
+        "mobile-pairs": 1648,
+        "normal-only": 833,
+        "defect-only": 717
+      }
+    },
+    {
+      "round": 4,
+      "concurrency": 1,
+      "batchMs": 3291,
+      "reportMs": 15,
+      "sceneMs": {
+        "desktop-pairs": 1225,
+        "mobile-pairs": 559,
+        "normal-only": 632,
+        "defect-only": 532
+      }
+    },
+    {
+      "round": 5,
+      "concurrency": 1,
+      "batchMs": 3924,
+      "reportMs": 13,
+      "sceneMs": {
+        "desktop-pairs": 1697,
+        "mobile-pairs": 674,
+        "normal-only": 588,
+        "defect-only": 550
+      }
+    },
+    {
+      "round": 5,
+      "concurrency": 2,
+      "batchMs": 2854,
+      "reportMs": 14,
+      "sceneMs": {
+        "desktop-pairs": 1576,
+        "mobile-pairs": 1809,
+        "normal-only": 777,
+        "defect-only": 660
       }
     }
   ],
   "medianBatchMs": {
-    "serialMs": 3056,
-    "parallelMs": 2518
+    "serialMs": 3663,
+    "parallelMs": 2978
   },
-  "reductionPercent": 17.6
+  "reductionPercent": 18.7
 }

@@ -8,6 +8,9 @@
     "layout-overflow": {
       "enabled": true
     },
+    "unexpected-overlap": {
+      "enabled": true
+    },
     "unexpected-text-truncation": {
       "enabled": true
     }
@@ -32,8 +35,8 @@
         "id": "missing-page"
       },
       "timings": {
-        "loadMs": 362,
-        "totalMs": 403
+        "loadMs": 524,
+        "totalMs": 577
       },
       "status": "failed",
       "stage": "load",
@@ -58,12 +61,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 351,
-        "waitMs": 300,
-        "collectMs": 24,
-        "screenshotMs": 83,
+        "loadMs": 405,
+        "waitMs": 327,
+        "collectMs": 25,
+        "screenshotMs": 81,
         "rulesMs": 2,
-        "totalMs": 777
+        "totalMs": 855
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -126,6 +129,80 @@
           "unit": "CSS px",
           "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
           "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#overlap-defect",
+          "bounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 5,
+            "blockedRatio": 1,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#cover",
+                "bounds": {
+                  "x": 854,
+                  "y": 359,
+                  "width": 142,
+                  "height": 48
+                },
+                "hitPoints": 5,
+                "intersection": {
+                  "x": 854,
+                  "y": 359,
+                  "width": 142,
+                  "height": 48
+                },
+                "intersectionArea": 6816,
+                "intersectionRatio": 1
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 925,
+                "y": 383,
+                "hitSelector": "#cover"
+              },
+              {
+                "x": 889.5,
+                "y": 371,
+                "hitSelector": "#cover"
+              },
+              {
+                "x": 960.5,
+                "y": 371,
+                "hitSelector": "#cover"
+              },
+              {
+                "x": 889.5,
+                "y": 395,
+                "hitSelector": "#cover"
+              },
+              {
+                "x": 960.5,
+                "y": 395,
+                "hitSelector": "#cover"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 5 个被 #cover 拦截（100%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
         },
         {
           "selector": "#text-defect",
@@ -191,16 +268,17 @@
     "ok": 1,
     "partial": 0,
     "failed": 1,
-    "findings": 3,
+    "findings": 4,
     "info": 0,
     "byRule": {
       "small-touch-target": 1,
       "layout-overflow": 1,
+      "unexpected-overlap": 1,
       "unexpected-text-truncation": 1
     }
   },
   "timings": {
     "reportMs": 7,
-    "batchMs": 1527
+    "batchMs": 1756
   }
 }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P04 · 多屏适配检查报告</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#f5f7fa;color:#1f2937;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.top{max-width:1180px;margin:0 auto 16px}
+h1{font-size:24px;margin:0 0 8px}
+.summary{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px;color:#374151}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:10px 14px}
+.filters label{display:inline-flex;gap:6px;align-items:center}
+.filters select,.filters input{font:inherit}
+main{max-width:1180px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.card[hidden]{display:none}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2{font-size:18px;margin:0}
+.badge{font-size:13px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e6f4ef;color:#046c4e}
+.badge.warn{background:#fef3c7;color:#92400e}
+.badge.fail{background:#fee2e2;color:#991b1b}
+.meta{color:#4b5563;margin:6px 0}
+.shot{position:relative;display:block;width:max-content;max-width:100%;border:1px solid #d9e2ec;border-radius:6px;overflow:hidden;margin:8px 0;background:#fff}
+.shot img{display:block;max-width:100%;height:auto}
+.box{position:absolute;border:2px solid #dc2626;background:rgba(220,38,38,.12);box-shadow:0 0 0 1px rgba(255,255,255,.8);pointer-events:none}
+.findings{list-style:none;padding:0;margin:10px 0}
+.finding{border:1px solid #e5e7eb;border-left:4px solid #dc2626;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.finding.info{border-left-color:#2563eb}
+.finding[hidden]{display:none}
+.finding p{margin:2px 0}
+.finding-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rule{font-size:12px;color:#6b7280}
+.measure{color:#374151;font-size:13px}
+.error-line{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px 10px}
+details{border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;margin:8px 0}
+summary{cursor:pointer}
+.allowed{background:#f8fafc}
+.rule-errors{background:#fff7ed;border-color:#fed7aa}
+.rule-errors li[hidden]{display:none}
+.links{display:flex;gap:12px;margin:6px 0 0}
+a{color:#0369a1}
+pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
+.empty{max-width:1180px;margin:16px auto;color:#6b7280}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>P04 · 多屏适配检查报告</h1>
+  <div class="summary"><span>场景 <b>1</b></span>
+    <span>完整执行 <b>0</b></span>
+    <span>部分失败 <b>1</b></span>
+    <span>失败 <b>0</b></span>
+    <span>问题 <b>3</b></span>
+    <span>设计允许信息 <b>0</b></span></div>
+  <div class="filters">
+    <label>场景 <select id="filter-scenario"><option value="">全部场景</option><option value="defect-only">defect-only</option></select></label>
+    <label>规则 <select id="filter-rule"><option value="">全部规则</option><option value="layout-overflow">layout-overflow</option><option value="small-touch-target">触控目标过小（small-touch-target）</option><option value="unexpected-overlap">unexpected-overlap</option><option value="unexpected-text-truncation">非预期文字截断（unexpected-text-truncation）</option></select></label>
+    <label><input type="checkbox" id="filter-failed"> 只看失败 / 部分失败</label>
+    <span>显示 <b id="visible-count">1</b> / 1 个场景</span>
+    <a href="report.json">批次 JSON</a>
+  </div>
+  <details class="config"><summary>规则配置</summary><pre>{
+  &quot;small-touch-target&quot;: {
+    &quot;enabled&quot;: true
+  },
+  &quot;layout-overflow&quot;: {
+    &quot;enabled&quot;: true
+  },
+  &quot;unexpected-overlap&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;minBlockedRatio&quot;: 2
+  },
+  &quot;unexpected-text-truncation&quot;: {
+    &quot;enabled&quot;: true
+  }
+}</pre></details>
+</header>
+<p class="empty" id="empty-note" hidden>没有符合筛选条件的场景。</p>
+<main><article class="card" data-scenario="defect-only" data-status="partial">
+    <header><h2>defect-only</h2><span class="badge fail">部分失败（1 条规则错误）</span></header>
+    <p class="meta">实际视口 1280 × 960 CSS px · 1305 ms</p>
+    <div class="shot"><img src="screenshots/defect-only.png" alt="defect-only 视口截图"><span class="box" style="left:26.484%;top:70.208%;width:2.500%;height:3.333%" title="small-touch-target · #touch-defect"></span><span class="box" style="left:20.703%;top:36.875%;width:15.937%;height:6.042%" title="layout-overflow · #overflow-defect"></span><span class="box" style="left:65.234%;top:70.104%;width:14.063%;height:3.542%" title="unexpected-text-truncation · #text-defect"></span></div>
+
+    <ul class="findings"><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#touch-defect</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域宽度和高度均低于配置阈值</p>
+      <p class="measure">实测 32 × 32 CSS px · 阈值 44 CSS px · 触发 宽高均不足</p>
+
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#overflow-defect</code>
+      <span class="rule">layout-overflow</span></div>
+      <p>右侧溢出 24 CSS px；超过容器 :root &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：右侧 24 CSS px · 容差 0 CSS px · 容器 :root &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) &gt; :nth-child(2) &gt; :nth-child(2) &gt; :nth-child(1) · 最大 24 CSS px</p>
+
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#text-defect</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">clientWidth 180 · clientHeight 34 · scrollWidth 180 · scrollHeight 48 CSS px</p>
+
+    </li></ul>
+
+    <details class="rule-errors" open><summary>规则失败（1 条；其余规则结果已保留）</summary><ul><li data-rule="unexpected-overlap"><code>unexpected-overlap</code>：unexpected-overlap.minBlockedRatio 必须是 0 到 1 之间的数</li></ul></details>
+    <p class="links"><a href="captures/defect-only.json">采集 JSON</a> <a href="screenshots/defect-only.png">原始截图</a></p>
+  </article></main>
+<script>
+(function () {
+  var scenario = document.getElementById('filter-scenario');
+  var rule = document.getElementById('filter-rule');
+  var failed = document.getElementById('filter-failed');
+  var count = document.getElementById('visible-count');
+  var empty = document.getElementById('empty-note');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var visible = (!scenario.value || card.dataset.scenario === scenario.value) &&
+        (!failed.checked || card.dataset.status !== 'ok');
+      var matched = false;
+      Array.prototype.forEach.call(card.querySelectorAll('[data-rule]'), function (item) {
+        var ok = !rule.value || item.dataset.rule === rule.value;
+        item.hidden = !ok;
+        if (ok) matched = true;
+      });
+      if (rule.value && card.dataset.status === 'ok' && !matched) visible = false;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    count.textContent = String(shown);
+    empty.hidden = shown !== 0;
+  }
+  [scenario, rule, failed].forEach(function (el) { el.addEventListener('change', apply); });
+  apply();
+})();
+</script>
+</body>
+</html>
