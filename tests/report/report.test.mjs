@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeReport } from '../../src/report/report.mjs';
@@ -154,4 +155,38 @@ test('renders layout-overflow measured objects without [object Object]', async (
   assert.doesNotMatch(html, /\[object Object\]/);
   assert.equal(result.summary.findings, 1);
   assert.deepEqual(result.summary.byRule, { 'layout-overflow': 1 });
+});
+
+// Exercise the CLI so the report sees the same registered rules as the scanner.
+async function scanNarrow(name, config) {
+  const dir = join(root, name);
+  const path = join(root, name + '.json');
+  const { defaults, scenarios } = JSON.parse(await readFile('config/save.json', 'utf8'));
+  await writeFile(path, JSON.stringify({ defaults, scenarios: [scenarios[0]], config }));
+  execFileSync(process.execPath, ['scan.mjs', path, dir], { timeout: 30000 });
+  const report = JSON.parse(await readFile(join(dir, 'report.json'), 'utf8'));
+  assert.equal(report.runs[0].status, 'ok');
+  assert.deepEqual(report.runs[0].findings, []);
+  return { report, html: await readFile(join(dir, 'index.html'), 'utf8') };
+}
+
+test('disabling touch alone leaves unlisted layout and text rules enabled', async () => {
+  const { report, html } = await scanNarrow('touch-off', {
+    'small-touch-target': { enabled: false, minSize: 48 }
+  });
+  assert.match(html, /未发现问题/);
+  assert.doesNotMatch(html, /规则已停用/);
+  assert.deepEqual(report.config['small-touch-target'], { enabled: false, minSize: 48 });
+  assert.equal(report.config['layout-overflow'].enabled, true);
+  assert.equal(report.config['unexpected-text-truncation'].enabled, true);
+});
+
+test('disabling every registered rule shows the disabled badge', async () => {
+  const { html } = await scanNarrow('all-off', {
+    'small-touch-target': { enabled: false },
+    'layout-overflow': { enabled: false },
+    'unexpected-text-truncation': { enabled: false }
+  });
+  assert.match(html, /规则已停用/);
+  assert.doesNotMatch(html, /未发现问题/);
 });

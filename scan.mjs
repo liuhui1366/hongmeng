@@ -13,6 +13,12 @@ async function main() {
     if (!plugins.some(rule => rule.id === id)) throw new Error('未注册规则 ' + id);
   }
 
+  // The runner enables omitted rules by default. Report every registered rule
+  // so disabling just one cannot be mistaken for disabling the whole scan.
+  const reportConfig = Object.fromEntries(plugins.map(({ id }) => [
+    id, { enabled: true, ...options.config[id] }
+  ]));
+
   const outputDir = resolve(output);
   const started = performance.now();
   const browser = await launchBrowser();
@@ -21,7 +27,7 @@ async function main() {
     const result = await scan({
       ...options,
       capture: createCapture(browser, outputDir),
-      report: ({ runs }) => writeReport({ runs, config: options.config, outputDir, started })
+      report: ({ runs }) => writeReport({ runs, config: reportConfig, outputDir, started })
     });
     for (const run of result.runs) {
       const findings = run.findings ?? [];
