@@ -170,7 +170,7 @@ async function scanNarrow(name, config) {
   return { report, html: await readFile(join(dir, 'index.html'), 'utf8') };
 }
 
-test('disabling touch alone leaves unlisted layout and text rules enabled', async () => {
+test('disabling touch alone leaves unlisted layout, overlap and text rules enabled', async () => {
   const { report, html } = await scanNarrow('touch-off', {
     'small-touch-target': { enabled: false, minSize: 48 }
   });
@@ -178,6 +178,7 @@ test('disabling touch alone leaves unlisted layout and text rules enabled', asyn
   assert.doesNotMatch(html, /规则已停用/);
   assert.deepEqual(report.config['small-touch-target'], { enabled: false, minSize: 48 });
   assert.equal(report.config['layout-overflow'].enabled, true);
+  assert.equal(report.config['unexpected-overlap'].enabled, true);
   assert.equal(report.config['unexpected-text-truncation'].enabled, true);
 });
 
@@ -185,6 +186,7 @@ test('disabling every registered rule shows the disabled badge', async () => {
   const { html } = await scanNarrow('all-off', {
     'small-touch-target': { enabled: false },
     'layout-overflow': { enabled: false },
+    'unexpected-overlap': { enabled: false },
     'unexpected-text-truncation': { enabled: false }
   });
   assert.match(html, /规则已停用/);

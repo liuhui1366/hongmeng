@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph ext["周边模块（灰底）"]
+    A1["createScanner()<br/>scanner.mjs · A"]
+    A2["runScenarios()<br/>scheduler/run.mjs · A"]
+    A3["readPage() / createCapture()<br/>driver/dom.mjs · A"]
+    C1["touchRule / textRule<br/>C"]
+    C2["writeReport()<br/>report/report.mjs · C"]
+  end
+  subgraph b["B 的规则插件层"]
+    R1["createRuleRunner(plugins)<br/>函数 · src/plugins/runner.mjs"]
+    R2["runRules(context, config)<br/>异步闭包 · src/plugins/runner.mjs"]
+    O1["overflowRule {id, run}<br/>插件对象 · src/rules/overflow.mjs"]
+    O2["overlapRule {id, run}<br/>插件对象 · src/rules/overlap.mjs"]
+    E1["exampleDisabledRule<br/>示例插件 · docs/examples/plugins"]
+  end
+  A1 -->|"传入插件数组 plugins"| R1
+  R1 -->|"返回"| R2
+  A2 -->|"context, config[ruleId]"| R2
+  R2 -->|"rule.run(context, options)"| O1
+  R2 -->|"rule.run(context, options)"| O2
+  R2 -.->|"同一插件接口"| C1
+  E1 -.->|"接入示例"| C1
+  A3 -->|"capture 上下文 elements"| R2
+  R2 -->|"findings[] + ruleErrors[]"| A2
+  A2 -->|"runs[]"| C2
+  classDef external fill:#e5e7eb,color:#111827,stroke:#6b7280
+  class A1,A2,A3,C1,C2 external

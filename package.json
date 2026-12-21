@@ -3,11 +3,12 @@
   "private": true,
   "scripts": {
     "test": "node smoke.mjs",
-    "test:rules": "node --test tests/plugins/runner.test.mjs tests/rules/overflow.test.mjs tests/rules/overflow.browser.test.mjs tests/rules/touch.test.mjs tests/rules/text.test.mjs tests/report/report.test.mjs",
+    "test:rules": "node --test tests/plugins/runner.test.mjs tests/rules/overflow.test.mjs tests/rules/overflow.browser.test.mjs tests/rules/overlap.test.mjs tests/rules/overlap.browser.test.mjs tests/rules/touch.test.mjs tests/rules/text.test.mjs tests/report/report.test.mjs",
     "test:driver": "node --test tests/driver/dom.test.mjs tests/driver/scan.test.mjs",
     "test:all": "node smoke.mjs && node --test --test-concurrency=2",
     "acceptance": "node scripts/acceptance.mjs",
     "benchmark": "node scripts/benchmark.mjs",
+    "route-compare": "node scripts/route-compare.mjs",
     "scan": "node scan.mjs"
   },
   "dependencies": {

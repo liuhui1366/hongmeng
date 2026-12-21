@@ -1,0 +1,32 @@
+sequenceDiagram
+  participant S as runScenarios (A)
+  participant E as runRules (B)
+  participant R as rule.run (B/C 插件)
+  participant W as writeReport (C)
+  S->>E: runRules(context, config)
+  loop 每个规则，按注册顺序
+    alt enabled === false
+      E->>E: 跳过，不调用 run
+    else 启用
+      E->>R: await rule.run(context, options)
+      alt 正常返回 finding[]
+        R-->>E: findings[]
+        E->>E: 逐条补 ruleId = id
+      else 抛错 / 返回非数组 / 条目非对象
+        R--xE: Error 或非法返回值
+        E->>E: ruleErrors.push({ruleId: id, error: message})
+        E->>E: 继续下一条规则
+      end
+    end
+  end
+  E-->>S: {findings, ruleErrors}
+  alt ruleErrors 非空
+    S->>S: status = 'partial'，保留 findings
+  else 无规则错误
+    S->>S: status = 'ok'，findings 正常保留
+  end
+  opt 采集抛错
+    S->>S: status = 'failed'，stage = 'capture'/'load'/'wait'...
+  end
+  S->>W: report({runs})
+  W->>W: findings 与 ruleErrors 分开展示

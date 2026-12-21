@@ -1,6 +1,6 @@
 # P04 插件机制与布局规则设计 · 成员 B
 
-本稿对应详细分工计划书第五节，记录首轮交接（第 1–2 天）的插件契约、最小插件示例和 `layout-overflow` 规则 v1。采集字段与调度接口来自 A 的 `feature/driver`（PR #1，提交 `cca4ac50`）。非预期遮挡规则、差异样例修复和后续联调在下一轮补充。
+本稿对应详细分工计划书第五节，记录成员 B 的插件契约、最小插件示例、`layout-overflow` 与 `unexpected-overlap` 两条布局规则、正反例和验证结果。采集字段与调度接口来自 A 的驱动与验收版本（当前 main `168fa82d`）。第 1–2 天的溢出规则见第 3 节，第 3 天起的遮挡规则见第 4 节；差异样例修复与 DOM/像素路线实验另行记录。
 
 ## 1 插件契约（B → A、C）
 
@@ -100,21 +100,21 @@ const { runs } = await scan({
 
 ## 2 布局规则所需字段清单（B → A）
 
-已按 `feature/driver`（`cca4ac50`）的 `src/driver/dom.mjs` 与 `docs/examples/save/captures/*.json` 核对：坐标统一为 CSS px，原点视口左上角；`container` 是元素的直接父元素。我在本机用该分支跑过 `npm run test:driver`（8/8 通过）与 `npm run scan`，输出与 A 的交接文档一致。
+当前 main（`168fa82d`）的 `src/driver/dom.mjs` 已按 B 首轮提出的需求补齐 `hitBounds`、`pointerEvents`、`ancestors`、`scrollContainer`、`clippedBy` 等字段。下表字段均可从 `captures/<id>.json` 读取：坐标统一为 CSS px，原点为视口左上角；`container` 是直接父元素，`ancestors` 从直接父元素向外逐层列出 `selector`、`bounds`、`overflowX/Y`。
 
-| 规则 | 字段 | 用途 | 现状 |
+| 规则 | 字段 | 用途 | 现状（当前 main） |
 | --- | --- | --- | --- |
-| 溢出 | `element.selector`、`visible`、`bounds` | 定位、跳过不可见、计算四条边 | 已有 |
-| 溢出 | `element.container.selector`、`container.bounds` | 越界边界与判定理由 | 已有（直接父元素） |
-| 溢出 | `container.overflowX/overflowY`、`clientWidth/Height`、`scrollWidth/Height` | 判断哪一轴按设计可滚动 | 已有 |
-| 通用 | `context.viewport`、`scroll`、`devicePixelRatio`、`visualViewport`、`image`、`screenshot` | 坐标系、截图对齐、环境记录 | 已有 |
-| 遮挡 | `element.visibleBounds` | 目标有效区域与采样范围 | 已有（与视口、裁切祖先相交的近似） |
-| 遮挡 | `element.hitTests[{ x, y, hitSelector, withinTarget }]` | 有效区域实际命中，`withinTarget` 用 `node.contains(hit)` 判断，自身子元素命中算真 | 已有（中心 + 四象限中心共 5 点） |
-| 遮挡 | 命中对象的 `bounds` / 属性 | 报告遮挡元素覆盖范围、先做矩形交集筛候选 | **待补**：`hitSelector` 只有选择器；遮挡层未列入 `scenario.selectors` 时不在 `elements` 中。建议每个采样点补 `hitBounds` 或可按 selector 查到的命中元素记录 |
-| 遮挡 | `pointerEvents` | 目标设 `pointer-events:none` 时命中会落空，但不算遮挡；需要忽略条件 | **待补**（或规则约定只检查 `interactive && !disabled`） |
-| 溢出/遮挡 | 祖先链 / 最近滚动容器 | 支持指定任意外层容器、嵌套滚动容器 | **待补**：当前只有直接父元素；v1 规则只用直接父元素 |
+| 溢出 | `element.selector`、`visible`、`bounds` | 定位、跳过不可见、计算四条边 | 已提供 |
+| 溢出 | `element.container.selector`、`container.bounds` | 越界边界与判定理由 | 已提供（直接父元素） |
+| 溢出 | `container.overflowX/overflowY`、`clientWidth/Height`、`scrollWidth/Height` | 判断哪一轴按设计可滚动 | 已提供 |
+| 通用 | `context.viewport`、`scroll`、`devicePixelRatio`、`visualViewport`、`image`、`screenshot` | 坐标系、截图对齐、环境记录 | 已提供 |
+| 遮挡 | `element.interactive`、`visible`、`disabled`、`pointerEvents` | 只检查可见、未禁用、可交互且接收指针的目标 | 已提供 |
+| 遮挡 | `element.bounds`、`visibleBounds` | 目标定位与有效采样区（与视口、裁切祖先相交的近似）；5 个采样点位于 `visibleBounds` | 已提供 |
+| 遮挡 | `element.hitTests[{ x, y, hitSelector, hitBounds, withinTarget }]` | 有效区实际命中；`hitBounds` 为命中对象包围盒；`withinTarget` 用 `node.contains(hit)` 判断，自身后代为真 | 已提供（中心 + 四象限中心共 5 点） |
+| 遮挡诊断 | `element.ancestors`、`scrollContainer`、`clippedBy` | 判断裁切与嵌套滚动来源；本轮规则未直接依赖 | 已提供 |
+| 溢出后续 | `element.ancestors`、`element.scrollContainer` | 未来可支持任意外层容器、嵌套滚动边界 | 已提供，v1 溢出规则仍只用直接父容器 |
 
-上述三项“待补”已在 PR #1 的 B 侧接口复核里向 A 提出，不阻塞第 1–2 天交付。
+首轮列出的三个待补字段（`hitBounds`、`pointerEvents`、祖先/滚动容器信息）已由 A 在 PR #4 补齐；第 4 节的遮挡规则已使用 `hitTests.hitBounds` 和 `pointerEvents`。
 
 ## 3 `layout-overflow` 规则 v1
 
@@ -171,7 +171,7 @@ npm run test:rules
 npm run scan -- config/layout.json
 ```
 
-`npm run test:rules` 运行 `tests/plugins/runner.test.mjs`、`tests/rules/overflow.test.mjs`、`tests/rules/overflow.browser.test.mjs`：纯模拟上下文验证 24 CSS px 的几何样例、容差与滚动豁免；真实浏览器采集验证同一入口下的三种场景。最近一次本地实际结果（Windows、Node.js v24.22.3、Edge、2026-12-19）：
+`npm run test:rules` 包含 B 的 `tests/plugins/runner.test.mjs`、`tests/rules/overflow.test.mjs`、`tests/rules/overflow.browser.test.mjs` 以及 C 的触控、文字、报告测试：纯模拟上下文验证 24 CSS px 的几何样例、容差与滚动豁免；真实浏览器采集验证同一入口下的三种场景。溢出规则首轮本地实际结果（Windows、Node.js v24.22.3、Edge、2026-12-19）：
 
 | 场景 ID | 页面与视口 | 待测元素 | 预期 | 实际 |
 | --- | --- | --- | --- | --- |
@@ -185,7 +185,7 @@ npm run scan -- config/layout.json
 
 ### 3.5 已知局限
 
-- **只比较直接父容器**：若元素外层还有更合适的指定容器或嵌套滚动容器，v1 拿不到它的边界与滚动策略（见第 2 节待补字段）；可能出现按直接父容器报出、但按外层容器本应豁免（或相反）的情况。
+- **只比较直接父容器**：A 已提供 `ancestors`、`scrollContainer`、`clippedBy` 字段，但 v1 溢出规则仍只用 `element.container`；若外层还有更合适的指定容器或嵌套滚动容器，可能出现按直接父容器报出、但按外层容器本应豁免（或相反）的情况，后续可用这些字段升级。
 - **按轴豁免较粗**：容器某轴可滚动时，该轴上的所有越界都不报；如果容器意外地把不该滚的内容设成 `auto`，规则按约定视为设计允许，需要 D 在标签里说明或后续增补更细的判定。
 - **不单独做文档/视口级溢出**：页面没有容器、或直接父容器比视口宽时，不会按视口边界另算；翻页滚动导致的视口外坐标也不在 v1 的判定范围。
 - **只判盒子几何**：不检查 `outline`、阴影、伪元素、Canvas 内容；`bounds` 来自 `getBoundingClientRect`，已包含 transform 后的视觉盒子；不看 z-index/绘制顺序（属于遮挡规则）。
@@ -194,5 +194,131 @@ npm run scan -- config/layout.json
 
 ### 3.6 下一步
 
-- 按第 2 节向 A 确认的三个字段，实现 `unexpected-overlap`：先按矩形交集筛候选，再用 `hitTests` 核对目标有效区域；正例为固定层盖住按钮，反例包括“命中自身子元素”和设计允许的模态弹层；写明 5 点采样盲区与忽略条件。
+- `unexpected-overlap` 已实现，见第 4 节。
 - 用 D 的误报/漏报样例固定页面、尺寸和配置后修复判定，并把结论补进本稿与测试。
+
+## 4 `unexpected-overlap` 规则
+
+### 4.1 标识、输入与参数
+
+| 项 | 值 |
+| --- | --- |
+| 规则 ID | `unexpected-overlap` |
+| 入口 | `src/rules/overlap.mjs` 导出 `overlapRule`；`scanner.mjs` 导出并默认注册；`scan.mjs` 正式入口插件列表已接入 |
+| 目标 | `interactive === true`、`visible !== false`、`disabled !== true`、`pointerEvents !== 'none'`、`bounds`/`visibleBounds` 为正尺寸、且有 `hitTests` 采样点的元素 |
+| 判定输入 | `element.visibleBounds`、`element.hitTests[{ x, y, hitSelector, hitBounds, withinTarget }]`、`element.pointerEvents` |
+| 参数 | `allowedOccluders`：字符串数组，默认 `[]`；`hitSelector` 精确匹配，或以 `pattern + ' '` / `pattern + ' > '` 开头的后代前缀匹配（如 `#modal-layer` 可豁免其内部所有后代）。`minBlockedRatio`：默认 `0`，取值 0–1；非预期遮挡采样点占全部采样点的比例达到该值才报 |
+| 输出 | 每个目标至多一条 `level: 'error'` 的 finding；`ruleId` 由执行器补 |
+| 单位 | 坐标、交集与面积用 CSS px（面积是 CSS px² 的数值）；`blockedRatio`、`intersectionRatio` 为 0–1 的比值 |
+
+### 4.2 判定步骤
+
+1. 只检查可交互、可见、未禁用且 `pointerEvents !== 'none'` 的目标。禁用控件、非交互内容和 `pointer-events:none` 的目标不报：后者本来就不接收指针，命中落空不能归因于遮挡。`visibleBounds` 缺失（旧采集或 mock）时退回 `bounds`；为 `null` 或非正面积则跳过。
+2. 遍历 `hitTests`：`withinTarget === true` 表示实际命中目标自身或其后代（包括按钮内的图标、文字子节点），不算遮挡。`withinTarget !== true` 且有 `hitSelector` 的点先记为被拦截。
+3. 若命中的 `hitSelector` 匹配 `allowedOccluders`，该点按设计允许忽略（计入 `measured.allowedPoints`），不进入 finding；其余点为“非预期遮挡点”。
+4. 没有非预期遮挡点，或 `blockedPoints / sampledPoints < minBlockedRatio` → 不报。`blockedRatio` 是采样点比例，不是真实覆盖面积。
+5. 按 `hitSelector` 汇总实际命中的遮挡元素：`selector`、`bounds`（取 `hitBounds`）、`hitPoints`、`intersection`（`visibleBounds ∩ hitBounds` 的正面积矩形）、`intersectionArea`、`intersectionRatio`（交集面积 / 可见区面积）。这只是候选遮挡范围的矩形近似；**触发条件是 `hitTests` 的真实命中，而不是矩形相交**。
+6. 输出 `affectedPoints`（每个非预期遮挡点的 `{ x, y, hitSelector }`）、`sampledPoints`、`blockedPoints`、`blockedRatio`、`threshold`、`occluders` 与 `reason`；顶层 `bounds` 保留目标完整矩形，`visibleBounds` 保留有效采样区。
+
+补充：若缺 `hitBounds`（旧采集或 mock），仍以真实命中判定并记录点数，但该遮挡元素的 `bounds`、`intersection`、`intersectionArea`、`intersectionRatio` 为 `null`。若某点 `withinTarget !== true` 但 `hitSelector` 为空，无法归属遮挡者，不计入。
+
+### 4.3 输出字段与真实示例
+
+| 字段 | 含义 |
+| --- | --- |
+| `selector`、`bounds`、`visibleBounds` | 被遮挡目标、完整矩形、参与采样的可见区 |
+| `level`、`unit`、`threshold` | `'error'`、`'CSS px'`、`minBlockedRatio` 当前值 |
+| `measured.sampledPoints`、`blockedPoints`、`blockedRatio` | 采样点总数、非预期遮挡点数、两者之比 |
+| `measured.threshold`、`allowedPoints` | 生效的占比阈值；被 `allowedOccluders` 忽略的点数（仅当大于 0 时出现） |
+| `measured.occluders[]` | 每个遮挡元素：`selector`、`bounds`（`hitBounds`）、`hitPoints`、`intersection`、`intersectionArea`、`intersectionRatio` |
+| `measured.affectedPoints[]` | 影响点明细：`x`、`y`、`hitSelector` |
+| `reason` | 中文判定理由，含命中比例、点数与遮挡元素 |
+
+`node scan.mjs config/demo.json artifacts/review-demo` 的 `desktop-pairs` 实际 finding（`ruleId` 由执行器补，`affectedPoints` 的 5 个点均为 `#cover`）：
+
+```json
+{
+  "selector": "#overlap-defect",
+  "bounds": { "x": 983, "y": 359, "width": 142, "height": 48 },
+  "visibleBounds": { "x": 983, "y": 359, "width": 142, "height": 48 },
+  "measured": {
+    "unit": "CSS px",
+    "sampledPoints": 5,
+    "blockedPoints": 5,
+    "blockedRatio": 1,
+    "threshold": 0,
+    "occluders": [{
+      "selector": "#cover",
+      "bounds": { "x": 983, "y": 359, "width": 142, "height": 48 },
+      "hitPoints": 5,
+      "intersection": { "x": 983, "y": 359, "width": 142, "height": 48 },
+      "intersectionArea": 6816,
+      "intersectionRatio": 1
+    }],
+    "affectedPoints": [
+      { "x": 1054, "y": 383, "hitSelector": "#cover" },
+      { "x": 1018.5, "y": 371, "hitSelector": "#cover" },
+      { "x": 1089.5, "y": 371, "hitSelector": "#cover" },
+      { "x": 1018.5, "y": 395, "hitSelector": "#cover" },
+      { "x": 1089.5, "y": 395, "hitSelector": "#cover" }
+    ]
+  },
+  "threshold": 0,
+  "unit": "CSS px",
+  "level": "error",
+  "reason": "可见区 5 个采样点中 5 个被 #cover 拦截（100%），交互目标被非预期遮挡",
+  "ruleId": "unexpected-overlap"
+}
+```
+
+### 4.4 正反例与验证
+
+样例与测试：公共演示页 `demo/index.html`（`config/demo.json`）、设计允许的模态弹层 `fixtures/overlap-modal.html`（`config/overlap.json`）、`tests/rules/overlap.test.mjs`（模拟上下文与真实采集 JSON）、`tests/rules/overlap.browser.test.mjs`（真实浏览器）。
+
+```powershell
+npm test
+npm run test:rules
+npm run scan -- config/demo.json
+npm run scan -- config/overlap.json
+npm run acceptance
+```
+
+| 样例 | 输入/配置 | 预期与实际 |
+| --- | --- | --- |
+| 正常按钮 `#overlap-normal` | 演示页正常组；5 点均 `withinTarget: true`（命中自身） | 0 条遮挡，符合 |
+| 异常按钮 `#overlap-defect` | 演示页异常组，`#cover` 覆盖全按钮 | 1 条 `unexpected-overlap`；5/5 点命中 `#cover`，`blockedRatio: 1`，遮挡矩形与可见区相同（面积 6816，比值 1） |
+| 命中按钮自身子元素 | 单测：`withinTarget: true`，`hitSelector` 为 `#button > span#icon`，另有矩形相交元素 | 0 条，符合（矩形相交只做候选，最终看真实命中） |
+| 设计允许的模态弹层 | `config/overlap.json`：`allowedOccluders: ["#modal-layer"]`；背景 `#background-action`、`#background-action-2` 被弹层或其子元素命中 | 遮挡点为 0 条；弹层内 `#modal-cancel`、`#modal-confirm` 也正常 |
+| 同一模态页面不给允许名单 | 浏览器测试传入 `{ enabled: true }` | 报 2 条（`#background-action`、`#background-action-2`），每点 5/5 被 `#modal-layer` 或其子元素拦截；弹层自身按钮不报 |
+| 部分遮挡与阈值 | 单测：5 点中 1 点被 `#cover` 命中 | `blockedPoints: 1`、`blockedRatio: 0.2`；`minBlockedRatio: 0.2` 报，`0.21` 不报 |
+| 非目标 | 非交互、禁用、不可见、`pointerEvents: 'none'`、无采样点、`visibleBounds: null` | 全部跳过，0 条 |
+
+本地实际结果（Windows，Node.js v24.22.3，Edge 159.0.4402.55，2026-12-21）：
+
+- `node --test --test-concurrency=2`：**53 项全部通过**（原 41 项 + 遮挡 10 项单元/采集测试 + 2 项浏览器测试）。
+- `node scan.mjs config/demo.json artifacts/review-demo`：`desktop-pairs`、`mobile-pairs`、`defect-only` 各 4 条（四条规则各 1 条，含 `unexpected-overlap:#overlap-defect`），`normal-only` 0 条，退出码 0。
+- `node scan.mjs config/overlap.json artifacts/review-overlap`：`overlap-modal-allowed` ok，0 条问题，退出码 0。
+- `node scripts/acceptance.mjs artifacts/acceptance-check`：`passed: true`，四规则全部登记；`full` 12 条（每规则 3 条），`touch-off` 3 条（不再有触控），`load-failure` 4 条并保留后续场景，`rule-error` 3 条且仅触控失败、其余规则结果保留；后两批退出码 1 符合预期。
+
+### 4.5 已知局限与忽略条件
+
+- **只有 5 个采样点**：可见区中心 + 四个象限中心（25%/75% 处）。覆盖层很小、只在边缘、或落在采样点之间时可能**漏报**；反过来一个点被挡只证明该点不可点，不代表整块面积都被覆盖，`blockedRatio` 是采样比例，`intersectionRatio` 只是矩形近似，不是真实遮挡面积。
+- **只记录最上层命中**：`document.elementFromPoint` 每点返回最上层元素；更下层的遮挡层不可见，不会分别列出。`pointer-events: none` 的装饰层不拦截指针，不算遮挡（纯视觉重叠不在本规则范围）。
+- **只检查交互目标**：只检查 `interactive` 的可见、未禁用元素；非交互文字/图片的遮挡不在本规则内。目标被视口或裁切祖先裁掉的部分不采样（`visibleBounds` 之外不参与），完全不可见的目标无 `hitTests`，跳过。
+- **设计允许的遮挡必须显式声明**：采集字段不包含 `role="dialog"`、`aria-modal` 等语义，规则无法自动判断弹层是否合乎设计；需在配置的 `allowedOccluders` 填 `capture` 中的 `hitSelector` 精确值或祖先 id 前缀（DOM 结构变化后选择器路径也可能变化）。模态样例见 `fixtures/overlap-modal.html`。
+- **默认只要有一个非预期遮挡点就报**（`minBlockedRatio: 0`）；如果 D 的标签认为局部遮挡可接受，可在配置里提高阈值并在规则说明记录依据。
+- 只反映采集快照时的命中；截图后的异步出现/消失、伪元素、iframe 与 Shadow DOM 内部、Canvas 绘制内容等仍受 A 的驱动采集范围限制。`hitTests` 对滚动/裁切后的 `visibleBounds` 采样，不另加滚动量。
+
+## 5 后续与本轮新增交付
+
+已在本轮完成、不依赖其他成员的工作：
+
+- **技术路线预实验**：[`docs/B-技术路线对照.md`](./B-技术路线对照.md)、`fixtures/route-compare.html`、`config/route.json`、`scripts/route-compare.mjs`，原始数据与截图归档在 [`docs/examples/route/`](./examples/route/summary.json)。
+- **设计文档供稿**：[`docs/B-设计文档-2.4-2.6.md`](./B-设计文档-2.4-2.6.md)（2.2 的 B 部分、2.4 模块/实体、2.5 异常分支片段、2.6 调用/提供接口、单规则异常样例、代码锚点）；Mermaid 图源在 `docs/mermaid/b-2.4-plugin-entities.mmd`、`docs/mermaid/b-2.6-single-rule-error.mmd`。
+- **答辩 PPT 草稿**：[`docs/P04答辩PPT-草稿.pptx`](./P04答辩PPT-草稿.pptx)（16 页，另有同目录 PDF 预览）；生成脚本 `docs/ppt/build-defense-ppt.py`。
+
+仍待别人或数据：
+
+- 用 D 的独立标签与误报/漏报样例固定页面、视口和配置，调整 `minBlockedRatio` / `allowedOccluders` 或补充规则例外；每次改动同时复跑正常反例。D 目前没有仓库交付。
+- A 合并 PR #5 并更新 A 的三规则旧文档/归档；最终版本冻结。
+- C 为 `unexpected-overlap` 补中文规则标签和更友好的实测展示，并按可用的最终版本更新演示素材；D 的评估数据补入 PPT 指标页后由 B/组长定稿。

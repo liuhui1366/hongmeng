@@ -1,0 +1,1049 @@
+{
+  "passed": true,
+  "generatedAt": "2026-12-21T06:37:40.084Z",
+  "note": "成员 B 自有样例上的预实验：基准图由同一驱动在同一视口对 normal 模式采集，尚未经 D 独立标注。",
+  "config": "config/route.json",
+  "method": {
+    "dom": "createRuleRunner([overflowRule, overlapRule]) 跑在采集上下文上；耗时为 500 次规则执行的平均值（毫秒）。",
+    "pixel": {
+      "baseline": "同一视口、同一页面的 normal 截图",
+      "metric": "每像素 max(|ΔR|, |ΔG|, |ΔB|) > threshold（0–255）",
+      "threshold": 24,
+      "thresholdsSwept": [
+        4,
+        8,
+        16,
+        24,
+        32,
+        48
+      ],
+      "minArea": 4,
+      "unit": "像素；坐标原点为截图左上角（CSS px，image.scale=1）",
+      "timing": "浏览器内加载两张 data URL 截图 + getImageData + 逐像素差分 + 主阈值连通域，三次取中位数（毫秒）"
+    }
+  },
+  "viewports": [
+    {
+      "label": "420",
+      "viewport": {
+        "width": 420,
+        "height": 320
+      },
+      "cases": [
+        {
+          "name": "normal",
+          "id": "route-420-normal",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html",
+            "viewport": {
+              "width": 420,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-420-normal"
+          },
+          "capture": "screenshots/route-420-normal.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 420,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 329,
+            "waitMs": 407,
+            "collectMs": 18,
+            "screenshotMs": 45
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.007
+        },
+        {
+          "name": "repeat",
+          "id": "route-420-normal-r2",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html",
+            "viewport": {
+              "width": 420,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-420-normal-r2"
+          },
+          "capture": "screenshots/route-420-normal-r2.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 420,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 280,
+            "waitMs": 193,
+            "collectMs": 9,
+            "screenshotMs": 26
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.004
+        },
+        {
+          "name": "overflow",
+          "id": "route-420-overflow",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?overflow=1",
+            "viewport": {
+              "width": 420,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-420-overflow"
+          },
+          "capture": "screenshots/route-420-overflow.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 420,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 260,
+            "waitMs": 192,
+            "collectMs": 9,
+            "screenshotMs": 34
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [
+            {
+              "selector": "#route-card",
+              "bounds": {
+                "x": 30,
+                "y": 68,
+                "width": 384,
+                "height": 100
+              },
+              "measured": {
+                "unit": "CSS px",
+                "boundary": "container",
+                "container": {
+                  "selector": "#route-panel",
+                  "bounds": {
+                    "x": 30,
+                    "y": 68,
+                    "width": 360,
+                    "height": 100
+                  },
+                  "overflowX": "visible",
+                  "overflowY": "visible",
+                  "scrollableAxes": []
+                },
+                "tolerance": 0,
+                "overflow": {
+                  "top": 0,
+                  "right": 24,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "directions": [
+                  "right"
+                ],
+                "maxOverflow": 24
+              },
+              "threshold": 0,
+              "unit": "CSS px",
+              "reason": "右侧溢出 24 CSS px；超过容器 #route-panel 的边界（容差 0 CSS px）",
+              "ruleId": "layout-overflow"
+            }
+          ],
+          "domRuleMs": 0.009
+        },
+        {
+          "name": "overlap",
+          "id": "route-420-overlap",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?overlap=1",
+            "viewport": {
+              "width": 420,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-420-overlap"
+          },
+          "capture": "screenshots/route-420-overlap.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 420,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 249,
+            "waitMs": 192,
+            "collectMs": 7,
+            "screenshotMs": 34
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [
+            {
+              "selector": "#route-button",
+              "bounds": {
+                "x": 120,
+                "y": 184,
+                "width": 180,
+                "height": 48
+              },
+              "visibleBounds": {
+                "x": 120,
+                "y": 184,
+                "width": 180,
+                "height": 48
+              },
+              "measured": {
+                "unit": "CSS px",
+                "sampledPoints": 5,
+                "blockedPoints": 5,
+                "blockedRatio": 1,
+                "threshold": 0,
+                "occluders": [
+                  {
+                    "selector": "#route-cover",
+                    "bounds": {
+                      "x": 120,
+                      "y": 184,
+                      "width": 180,
+                      "height": 48
+                    },
+                    "hitPoints": 5,
+                    "intersection": {
+                      "x": 120,
+                      "y": 184,
+                      "width": 180,
+                      "height": 48
+                    },
+                    "intersectionArea": 8640,
+                    "intersectionRatio": 1
+                  }
+                ],
+                "affectedPoints": [
+                  {
+                    "x": 210,
+                    "y": 208,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 165,
+                    "y": 196,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 255,
+                    "y": 196,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 165,
+                    "y": 220,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 255,
+                    "y": 220,
+                    "hitSelector": "#route-cover"
+                  }
+                ]
+              },
+              "threshold": 0,
+              "unit": "CSS px",
+              "level": "error",
+              "reason": "可见区 5 个采样点中 5 个被 #route-cover 拦截（100%），交互目标被非预期遮挡",
+              "ruleId": "unexpected-overlap"
+            }
+          ],
+          "domRuleMs": 0.013
+        },
+        {
+          "name": "dynamic",
+          "id": "route-420-dynamic",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?dynamic=1",
+            "viewport": {
+              "width": 420,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-420-dynamic"
+          },
+          "capture": "screenshots/route-420-dynamic.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 420,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 224,
+            "waitMs": 198,
+            "collectMs": 7,
+            "screenshotMs": 32
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.004
+        }
+      ],
+      "comparisons": {
+        "repeat": {
+          "threshold": 24,
+          "counts": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 0,
+            "32": 0,
+            "48": 0
+          },
+          "maxDelta": 0,
+          "componentCount": 0,
+          "components": [],
+          "unionBBox": null,
+          "elapsedMs": 3.9,
+          "elapsedRoundsMs": [
+            34,
+            3.9,
+            3.9
+          ],
+          "localization": null
+        },
+        "overflow": {
+          "threshold": 24,
+          "counts": {
+            "4": 2400,
+            "8": 2400,
+            "16": 2400,
+            "24": 2400,
+            "32": 2400,
+            "48": 2400
+          },
+          "maxDelta": 223,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 390,
+              "y": 68,
+              "width": 24,
+              "height": 100,
+              "pixels": 2400
+            }
+          ],
+          "unionBBox": {
+            "x": 390,
+            "y": 68,
+            "width": 24,
+            "height": 100
+          },
+          "elapsedMs": 7.4,
+          "elapsedRoundsMs": [
+            15.3,
+            7.4,
+            4.4
+          ],
+          "localization": {
+            "domBounds": {
+              "x": 30,
+              "y": 68,
+              "width": 384,
+              "height": 100
+            },
+            "pixelUnionBBox": {
+              "x": 390,
+              "y": 68,
+              "width": 24,
+              "height": 100
+            },
+            "intersectionArea": 2400,
+            "pixelInsideDomBounds": 1,
+            "domBoundsCoveredByPixelBox": 0.063
+          }
+        },
+        "overlap": {
+          "threshold": 24,
+          "counts": {
+            "4": 8572,
+            "8": 8572,
+            "16": 8572,
+            "24": 8556,
+            "32": 8556,
+            "48": 8516
+          },
+          "maxDelta": 136,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 120,
+              "y": 184,
+              "width": 180,
+              "height": 48,
+              "pixels": 8556
+            }
+          ],
+          "unionBBox": {
+            "x": 120,
+            "y": 184,
+            "width": 180,
+            "height": 48
+          },
+          "elapsedMs": 6.7,
+          "elapsedRoundsMs": [
+            8.6,
+            6.3,
+            6.7
+          ],
+          "localization": {
+            "domBounds": {
+              "x": 120,
+              "y": 184,
+              "width": 180,
+              "height": 48
+            },
+            "pixelUnionBBox": {
+              "x": 120,
+              "y": 184,
+              "width": 180,
+              "height": 48
+            },
+            "intersectionArea": 8640,
+            "pixelInsideDomBounds": 1,
+            "domBoundsCoveredByPixelBox": 1
+          }
+        },
+        "dynamic": {
+          "threshold": 24,
+          "counts": {
+            "4": 56,
+            "8": 56,
+            "16": 56,
+            "24": 51,
+            "32": 38,
+            "48": 37
+          },
+          "maxDelta": 169,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 261,
+              "y": 251,
+              "width": 8,
+              "height": 10,
+              "pixels": 51
+            }
+          ],
+          "unionBBox": {
+            "x": 261,
+            "y": 251,
+            "width": 8,
+            "height": 10
+          },
+          "elapsedMs": 4.9,
+          "elapsedRoundsMs": [
+            7.3,
+            4.6,
+            4.9
+          ],
+          "localization": null
+        }
+      }
+    },
+    {
+      "label": "720",
+      "viewport": {
+        "width": 720,
+        "height": 320
+      },
+      "cases": [
+        {
+          "name": "normal",
+          "id": "route-720-normal",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html",
+            "viewport": {
+              "width": 720,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-720-normal"
+          },
+          "capture": "screenshots/route-720-normal.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 720,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 207,
+            "waitMs": 189,
+            "collectMs": 9,
+            "screenshotMs": 35
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.004
+        },
+        {
+          "name": "repeat",
+          "id": "route-720-normal-r2",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html",
+            "viewport": {
+              "width": 720,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-720-normal-r2"
+          },
+          "capture": "screenshots/route-720-normal-r2.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 720,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 229,
+            "waitMs": 333,
+            "collectMs": 12,
+            "screenshotMs": 31
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.004
+        },
+        {
+          "name": "overflow",
+          "id": "route-720-overflow",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?overflow=1",
+            "viewport": {
+              "width": 720,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-720-overflow"
+          },
+          "capture": "screenshots/route-720-overflow.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 720,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 211,
+            "waitMs": 190,
+            "collectMs": 8,
+            "screenshotMs": 31
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [
+            {
+              "selector": "#route-card",
+              "bounds": {
+                "x": 180,
+                "y": 68,
+                "width": 384,
+                "height": 100
+              },
+              "measured": {
+                "unit": "CSS px",
+                "boundary": "container",
+                "container": {
+                  "selector": "#route-panel",
+                  "bounds": {
+                    "x": 180,
+                    "y": 68,
+                    "width": 360,
+                    "height": 100
+                  },
+                  "overflowX": "visible",
+                  "overflowY": "visible",
+                  "scrollableAxes": []
+                },
+                "tolerance": 0,
+                "overflow": {
+                  "top": 0,
+                  "right": 24,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "directions": [
+                  "right"
+                ],
+                "maxOverflow": 24
+              },
+              "threshold": 0,
+              "unit": "CSS px",
+              "reason": "右侧溢出 24 CSS px；超过容器 #route-panel 的边界（容差 0 CSS px）",
+              "ruleId": "layout-overflow"
+            }
+          ],
+          "domRuleMs": 0.006
+        },
+        {
+          "name": "overlap",
+          "id": "route-720-overlap",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?overlap=1",
+            "viewport": {
+              "width": 720,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-720-overlap"
+          },
+          "capture": "screenshots/route-720-overlap.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 720,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 218,
+            "waitMs": 194,
+            "collectMs": 11,
+            "screenshotMs": 35
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [
+            {
+              "selector": "#route-button",
+              "bounds": {
+                "x": 270,
+                "y": 184,
+                "width": 180,
+                "height": 48
+              },
+              "visibleBounds": {
+                "x": 270,
+                "y": 184,
+                "width": 180,
+                "height": 48
+              },
+              "measured": {
+                "unit": "CSS px",
+                "sampledPoints": 5,
+                "blockedPoints": 5,
+                "blockedRatio": 1,
+                "threshold": 0,
+                "occluders": [
+                  {
+                    "selector": "#route-cover",
+                    "bounds": {
+                      "x": 270,
+                      "y": 184,
+                      "width": 180,
+                      "height": 48
+                    },
+                    "hitPoints": 5,
+                    "intersection": {
+                      "x": 270,
+                      "y": 184,
+                      "width": 180,
+                      "height": 48
+                    },
+                    "intersectionArea": 8640,
+                    "intersectionRatio": 1
+                  }
+                ],
+                "affectedPoints": [
+                  {
+                    "x": 360,
+                    "y": 208,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 315,
+                    "y": 196,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 405,
+                    "y": 196,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 315,
+                    "y": 220,
+                    "hitSelector": "#route-cover"
+                  },
+                  {
+                    "x": 405,
+                    "y": 220,
+                    "hitSelector": "#route-cover"
+                  }
+                ]
+              },
+              "threshold": 0,
+              "unit": "CSS px",
+              "level": "error",
+              "reason": "可见区 5 个采样点中 5 个被 #route-cover 拦截（100%），交互目标被非预期遮挡",
+              "ruleId": "unexpected-overlap"
+            }
+          ],
+          "domRuleMs": 0.005
+        },
+        {
+          "name": "dynamic",
+          "id": "route-720-dynamic",
+          "scenario": {
+            "waitFor": "#route-button",
+            "timeoutMs": 8000,
+            "stableMs": 180,
+            "scroll": {
+              "x": 0,
+              "y": 0
+            },
+            "deviceScaleFactor": 1,
+            "url": "fixtures/route-compare.html?dynamic=1",
+            "viewport": {
+              "width": 720,
+              "height": 320
+            },
+            "selectors": "#route-card, #route-button, #route-cover",
+            "id": "route-720-dynamic"
+          },
+          "capture": "screenshots/route-720-dynamic.png",
+          "image": {
+            "type": "viewport",
+            "origin": "top-left",
+            "unit": "CSS px",
+            "scale": 1,
+            "width": 720,
+            "height": 320
+          },
+          "captureTimings": {
+            "loadMs": 235,
+            "waitMs": 192,
+            "collectMs": 20,
+            "screenshotMs": 52
+          },
+          "environment": {
+            "mode": "browser-viewport",
+            "browser": "msedge",
+            "version": "159.0.4402.55",
+            "os": "win32",
+            "node": "v24.22.3"
+          },
+          "domFindings": [],
+          "domRuleMs": 0.005
+        }
+      ],
+      "comparisons": {
+        "repeat": {
+          "threshold": 24,
+          "counts": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 0,
+            "32": 0,
+            "48": 0
+          },
+          "maxDelta": 0,
+          "componentCount": 0,
+          "components": [],
+          "unionBBox": null,
+          "elapsedMs": 8.1,
+          "elapsedRoundsMs": [
+            7.7,
+            9.6,
+            8.1
+          ],
+          "localization": null
+        },
+        "overflow": {
+          "threshold": 24,
+          "counts": {
+            "4": 2400,
+            "8": 2400,
+            "16": 2400,
+            "24": 2400,
+            "32": 2400,
+            "48": 2400
+          },
+          "maxDelta": 223,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 540,
+              "y": 68,
+              "width": 24,
+              "height": 100,
+              "pixels": 2400
+            }
+          ],
+          "unionBBox": {
+            "x": 540,
+            "y": 68,
+            "width": 24,
+            "height": 100
+          },
+          "elapsedMs": 6.8,
+          "elapsedRoundsMs": [
+            9.6,
+            6.1,
+            6.8
+          ],
+          "localization": {
+            "domBounds": {
+              "x": 180,
+              "y": 68,
+              "width": 384,
+              "height": 100
+            },
+            "pixelUnionBBox": {
+              "x": 540,
+              "y": 68,
+              "width": 24,
+              "height": 100
+            },
+            "intersectionArea": 2400,
+            "pixelInsideDomBounds": 1,
+            "domBoundsCoveredByPixelBox": 0.063
+          }
+        },
+        "overlap": {
+          "threshold": 24,
+          "counts": {
+            "4": 8572,
+            "8": 8572,
+            "16": 8572,
+            "24": 8556,
+            "32": 8556,
+            "48": 8516
+          },
+          "maxDelta": 136,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 270,
+              "y": 184,
+              "width": 180,
+              "height": 48,
+              "pixels": 8556
+            }
+          ],
+          "unionBBox": {
+            "x": 270,
+            "y": 184,
+            "width": 180,
+            "height": 48
+          },
+          "elapsedMs": 9.2,
+          "elapsedRoundsMs": [
+            9.5,
+            9.2,
+            8.2
+          ],
+          "localization": {
+            "domBounds": {
+              "x": 270,
+              "y": 184,
+              "width": 180,
+              "height": 48
+            },
+            "pixelUnionBBox": {
+              "x": 270,
+              "y": 184,
+              "width": 180,
+              "height": 48
+            },
+            "intersectionArea": 8640,
+            "pixelInsideDomBounds": 1,
+            "domBoundsCoveredByPixelBox": 1
+          }
+        },
+        "dynamic": {
+          "threshold": 24,
+          "counts": {
+            "4": 69,
+            "8": 69,
+            "16": 69,
+            "24": 68,
+            "32": 61,
+            "48": 60
+          },
+          "maxDelta": 169,
+          "componentCount": 1,
+          "components": [
+            {
+              "x": 410,
+              "y": 251,
+              "width": 9,
+              "height": 10,
+              "pixels": 68
+            }
+          ],
+          "unionBBox": {
+            "x": 410,
+            "y": 251,
+            "width": 9,
+            "height": 10
+          },
+          "elapsedMs": 7.5,
+          "elapsedRoundsMs": [
+            8.7,
+            7.5,
+            6.5
+          ],
+          "localization": null
+        }
+      }
+    }
+  ]
+}

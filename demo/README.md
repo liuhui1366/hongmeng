@@ -16,4 +16,4 @@ node --test tests/demo.test.mjs
 npm run scan -- config/demo.json
 ```
 
-扫描范围为 `[data-sample]`，生成的报告位于 `artifacts/demo/index.html`。窄屏场景使用加高视口，保证八个目标同时进入截图。`scanner.mjs` 默认注册溢出和触控两条规则（`tests/demo.test.mjs` 按这两条断言）；正式入口 `scan.mjs` 额外注册 C 的文字截断规则，因此 `npm run scan -- config/demo.json` 的对照组和仅异常组各报三条（含 `unexpected-text-truncation:#text-defect`），仅正常组报零条。遮挡规则尚未实现。浏览器测试另行核对遮挡命中点、实际点击和文字裁切。
+扫描范围为 `[data-sample]`，生成的报告位于 `artifacts/demo/index.html`。窄屏场景使用加高视口，保证八个目标同时进入截图。`scanner.mjs` 默认注册触控、溢出、遮挡三条规则（`tests/demo.test.mjs` 按这三条断言）；正式入口 `scan.mjs` 额外注册 C 的文字截断规则，因此 `npm run scan -- config/demo.json` 的对照组和仅异常组各报四条（含 `unexpected-overlap:#overlap-defect` 和 `unexpected-text-truncation:#text-defect`），仅正常组报零条。浏览器测试另行核对遮挡命中点、实际点击和文字裁切。

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P04 · 元素遮挡样例（设计允许的模态弹层）</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eef4f5; color: #152e36; font: 15px/1.6 "Microsoft YaHei", sans-serif }
+    main { padding: 24px; display: flex; gap: 12px }
+    button { min-width: 120px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 10px; font: inherit; font-weight: bold; color: white; background: #0b7a6c; cursor: pointer }
+    #background-action-2 { background: #2c6b8a }
+    #modal-layer { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(10, 32, 37, 0.5) }
+    .dialog { width: min(100%, 320px); padding: 24px; border-radius: 16px; background: white; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25) }
+    h1 { margin: 0 0 8px; font-size: 20px }
+    p { margin: 0 0 16px; color: #4c6570 }
+    .actions { display: flex; justify-content: flex-end; gap: 10px }
+    #modal-cancel { background: #e7eef0; color: #173641 }
+  </style>
+</head>
+<body>
+  <main>
+    <button id="background-action" type="button">发布文章</button>
+    <button id="background-action-2" type="button">预览草稿</button>
+  </main>
+  <div id="modal-layer" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <section class="dialog">
+      <h1 id="modal-title">确认删除？</h1>
+      <p>删除后无法恢复。模态弹层打开期间，背景按钮按设计不可操作。</p>
+      <div class="actions">
+        <button id="modal-cancel" type="button">取消</button>
+        <button id="modal-confirm" type="button">确认</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
