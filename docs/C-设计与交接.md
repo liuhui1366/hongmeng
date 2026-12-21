@@ -13,6 +13,7 @@
 | `tests/rules/touch.test.mjs`、`tests/rules/text.test.mjs`、`tests/report/report.test.mjs` | C 的规则与报告单元测试 |
 | `scan.mjs`（A/B 已合入 main 后，C 追加接入改动） | 注册 `textRule`（与 `touchRule`、`overflowRule` 并列），报告回调改为 `writeReport` |
 | `package.json`、`README.md` | `test:rules` 合并 B/C 测试脚本与使用说明 |
+| `docs/C-设计文档-2.4-2.7.md` / `.docx`、`docs/images/c/`、`docs/mermaid/c-*.mmd` | 设计文档 2.4—2.7 供稿、UI 截图与图源（供 D 汇编） |
 
 ## 2. 两条规则
 

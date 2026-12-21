@@ -1,0 +1,66 @@
+﻿classDiagram
+  direction LR
+  class scan_mjs {
+    <<CLI module>>
+    main()
+  }
+  class createScanner {
+    <<function>>
+    createScanner(plugins)
+  }
+  class createRuleRunner {
+    <<function, B>>
+    createRuleRunner(plugins)
+    runRules(context, config)
+  }
+  class runScenarios {
+    <<function, A>>
+    runScenarios(options, runRules)
+  }
+  class createCapture {
+    <<function, A>>
+    createCapture(browser, outputDir)
+  }
+  class readPage {
+    <<function, A>>
+    readPage(selectors)
+  }
+  class touchRule {
+    <<plugin, C>>
+    id: small-touch-target
+    run(context, options) finding[]
+  }
+  class textRule {
+    <<plugin, C>>
+    id: unexpected-text-truncation
+    run(context, options) finding[]
+  }
+  class overflowRule {
+    <<plugin, B>>
+    id: layout-overflow
+    run(context, options) finding[]
+  }
+  class writeReport {
+    <<function, C>>
+    writeReport(runs, config, outputDir, started) result
+  }
+  class report_files {
+    <<artifact>>
+    index.html
+    report.json
+    captures/<id>.json
+  }
+  scan_mjs --> createScanner : createScanner(plugins)
+  scan_mjs --> createCapture : createCapture(browser, outputDir)
+  scan_mjs --> writeReport : report callback
+  createScanner --> createRuleRunner : 注册插件
+  createScanner --> runScenarios : 返回 scan 函数
+  createRuleRunner --> touchRule : 持有并调用
+  createRuleRunner --> textRule : 持有并调用
+  createRuleRunner --> overflowRule : 持有并调用
+  runScenarios --> createCapture : capture(scenario)
+  createCapture --> readPage : page.evaluate(readPage)
+  runScenarios --> createRuleRunner : runRules(context, config)
+  runScenarios --> writeReport : report({runs})
+  writeReport --> report_files : 写入文件
+
