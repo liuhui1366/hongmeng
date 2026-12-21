@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "config": "config/demo.json",
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "159.0.4402.72",
+    "os": "win32",
+    "node": "v20.15.0"
+  },
+  "scenarios": [
+    {
+      "id": "desktop-pairs",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "status": "ok",
+      "findings": [
+        {
+          "ruleId": "small-touch-target",
+          "selector": "#touch-defect"
+        },
+        {
+          "ruleId": "layout-overflow",
+          "selector": "#overflow-defect"
+        },
+        {
+          "ruleId": "unexpected-text-truncation",
+          "selector": "#text-defect"
+        }
+      ]
+    },
+    {
+      "id": "mobile-pairs",
+      "viewport": {
+        "width": 390,
+        "height": 1500
+      },
+      "status": "ok",
+      "findings": [
+        {
+          "ruleId": "small-touch-target",
+          "selector": "#touch-defect"
+        },
+        {
+          "ruleId": "layout-overflow",
+          "selector": "#overflow-defect"
+        },
+        {
+          "ruleId": "unexpected-text-truncation",
+          "selector": "#text-defect"
+        }
+      ]
+    },
+    {
+      "id": "normal-only",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "status": "ok",
+      "findings": []
+    },
+    {
+      "id": "defect-only",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "status": "ok",
+      "findings": [
+        {
+          "ruleId": "small-touch-target",
+          "selector": "#touch-defect"
+        },
+        {
+          "ruleId": "layout-overflow",
+          "selector": "#overflow-defect"
+        },
+        {
+          "ruleId": "unexpected-text-truncation",
+          "selector": "#text-defect"
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "round": 1,
+      "concurrency": 1,
+      "batchMs": 3344,
+      "reportMs": 10,
+      "sceneMs": {
+        "desktop-pairs": 1344,
+        "mobile-pairs": 581,
+        "normal-only": 555,
+        "defect-only": 545
+      }
+    },
+    {
+      "round": 1,
+      "concurrency": 2,
+      "batchMs": 2582,
+      "reportMs": 14,
+      "sceneMs": {
+        "desktop-pairs": 1429,
+        "mobile-pairs": 1435,
+        "normal-only": 689,
+        "defect-only": 751
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 2,
+      "batchMs": 2518,
+      "reportMs": 9,
+      "sceneMs": {
+        "desktop-pairs": 1399,
+        "mobile-pairs": 1412,
+        "normal-only": 672,
+        "defect-only": 742
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 1,
+      "batchMs": 2960,
+      "reportMs": 13,
+      "sceneMs": {
+        "desktop-pairs": 1100,
+        "mobile-pairs": 531,
+        "normal-only": 514,
+        "defect-only": 493
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 1,
+      "batchMs": 3012,
+      "reportMs": 10,
+      "sceneMs": {
+        "desktop-pairs": 1097,
+        "mobile-pairs": 547,
+        "normal-only": 499,
+        "defect-only": 501
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 2,
+      "batchMs": 2569,
+      "reportMs": 14,
+      "sceneMs": {
+        "desktop-pairs": 1457,
+        "mobile-pairs": 1445,
+        "normal-only": 750,
+        "defect-only": 750
+      }
+    },
+    {
+      "round": 4,
+      "concurrency": 2,
+      "batchMs": 2478,
+      "reportMs": 16,
+      "sceneMs": {
+        "desktop-pairs": 1504,
+        "mobile-pairs": 1344,
+        "normal-only": 729,
+        "defect-only": 664
+      }
+    },
+    {
+      "round": 4,
+      "concurrency": 1,
+      "batchMs": 3056,
+      "reportMs": 13,
+      "sceneMs": {
+        "desktop-pairs": 1134,
+        "mobile-pairs": 542,
+        "normal-only": 532,
+        "defect-only": 517
+      }
+    },
+    {
+      "round": 5,
+      "concurrency": 1,
+      "batchMs": 3175,
+      "reportMs": 10,
+      "sceneMs": {
+        "desktop-pairs": 1176,
+        "mobile-pairs": 507,
+        "normal-only": 509,
+        "defect-only": 505
+      }
+    },
+    {
+      "round": 5,
+      "concurrency": 2,
+      "batchMs": 2427,
+      "reportMs": 11,
+      "sceneMs": {
+        "desktop-pairs": 1214,
+        "mobile-pairs": 1372,
+        "normal-only": 724,
+        "defect-only": 662
+      }
+    }
+  ],
+  "medianBatchMs": {
+    "serialMs": 3056,
+    "parallelMs": 2518
+  },
+  "reductionPercent": 17.6
+}

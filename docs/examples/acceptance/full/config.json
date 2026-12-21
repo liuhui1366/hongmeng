@@ -1,0 +1,33 @@
+{
+  "defaults": {
+    "url": "demo/index.html",
+    "waitFor": "#overflow-normal",
+    "selectors": "[data-sample]",
+    "viewport": {
+      "width": 1280,
+      "height": 960
+    }
+  },
+  "scenarios": [
+    {
+      "id": "desktop-pairs"
+    },
+    {
+      "id": "mobile-pairs",
+      "viewport": {
+        "width": 390,
+        "height": 1500
+      }
+    },
+    {
+      "id": "normal-only",
+      "url": "demo/index.html?mode=normal"
+    },
+    {
+      "id": "defect-only",
+      "url": "demo/index.html?mode=defect",
+      "waitFor": "#overflow-defect"
+    }
+  ],
+  "config": {}
+}

@@ -35,44 +35,86 @@ export function readPage({ selectors }) {
     return { clientWidth, clientHeight, scrollWidth, scrollHeight, overflowX, overflowY };
   }
 
+  // Cache ancestor geometry for this synchronous sample only. A later
+  // screenshot check must re-read the layout, even for the same nodes.
+  const containerCache = new WeakMap();
   function containerOf(parent) {
     if (!parent) return null;
-    return {
-      selector: selectorFor(parent),
-      bounds: boundsOf(parent),
-      ...metricsOf(parent, getComputedStyle(parent)),
-      scrollLeft: parent.scrollLeft,
-      scrollTop: parent.scrollTop
-    };
+    if (!containerCache.has(parent)) {
+      containerCache.set(parent, {
+        selector: selectorFor(parent),
+        bounds: boundsOf(parent),
+        ...metricsOf(parent, getComputedStyle(parent)),
+        scrollLeft: parent.scrollLeft,
+        scrollTop: parent.scrollTop
+      });
+    }
+    return containerCache.get(parent);
   }
 
-  // Geometry only. A covered control stays visible here so B can distinguish
-  // clipping from an overlapping layer using the actual pointer hits below.
-  function visiblePart(node, bounds) {
-    if (!node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return null;
-    let left = Math.max(0, bounds.x);
-    let top = Math.max(0, bounds.y);
-    let right = Math.min(viewport.width, bounds.x + bounds.width);
-    let bottom = Math.min(viewport.height, bounds.y + bounds.height);
-    for (let parent = node.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement) {
-      const { overflowX, overflowY } = getComputedStyle(parent);
+  function hasText(node) {
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+      if (!/\S/.test(text.data)) continue;
+      const parent = text.parentElement;
+      if (parent.closest('script, style, noscript, template, textarea, select')) continue;
+      // A display:contents wrapper has no box but can render its text.
+      if (getComputedStyle(parent).visibility !== 'visible') continue;
+      let box = parent;
+      while (box && getComputedStyle(box).display === 'contents') box = box.parentElement;
+      if (box?.checkVisibility({ checkOpacity: true })) return true;
+    }
+    return false;
+  }
+
+  // Bounds are in viewport CSS pixels. Keep viewport clipping separate from
+  // the nearest ancestor that actually cuts into the target rectangle.
+  function layoutOf(node, bounds) {
+    const ancestors = [];
+    let scrollContainer = null;
+    let clippedBy = null;
+    let left = bounds.x;
+    let top = bounds.y;
+    let right = left + bounds.width;
+    let bottom = top + bounds.height;
+    const canScroll = value => value === 'scroll' || value === 'auto' || value === 'overlay';
+
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      const info = containerOf(parent);
+      const { selector, bounds: box, overflowX, overflowY } = info;
+      ancestors.push({ selector, bounds: box, overflowX, overflowY });
+      if (parent === document.documentElement) continue;
+      if (!scrollContainer && (
+        (canScroll(overflowX) && info.scrollWidth > info.clientWidth) ||
+        (canScroll(overflowY) && info.scrollHeight > info.clientHeight)
+      )) scrollContainer = info;
+
       if (overflowX === 'visible' && overflowY === 'visible') continue;
-      const box = boundsOf(parent);
-      if (overflowX !== 'visible') {
-        const sx = parent.offsetWidth ? box.width / parent.offsetWidth : 1;
-        const x = box.x + parent.clientLeft * sx;
+      const sx = parent.offsetWidth ? box.width / parent.offsetWidth : 1;
+      const sy = parent.offsetHeight ? box.height / parent.offsetHeight : 1;
+      const x = box.x + parent.clientLeft * sx;
+      const y = box.y + parent.clientTop * sy;
+      const xEnd = x + info.clientWidth * sx;
+      const yEnd = y + info.clientHeight * sy;
+      if (overflowX !== 'visible' && (left < x || right > xEnd)) {
+        clippedBy ??= { selector, bounds: box };
         left = Math.max(left, x);
-        right = Math.min(right, x + parent.clientWidth * sx);
+        right = Math.min(right, xEnd);
       }
-      if (overflowY !== 'visible') {
-        const sy = parent.offsetHeight ? box.height / parent.offsetHeight : 1;
-        const y = box.y + parent.clientTop * sy;
+      if (overflowY !== 'visible' && (top < y || bottom > yEnd)) {
+        clippedBy ??= { selector, bounds: box };
         top = Math.max(top, y);
-        bottom = Math.min(bottom, y + parent.clientHeight * sy);
+        bottom = Math.min(bottom, yEnd);
       }
     }
-    if (right <= left || bottom <= top) return null;
-    return { x: left, y: top, width: right - left, height: bottom - top };
+    left = Math.max(0, left);
+    top = Math.max(0, top);
+    right = Math.min(viewport.width, right);
+    bottom = Math.min(viewport.height, bottom);
+    const visibleBounds = right > left && bottom > top &&
+      node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+      ? { x: left, y: top, width: right - left, height: bottom - top } : null;
+    return { visibleBounds, ancestors, scrollContainer, clippedBy };
   }
 
   function hitTests(node, area) {
@@ -82,7 +124,10 @@ export function readPage({ selectors }) {
       const x = area.x + area.width * fx;
       const y = area.y + area.height * fy;
       const hit = document.elementFromPoint(x, y);
-      return { x, y, hitSelector: selectorFor(hit), withinTarget: node.contains(hit) };
+      return {
+        x, y, hitSelector: selectorFor(hit), withinTarget: node.contains(hit),
+        hitBounds: hit ? boundsOf(hit) : null
+      };
     });
   }
 
@@ -94,15 +139,20 @@ export function readPage({ selectors }) {
   const elements = Array.from(document.querySelectorAll(selectors), node => {
     const style = getComputedStyle(node);
     const bounds = boundsOf(node);
-    const visibleBounds = visiblePart(node, bounds);
+    const layout = layoutOf(node, bounds);
     return {
       selector: selectorFor(node),
       interactive: node.matches(controls) || node.tabIndex >= 0 ||
         (node.isContentEditable === true && !node.parentElement?.isContentEditable),
-      visible: visibleBounds !== null,
+      visible: layout.visibleBounds !== null,
+      pointerEvents: style.pointerEvents,
+      hasText: hasText(node),
+      display: style.display,
+      fontSize: style.fontSize,
+      lineHeight: style.lineHeight,
       disabled: node.matches(':disabled') || !!node.closest('[inert], [aria-disabled="true" i]'),
       bounds,
-      visibleBounds,
+      ...layout,
       container: containerOf(node.parentElement),
       textMetrics: {
         ...metricsOf(node, style),
@@ -110,7 +160,7 @@ export function readPage({ selectors }) {
         textOverflow: style.textOverflow,
         lineClamp: style.webkitLineClamp
       },
-      hitTests: hitTests(node, visibleBounds)
+      hitTests: hitTests(node, layout.visibleBounds)
     };
   });
   return {

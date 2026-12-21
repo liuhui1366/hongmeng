@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { createScanner, touchRule } from '../../scanner.mjs';
 import { launchBrowser, createCapture } from '../../src/driver/browser.mjs';
 import { loadConfig, validateConfig } from '../../src/scheduler/config.mjs';
-import { writeEvidence } from '../../src/scheduler/evidence.mjs';
+import { writeReport } from '../../src/report/report.mjs';
 import { runScenarios } from '../../src/scheduler/run.mjs';
 
 let browser, outputDir, capture;
@@ -35,7 +35,7 @@ test('rejects invalid addresses, dimensions, timing, IDs and rule toggles', () =
 test('599/601: actual geometry, touch rule, relative PNG and offline report', async () => {
   const started = performance.now();
   const options = await loadConfig('config/save.json');
-  const report = ({ runs }) => writeEvidence({ runs, config: options.config, outputDir, started });
+  const report = ({ runs }) => writeReport({ runs, config: options.config, outputDir, started });
   const result = await createScanner()({ ...options, capture, report });
   assert.deepEqual(result.runs.map(r => r.status), ['ok', 'ok']);
   assert.deepEqual(result.runs.map(r => r.findings.length), [1, 0]);
@@ -90,11 +90,11 @@ test('600: missing target times out, scroll uses CSS pixels at DPR 2, delayed ta
 test('load failure and rule errors keep their stage and do not stop later scenes', async () => {
   const { scenarios } = await loadConfig('config/save.json');
   const [first, second] = scenarios;
-  const config = { [touchRule.id]: { enabled: false } };
+  const config = { [touchRule.id]: { enabled: false }, 'layout-overflow': { enabled: false } };
   const started = performance.now();
   const { runs } = await createScanner()({
     scenarios: [{ ...second, url: 'fixtures/does-not-exist.html' }, first], capture, config,
-    report: ({ runs }) => writeEvidence({ runs, config, outputDir, started })
+    report: ({ runs }) => writeReport({ runs, config, outputDir, started })
   });
   assert.equal(runs[0].stage, 'load');
   assert.equal(runs[1].status, 'ok');
@@ -111,4 +111,37 @@ test('load failure and rule errors keep their stage and do not stop later scenes
   assert.equal(result.runs[1].status, 'partial');
   assert.equal(result.runs[1].findings[0].ruleId, 'valid');
   assert.equal(result.runs[1].ruleErrors[0].ruleId, 'other');
+});
+
+test('concurrency is bounded, opt-in and preserves order after a failure', async () => {
+  const scene = { id: 'one', url: 'fixtures/save.html', waitFor: '#save', viewport: { width: 600, height: 480 } };
+  assert.equal(validateConfig({ scenarios: [scene] }).concurrency, 1);
+  for (const concurrency of [0, 5, 1.5, '2', null]) {
+    assert.throws(() => validateConfig({ scenarios: [scene], concurrency }), /concurrency/);
+    await assert.rejects(runScenarios({ scenarios: [], concurrency }, () => []), /concurrency/);
+  }
+
+  let release;
+  const barrier = new Promise(resolve => { release = resolve; });
+  let active = 0;
+  let peak = 0;
+  const finished = [];
+  const capture = async id => {
+    peak = Math.max(peak, ++active);
+    try {
+      if (id === 1) await barrier;
+      if (id === 2) throw new Error('expected failure');
+      if (id === 3) release();
+      return { id };
+    } finally {
+      finished.push(id);
+      active--;
+    }
+  };
+  const result = await runScenarios({ scenarios: [1, 2, 3], capture, concurrency: 2 }, () => []);
+  assert.equal(peak, 2);
+  assert.deepEqual(finished, [2, 3, 1]);
+  assert.deepEqual(result.runs.map(r => r.scenario), [1, 2, 3]);
+  assert.deepEqual(result.runs.map(r => r.status), ['ok', 'failed', 'ok']);
+  assert.match(result.runs[1].error, /expected failure/);
 });

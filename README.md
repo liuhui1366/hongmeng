@@ -1,10 +1,10 @@
 # P04 Web 多屏适配智能检测工具
 
-本仓库包含浏览器驱动、扫描器和五人协作计划。当前版本在同一网页的两个视口上检查保存按钮，输出实测矩形、截图和问题记录。已接入触控目标过小、布局溢出检测，以及 C 的文字截断规则 v0 与正式报告（HTML/JSON）。非预期遮挡、D 的独立评估和鸿蒙窗口验证还需联调。
+本工具批量检查网页在不同视口下的触控目标、布局溢出和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器联调三条规则。非预期遮挡、D 的独立评估和鸿蒙窗口验证仍待完成。
 
 ## 五分钟复现
 
-在包含 `package.json` 的仓库根目录打开终端。需要 Node.js 20 或更高版本，Windows 默认使用已安装的 Microsoft Edge。验证环境为 Node.js 20.15.0、Edge 159.0.4402.55。页面是随仓库提供的 [HTML 文件](./fixtures/save.html)，无需启动 Web 服务。
+在包含 `package.json` 的仓库根目录打开终端。需要 Node.js 20 或更高版本，Windows 默认使用已安装的 Microsoft Edge。验证环境为 Node.js 20.15.0、Edge 159.0.4402.72。页面是随仓库提供的 [HTML 文件](./fixtures/save.html)，无需启动 Web 服务。
 
 ```powershell
 npm ci
@@ -12,7 +12,7 @@ npm test
 npm run scan
 ```
 
-用浏览器打开 `artifacts/save/index.html`。也可直接查看仓库内[本次结果](./docs/examples/save/report.json)。两个场景都应为 `ok`。
+用浏览器打开 `artifacts/save/index.html`。也可查看[首轮存档](./docs/examples/save/report.json)，该存档沿用早期报告格式。两个场景都应为 `ok`。
 
 C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts/text/index.html`。预期 `#truncate`、`#cut` 两条 error，`#ellipsis` 与 `#clamp` 为设计允许的 info，`#scroll` 不报。规则边界与报告字段见 [C 的设计与交接](./docs/C-设计与交接.md)。
 
@@ -21,17 +21,33 @@ C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts
 | save-narrow | 599 CSS px | 32 × 44 | 1 | [JSON](./docs/examples/save/captures/save-narrow.json) | [PNG](./docs/examples/save/screenshots/save-narrow.png) |
 | save-wide | 601 CSS px | 48 × 44 | 0 | [JSON](./docs/examples/save/captures/save-wide.json) | [PNG](./docs/examples/save/screenshots/save-wide.png) |
 
+### 验收三条规则
+
+从 ZIP 复现时，先进入解压后的 `hongmeng` 目录，按上文安装依赖。以下命令直接使用仓库内的[公共演示页](./demo/index.html)。
+
+```powershell
+npm run test:all
+npm run acceptance
+npm run benchmark
+```
+
+- `test:all` 运行基础检查和全部自动化测试，包含真实浏览器测试。
+- `acceptance` 逐批验证全启用、关闭触控、加载失败后继续、单条规则出错。查看 `artifacts/acceptance/summary.json` 的 `passed` 和 `artifacts/acceptance/full/index.html`。后两批故意引入错误，验收脚本会核对错误类型及其余检测结果。仅运行正常批次时可用 `npm run scan -- config/demo.json`。
+- `benchmark` 可选。它交替运行 5 轮串行和 5 轮双并发，检查场景顺序、判定和测量值，结果保存在 `artifacts/benchmark/summary.json`。
+
+[联调验收记录](./docs/A-联调验收.md)列出预期结果和交接步骤。也可直接查看[归档摘要](./docs/examples/acceptance/summary.json)与[完整报告数据](./docs/examples/acceptance/full/report.json)。离线查看时保留各批目录内的截图、采集文件和 HTML 的相对位置。
+
 ### 进阶复现与交接
 
 - `npm run test:driver` 在真实浏览器验证断点、截图、选择器、命中点、容器裁切、文本度量、等待及故障恢复。原来的 `npm test` 仅验证模拟输入。
 - `npm run test:rules` 验证插件注册、启停、单规则错误隔离、`layout-overflow`，以及 C 的触控/文字规则与报告；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md) 与 [C 的设计与交接](./docs/C-设计与交接.md)。
-- `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[存档结果](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
+- `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[首轮存档](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
 - 自定义运行示例为 `npm run scan -- config/save.json artifacts/trial-01`。使用独立目录保留每轮证据。同名输出会更新，以该轮的 `report.json` 为准。退出码 0 表示完整执行，1 表示一个或多个场景失败或部分失败，2 表示配置、启动或导出出错。
 - Windows 下没有 Edge 时，可先运行 `npx playwright-core install chromium`，在 PowerShell 设置 `$env:P04_BROWSER = "chromium"` 再启动。macOS 或 Linux 默认使用 Playwright Chromium，首次运行前执行相同的安装命令。已安装 Chrome 时也可选 `chrome`。
 
 ### 换成自己的页面
 
-复制 [config/save.json](./config/save.json)，用 `defaults` 写共用值，由 `scenarios` 中的同名字段覆盖。每个 `id` 必须唯一。页面 `url` 使用相对仓库根目录的 HTML 路径，或已启动的 HTTP(S) 页面地址。仅扫描你有权测试的页面，发布前检查截图和配置中是否含有私人信息。
+复制 [config/save.json](./config/save.json)，用 `defaults` 写共用值，由 `scenarios` 中的同名字段覆盖。每个 `id` 必须唯一。需要并行运行时，在 JSON 最外层与 `scenarios` 同级添加 `"concurrency": 2`。可填 1 至 4 的整数，默认 1。每个场景使用独立浏览器上下文，结果始终按配置顺序输出。页面 `url` 使用相对仓库根目录的 HTML 路径，或已启动的 HTTP(S) 页面地址。仅扫描你有权测试的页面，发布前检查截图和配置中是否含有私人信息。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -61,7 +77,7 @@ C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts
 
 | 负责人 | 目录 | 用途 |
 | --- | --- | --- |
-| A | `src/driver/`、`src/scheduler/`、`config/` | 页面采集、场景调度和运行配置 |
+| A | `src/driver/`、`src/scheduler/`、`config/`、`scripts/` | 页面采集、场景调度、联调验收与耗时对照 |
 | B | `src/plugins/`、`src/rules/overflow.mjs`、`src/rules/overlap.mjs` | 插件执行、布局溢出和遮挡检测 |
 | C | `src/rules/touch.mjs`、`src/rules/text.mjs`、`src/report/` | 触控、文字截断检测和报告生成 |
 | D | `tests/cases/`、`tests/labels/`、`tests/evaluation/` | 测试用例、人工标签和评估脚本 |

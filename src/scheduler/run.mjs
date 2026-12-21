@@ -1,6 +1,13 @@
-export async function runScenarios({ scenarios, capture, report = result => result, config = {} }, runRules) {
-  const runs = [];
-  for (const scenario of scenarios) {
+import { validateConcurrency } from './config.mjs';
+
+export async function runScenarios(
+  { scenarios, capture, report = result => result, config = {}, concurrency = 1 }, runRules
+) {
+  validateConcurrency(concurrency);
+  const queue = Array.from(scenarios);
+  const runs = new Array(queue.length);
+
+  async function runOne(scenario) {
     const started = performance.now();
     const run = { scenario, timings: {} };
     let stage = 'capture';
@@ -27,7 +34,18 @@ export async function runScenarios({ scenarios, capture, report = result => resu
     const now = performance.now();
     if (rulesStarted !== undefined) run.timings.rulesMs = Math.round(now - rulesStarted);
     run.timings.totalMs = Math.round(now - started);
-    runs.push(run);
+    return run;
   }
+
+  // Reserve the index before awaiting. Each page has its own browser context,
+  // and slow or failed scenes cannot reorder the final report.
+  let next = 0;
+  async function worker() {
+    while (next < queue.length) {
+      const index = next++;
+      runs[index] = await runOne(queue[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker));
   return report({ runs });
 }
