@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "registeredRules": [
+    "small-touch-target",
+    "layout-overflow",
+    "unexpected-text-truncation"
+  ],
+  "batches": [
+    {
+      "name": "full",
+      "exitCode": 0,
+      "config": "full/config.json",
+      "html": "full/index.html",
+      "report": "full/report.json",
+      "summary": {
+        "scenarios": 4,
+        "ok": 4,
+        "partial": 0,
+        "failed": 0,
+        "findings": 9,
+        "info": 0,
+        "byRule": {
+          "small-touch-target": 3,
+          "layout-overflow": 3,
+          "unexpected-text-truncation": 3
+        }
+      },
+      "timings": {
+        "reportMs": 10,
+        "batchMs": 2949
+      }
+    },
+    {
+      "name": "touch-off",
+      "exitCode": 0,
+      "config": "touch-off/config.json",
+      "html": "touch-off/index.html",
+      "report": "touch-off/report.json",
+      "summary": {
+        "scenarios": 2,
+        "ok": 2,
+        "partial": 0,
+        "failed": 0,
+        "findings": 2,
+        "info": 0,
+        "byRule": {
+          "layout-overflow": 1,
+          "unexpected-text-truncation": 1
+        }
+      },
+      "timings": {
+        "reportMs": 7,
+        "batchMs": 1876
+      }
+    },
+    {
+      "name": "load-failure",
+      "exitCode": 1,
+      "config": "load-failure/config.json",
+      "html": "load-failure/index.html",
+      "report": "load-failure/report.json",
+      "summary": {
+        "scenarios": 2,
+        "ok": 1,
+        "partial": 0,
+        "failed": 1,
+        "findings": 3,
+        "info": 0,
+        "byRule": {
+          "small-touch-target": 1,
+          "layout-overflow": 1,
+          "unexpected-text-truncation": 1
+        }
+      },
+      "timings": {
+        "reportMs": 7,
+        "batchMs": 1527
+      }
+    },
+    {
+      "name": "rule-error",
+      "exitCode": 1,
+      "config": "rule-error/config.json",
+      "html": "rule-error/index.html",
+      "report": "rule-error/report.json",
+      "summary": {
+        "scenarios": 1,
+        "ok": 0,
+        "partial": 1,
+        "failed": 0,
+        "findings": 2,
+        "info": 0,
+        "byRule": {
+          "layout-overflow": 1,
+          "unexpected-text-truncation": 1
+        }
+      },
+      "timings": {
+        "reportMs": 6,
+        "batchMs": 1548
+      }
+    }
+  ]
+}

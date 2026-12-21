@@ -48,7 +48,13 @@ test('distinguishes hits on a child from hits on an overlay', async t => {
   assert.equal(save.interactive, true);
   assert.equal(save.visible, true);
   assert.equal(save.hitTests.length, 5);
-  assert.deepEqual(save.hitTests[0], { x: 50, y: 30, hitSelector: '#icon', withinTarget: true });
+  assert.deepEqual(save.hitTests[0], {
+    x: 50, y: 30, hitSelector: '#icon', withinTarget: true,
+    hitBounds: { x: 0, y: 0, width: 100, height: 60 }
+  });
+  assert.equal(save.pointerEvents, 'auto');
+  const cover = save.hitTests.find(p => p.hitSelector === '#cover');
+  assert.deepEqual(cover.hitBounds, { x: 60, y: 0, width: 40, height: 60 });
   assert.equal(save.hitTests.filter(p => !p.withinTarget && p.hitSelector === '#cover').length, 2);
 });
 
@@ -97,4 +103,49 @@ test('selectors round-trip after scrolling even with duplicate or unusual IDs', 
     return paths.every((path, i) => document.querySelectorAll(path).length === 1 &&
       document.querySelector(path) === nodes[i]);
   }, { paths, ...options }));
+});
+
+test('records nearest clipping and scroll ancestors without confusing their roles', async t => {
+  const page = await fixture(t, `
+    <main id="scroller" style="width:130px;overflow:auto">
+      <div id="wide" style="width:250px">
+        <div id="mask" style="width:100px;overflow:hidden">
+          <div id="wrap"><button id="target" style="display:block;width:160px;height:40px">A</button></div>
+        </div>
+      </div>
+    </main>
+  `);
+  const { elements: [target] } = await page.evaluate(readPage, { selectors: '#target' });
+  assert.equal(target.container.selector, '#wrap');
+  assert.deepEqual(target.ancestors.slice(0, 4).map(a => a.selector), ['#wrap', '#mask', '#wide', '#scroller']);
+  assert.equal(target.scrollContainer.selector, '#scroller');
+  assert.equal(target.scrollContainer.scrollWidth, 250);
+  assert.equal(target.clippedBy.selector, '#mask');
+  assert.equal(target.clippedBy.bounds.width, 100);
+  assert.equal(target.bounds.width, 160);
+  assert.equal(target.visibleBounds.width, 100);
+});
+
+test('returns computed text and pointer metadata but no text, values or false clipping', async t => {
+  const page = await fixture(t, `
+    <div id="parent" style="overflow:hidden;width:300px">
+      <div id="copy" style="font-size:17px;line-height:23px;pointer-events:none">
+        <span style="display:contents">private-label</span>
+      </div>
+      <div id="blank">   <span hidden>private-hidden</span><span style="visibility:hidden">private-invisible</span><img alt="private-alt"></div>
+      <textarea>private-value</textarea>
+    </div>
+  `);
+  const data = await page.evaluate(readPage, { selectors: '#copy, #blank, textarea' });
+  const [copy, blank, textarea] = data.elements;
+  assert.equal(copy.hasText, true);
+  assert.equal(copy.pointerEvents, 'none');
+  assert.equal(copy.fontSize, '17px');
+  assert.equal(copy.lineHeight, '23px');
+  assert.equal(copy.display, 'block');
+  assert.equal(copy.scrollContainer, null);
+  assert.equal(copy.clippedBy, null);
+  assert.equal(blank.hasText, false);
+  assert.equal(textarea.hasText, false);
+  assert.doesNotMatch(JSON.stringify(data), /private-/);
 });

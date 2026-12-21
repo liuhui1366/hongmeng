@@ -1,0 +1,23 @@
+{
+  "defaults": {
+    "url": "demo/index.html",
+    "waitFor": "#overflow-normal",
+    "selectors": "[data-sample]",
+    "viewport": {
+      "width": 1280,
+      "height": 960
+    }
+  },
+  "scenarios": [
+    {
+      "id": "missing-page",
+      "url": "fixtures/acceptance-missing.html"
+    },
+    {
+      "id": "defect-only",
+      "url": "demo/index.html?mode=defect",
+      "waitFor": "#overflow-defect"
+    }
+  ],
+  "config": {}
+}

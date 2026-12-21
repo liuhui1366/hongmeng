@@ -12,9 +12,14 @@ function integer(value, name, min, max) {
   }
 }
 
+export function validateConcurrency(value) {
+  integer(value, 'concurrency', 1, 4);
+}
+
 export function validateConfig(input) {
   requireObject(input, '配置');
-  const { defaults = {}, scenarios, config = {} } = input;
+  const { defaults = {}, scenarios, config = {}, concurrency = 1 } = input;
+  validateConcurrency(concurrency);
   requireObject(defaults, 'defaults');
   requireObject(config, 'config');
   for (const [id, options] of Object.entries(config)) {
@@ -63,7 +68,7 @@ export function validateConfig(input) {
     }
     return scene;
   });
-  return { scenarios: normalized, config };
+  return { scenarios: normalized, config, concurrency };
 }
 
 export async function loadConfig(configPath) {

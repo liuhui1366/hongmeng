@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "small-touch-target": {
+      "enabled": true
+    },
+    "layout-overflow": {
+      "enabled": true
+    },
+    "unexpected-text-truncation": {
+      "enabled": true
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#overflow-normal",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "demo/index.html",
+        "selectors": "[data-sample]",
+        "viewport": {
+          "width": 1280,
+          "height": 960
+        },
+        "id": "desktop-pairs"
+      },
+      "timings": {
+        "loadMs": 608,
+        "waitMs": 370,
+        "collectMs": 22,
+        "screenshotMs": 74,
+        "rulesMs": 1,
+        "totalMs": 1091
+      },
+      "screenshot": "screenshots/desktop-pairs.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#touch-defect",
+          "bounds": {
+            "x": 468,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          },
+          "measured": {
+            "width": 32,
+            "height": 32
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#overflow-defect",
+          "bounds": {
+            "x": 394,
+            "y": 354,
+            "width": 204,
+            "height": 58
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
+              "bounds": {
+                "x": 394,
+                "y": 354,
+                "width": 180,
+                "height": 58
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 24,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 24
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#text-defect",
+          "bounds": {
+            "x": 964,
+            "y": 673,
+            "width": 180,
+            "height": 34
+          },
+          "measured": {
+            "clientWidth": 180,
+            "clientHeight": 34,
+            "scrollWidth": 180,
+            "scrollHeight": 48
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 964,
+            "y": 673,
+            "width": 180,
+            "height": 34
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/desktop-pairs.json",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 1280,
+        "height": 960
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#overflow-normal",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "demo/index.html",
+        "selectors": "[data-sample]",
+        "viewport": {
+          "width": 390,
+          "height": 1500
+        },
+        "id": "mobile-pairs"
+      },
+      "timings": {
+        "loadMs": 241,
+        "waitMs": 202,
+        "collectMs": 12,
+        "screenshotMs": 68,
+        "rulesMs": 0,
+        "totalMs": 538
+      },
+      "screenshot": "screenshots/mobile-pairs.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#touch-defect",
+          "bounds": {
+            "x": 264.140625,
+            "y": 887.5,
+            "width": 32,
+            "height": 32
+          },
+          "measured": {
+            "width": 32,
+            "height": 32
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#overflow-defect",
+          "bounds": {
+            "x": 227,
+            "y": 350.5,
+            "width": 130.296875,
+            "height": 58
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
+              "bounds": {
+                "x": 227,
+                "y": 350.5,
+                "width": 106.296875,
+                "height": 58
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 24,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 24
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#text-defect",
+          "bounds": {
+            "x": 208,
+            "y": 1148.5,
+            "width": 144.296875,
+            "height": 34
+          },
+          "measured": {
+            "clientWidth": 144,
+            "clientHeight": 34,
+            "scrollWidth": 144,
+            "scrollHeight": 48
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 208,
+            "y": 1148.5,
+            "width": 144.296875,
+            "height": 34
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/mobile-pairs.json",
+      "viewport": {
+        "width": 390,
+        "height": 1500
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 390,
+        "height": 1500
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#overflow-normal",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "demo/index.html?mode=normal",
+        "selectors": "[data-sample]",
+        "viewport": {
+          "width": 1280,
+          "height": 960
+        },
+        "id": "normal-only"
+      },
+      "timings": {
+        "loadMs": 230,
+        "waitMs": 191,
+        "collectMs": 10,
+        "screenshotMs": 50,
+        "rulesMs": 0,
+        "totalMs": 493
+      },
+      "screenshot": "screenshots/normal-only.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/normal-only.json",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 1280,
+        "height": 960
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#overflow-defect",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "demo/index.html?mode=defect",
+        "selectors": "[data-sample]",
+        "viewport": {
+          "width": 1280,
+          "height": 960
+        },
+        "id": "defect-only"
+      },
+      "timings": {
+        "loadMs": 209,
+        "waitMs": 202,
+        "collectMs": 11,
+        "screenshotMs": 72,
+        "rulesMs": 0,
+        "totalMs": 508
+      },
+      "screenshot": "screenshots/defect-only.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#touch-defect",
+          "bounds": {
+            "x": 339,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          },
+          "measured": {
+            "width": 32,
+            "height": 32
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#overflow-defect",
+          "bounds": {
+            "x": 265,
+            "y": 354,
+            "width": 204,
+            "height": 58
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
+              "bounds": {
+                "x": 265,
+                "y": 354,
+                "width": 180,
+                "height": 58
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 24,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 24
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#text-defect",
+          "bounds": {
+            "x": 835,
+            "y": 673,
+            "width": 180,
+            "height": 34
+          },
+          "measured": {
+            "clientWidth": 180,
+            "clientHeight": 34,
+            "scrollWidth": 180,
+            "scrollHeight": 48
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 835,
+            "y": 673,
+            "width": 180,
+            "height": 34
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/defect-only.json",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 1280,
+        "height": 960
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "os": "win32",
+        "node": "v20.15.0"
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 4,
+    "ok": 4,
+    "partial": 0,
+    "failed": 0,
+    "findings": 9,
+    "info": 0,
+    "byRule": {
+      "small-touch-target": 3,
+      "layout-overflow": 3,
+      "unexpected-text-truncation": 3
+    }
+  },
+  "timings": {
+    "reportMs": 10,
+    "batchMs": 2949
+  }
+}
