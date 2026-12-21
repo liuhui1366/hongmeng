@@ -1,10 +1,10 @@
-# A 的浏览器联调验收记录
+# A 的四规则浏览器联调验收
 
-本轮从主分支 [4799c17](https://github.com/liuhui1366/hongmeng/commit/4799c17e89feb9756ee8c3b2c8500b59d6400e83) 集成，使用 Windows、Node.js 20.15.0、Playwright Core 1.66.1 和 Microsoft Edge 159.0.4402.72。当前入口注册触控、布局溢出和文字截断三条规则。这里的手机宽度来自桌面浏览器调整视口，鸿蒙设备和窗口操作仍待实测。
+本轮以 [PR #5 合入后的 dc93f6d](https://github.com/liuhui1366/hongmeng/commit/dc93f6d09345addd2bad04ac8fd5a51fb14a8f6e) 为基础。实测环境为 Windows、Node.js 20.15.0、Playwright Core 1.66.1、Microsoft Edge 159.0.4402.72。窄屏来自桌面浏览器设置的视口。鸿蒙设备、窗口行为和 D 的独立标注评估仍待验证。
 
-## 从工程包复现
+## 复现本轮验收
 
-解压后在含 `package.json` 的目录执行。安装和浏览器选择见 [README](../README.md)。
+在工程 ZIP 解压后的 `hongmeng` 目录，或克隆仓库中含 `package.json` 的目录打开终端。其他浏览器的准备方法见 [README](../README.md)。
 
 ```powershell
 npm ci
@@ -12,36 +12,42 @@ npm run test:all
 npm run acceptance
 ```
 
-本轮冒烟检查和 41 项自动化测试通过。[验收脚本](../scripts/acceptance.mjs)还会用真实命令行入口跑 4 批共 9 个场景，核对状态、错误、规则、问题定位、HTML 链接、采集数据与 PNG 尺寸。全部符合预期时 `artifacts/acceptance/summary.json` 中的 `passed` 为 `true`。复跑结果与下列[归档](./examples/acceptance/summary.json)分开保存。
+本轮冒烟检查和 **54 项自动化测试全部通过**。另外，[验收脚本](../scripts/acceptance.mjs)调用真实命令行入口执行 7 批、13 个场景。查看 `artifacts/acceptance/summary.json`，总结果应为 `passed: true`。复跑结果和[本轮归档](./examples/acceptance/summary.json)分开保存。
 
-| 批次及配置 | 子进程退出码 | 本轮观察 | 证据 |
-| --- | ---: | --- | --- |
-| [全启用](./examples/acceptance/full/config.json) | 0 | 桌面与窄屏对照各 3 条，纯正常页 0 条，纯缺陷页 3 条。四个场景均执行成功 | [HTML](./examples/acceptance/full/index.html) · [JSON](./examples/acceptance/full/report.json) |
-| [关闭触控](./examples/acceptance/touch-off/config.json) | 0 | 正常页显示未发现问题，缺陷页仍检出溢出和截断各 1 条 | [HTML](./examples/acceptance/touch-off/index.html) · [JSON](./examples/acceptance/touch-off/report.json) |
-| [加载失败](./examples/acceptance/load-failure/config.json) | 1 | 首个页面故意缺失，在 `load` 阶段失败。后续缺陷页完成并输出 3 条问题 | [HTML](./examples/acceptance/load-failure/index.html) · [JSON](./examples/acceptance/load-failure/report.json) |
-| [单规则异常](./examples/acceptance/rule-error/config.json) | 1 | 触控阈值设为 0，场景为 `partial`。`ruleErrors` 指向触控，保留溢出和截断各 1 条 | [HTML](./examples/acceptance/rule-error/index.html) · [JSON](./examples/acceptance/rule-error/report.json) |
+| 配置 | 场景数 | 问题数 | 退出码 | 核对重点 | 证据 |
+| --- | ---: | ---: | ---: | --- | --- |
+| [全启用](./examples/acceptance/full/config.json) | 4 | 12 | 0 | 桌面、窄屏、纯正常、纯缺陷按顺序分别检出 4、4、0、4 条 | [HTML](./examples/acceptance/full/index.html) · [JSON](./examples/acceptance/full/report.json) |
+| [关闭触控](./examples/acceptance/touch-off/config.json) | 2 | 3 | 0 | 正常页无问题。缺陷页仍检出溢出、遮挡和截断 | [HTML](./examples/acceptance/touch-off/index.html) · [JSON](./examples/acceptance/touch-off/report.json) |
+| [加载失败](./examples/acceptance/load-failure/config.json) | 2 | 4 | 1 | 首项在 `load` 阶段失败，无截图。第二项仍完成四项检测 | [HTML](./examples/acceptance/load-failure/index.html) · [JSON](./examples/acceptance/load-failure/report.json) |
+| [触控阈值出错](./examples/acceptance/rule-error/config.json) | 1 | 3 | 1 | `minSize` 设为 0。状态为 `partial`，保留另外三条规则的结果 | [HTML](./examples/acceptance/rule-error/index.html) · [JSON](./examples/acceptance/rule-error/report.json) |
+| [关闭遮挡](./examples/acceptance/overlap-off/config.json) | 2 | 3 | 0 | 正常页无问题。缺陷页保留触控、溢出和截断，遮挡开关为关闭 | [HTML](./examples/acceptance/overlap-off/index.html) · [JSON](./examples/acceptance/overlap-off/report.json) |
+| [遮挡阈值出错](./examples/acceptance/overlap-error/config.json) | 1 | 3 | 1 | `minBlockedRatio` 设为 2。状态为 `partial`，`ruleErrors` 指向遮挡规则 | [HTML](./examples/acceptance/overlap-error/index.html) · [JSON](./examples/acceptance/overlap-error/report.json) |
+| [允许指定遮挡层](./examples/acceptance/overlap-allowed/config.json) | 1 | 3 | 0 | 遮挡规则仍启用，`allowedOccluders` 包含 `#cover`，场景完整执行 | [HTML](./examples/acceptance/overlap-allowed/index.html) · [JSON](./examples/acceptance/overlap-allowed/report.json) |
 
-要单独重现最后一批，可执行 `node scan.mjs docs/examples/acceptance/rule-error/config.json artifacts/recheck`。预期退出码为 1，打开 `artifacts/recheck/index.html` 查看详情。离线查看 HTML 时保留同级的 `captures` 和 `screenshots` 目录。
+表中退出码属于各批次的扫描子进程。3 个故意触发错误的批次返回 1。只有错误类型、状态、保留下来的问题、报告汇总以及截图与采集文件均符合预期，验收脚本才会成功退出。单独复现遮挡阈值错误可运行 `node scan.mjs docs/examples/acceptance/overlap-error/config.json artifacts/recheck`。
 
-## 用同一份数据核对规则
+## 从离线报告定位遮挡
 
-打开桌面场景的[采集 JSON](./examples/acceptance/full/captures/desktop-pairs.json)和[原始截图](./examples/acceptance/full/screenshots/desktop-pairs.png)。矩形单位均为 CSS px，原点在视口左上角。窄屏对照见[采集 JSON](./examples/acceptance/full/captures/mobile-pairs.json)和[截图](./examples/acceptance/full/screenshots/mobile-pairs.png)。
+1. 双击 `docs/examples/acceptance/full/index.html`，保留同级 `captures` 和 `screenshots` 目录。选择规则 `unexpected-overlap`，应看到桌面、窄屏和纯缺陷三个场景。选 `normal-only` 后应显示空结果，清除筛选后恢复全部 12 条问题。
+2. 对照桌面场景的[原始截图](./examples/acceptance/full/screenshots/desktop-pairs.png)和[采集 JSON](./examples/acceptance/full/captures/desktop-pairs.json)。`#overlap-normal` 的 5 个点都命中目标或其后代。`#overlap-defect` 的 5 个点都落到 `#cover`，遮挡层左上角为 (983, 359)，尺寸为 142 × 48 CSS px。报告中的 `blockedPoints` 为 5，`blockedRatio` 为 1，命中对象及坐标可逐点核对。
+3. 对比[窄屏截图](./examples/acceptance/full/screenshots/mobile-pairs.png)与[采集 JSON](./examples/acceptance/full/captures/mobile-pairs.json)。采样比例反映 5 个点的命中情况，不能据此计算任意形状的真实遮挡面积。
+4. 对照最后三批。原始采集均保留被挡的 5 个点，报告中都只有其余三条规则的问题。查看 `config`、`status` 和 `ruleErrors` 才能区分规则停用、规则失败和设计允许。
 
-- B 可对比 `#overlap-normal` 和 `#overlap-defect`。前者五点均命中自身或后代，后者五点均落到 `#cover`。桌面遮挡层的 `hitBounds` 为 (983, 359, 142, 48)，目标的 `pointerEvents` 为 `auto`。另有 `ancestors`、`scrollContainer` 和直接父容器 `container`，嵌套滚动示例见[驱动测试](../tests/driver/dom.test.mjs)。这些数据用于开发遮挡规则，尚未计入报告。
-- C 可查看 `#text-defect`。它有非空文本，行高 24px，自身内容高 48px，可见内容区高 34px，纵向溢出设为 `hidden`。此处是自身截断，所以只记录祖先裁剪的 `clippedBy` 为 `null`。现有文字规则仍按 `textMetrics` 判定。文字标记只记录布尔值，分享其他页面的截图前仍需复查内容。
-- D 可按场景、规则和选择器复核问题。同一缺陷可能在多个视口重复出现，9 条记录不能直接推算准确率。独立复测时请保留所用提交或 ZIP 文件名、浏览器版本、配置、报告与人工标签。
+另用 `config/overlap.json` 验证设计允许的模态弹层，检出 0 条问题。`config/save.json` 在 599 和 601 CSS px 下分别检出 1 条和 0 条。`config/recovery.json` 的第二项按预期等待超时，后续滚动和延迟场景都成功。布局样例分别检出 1、0、0 条，文字样例检出 2 条问题和 2 条设计允许信息。
 
-## 串行和双并发耗时
+## 同页面、同规则的性能对照
 
-执行 `npm run benchmark`。每轮分别运行一次串行和双并发，交替先后顺序，每批都重新启动浏览器并执行同一份 [demo.json](../config/demo.json)。共 10 批、40 次场景运行。脚本逐批比对去除计时后的场景记录，包括顺序、状态、环境、问题、矩形和测量值。10 批一致，每批 9 条问题。
+运行 `npm run benchmark`。脚本使用 [demo.json](../config/demo.json)，每轮分别执行串行和双并发，交替先后顺序，每批重启浏览器。共 10 批、40 次场景运行。除计时外，报告中的场景顺序、状态、环境、问题、矩形和测量值均一致。四条规则各检出 3 条问题，每批共 12 条。
 
 | 并发数 | 第 1 轮 | 第 2 轮 | 第 3 轮 | 第 4 轮 | 第 5 轮 | 中位数 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 3344 | 2960 | 3012 | 3056 | 3175 | 3056 ms |
-| 2 | 2582 | 2518 | 2569 | 2478 | 2427 | 2518 ms |
+| 1 | 3727 | 3564 | 3663 | 3291 | 3924 | 3663 ms |
+| 2 | 3066 | 3125 | 2978 | 2746 | 2854 | 2978 ms |
 
-按 `batchMs` 比较，双并发的中位耗时缩短 538 ms，约 17.6%。计时从浏览器启动前到 HTML 写完，排除最后一次报告 JSON 写入和浏览器关闭。并发下多个场景会同时执行，各自耗时不能直接相加。结果仅适用于本机和该组页面。默认仍为串行，资源足够时可在配置最外层设置 `"concurrency": 2`。详见[逐轮记录](./examples/benchmark.json)和[脚本](../scripts/benchmark.mjs)。
+双并发的批次耗时中位数缩短 685 ms，约 **18.7%**。表中单位为毫秒，`batchMs` 从启动浏览器前计至 HTML 写完，排除最后一次报告 JSON 写入和浏览器关闭。并发时多个场景的耗时会重叠。结果仅适用于本机与本组页面，默认仍为串行。详见[逐轮记录](./examples/benchmark.json)和[性能脚本](../scripts/benchmark.mjs)。
 
-## 下次集成
+## 交给 D 和组长
 
-B 提供非预期遮挡插件后，A 需在 `scan.mjs` 注册，补齐验收脚本的第四个目标与启停测试，重新生成证据并确认报告展示。B、C 复核新增字段后，D 独立解压复现并核对标签。设备可用后，A 与 D 按[鸿蒙交接记录](./A-设计与交接.md)补齐系统版本、窗口操作、日志与截图，再由 A 固定最终版本。
+- D 解压候选包，在独立目录按上述命令复现，记录 ZIP 文件名或提交号、环境、场景 ID、配置与证据。遇到异常时附上对应报告和截图。同一缺陷会在多个视口重复出现，准确率和漏报率需要独立标注后再计算。
+- 设备可用后，A 与 D 按[设计与交接说明](./A-设计与交接.md)补齐鸿蒙设备型号、系统构建号、窗口操作、日志、截图和源码调用链。D 反馈问题修复并复测后再冻结最终提交。
+- 如需查阅上一轮对照数据，可打开[三规则版本的验收记录](https://github.com/liuhui1366/hongmeng/blob/2d01beda042b97e0a72fcf1eb5f39f8d8922d62e/docs/A-联调验收.md)。

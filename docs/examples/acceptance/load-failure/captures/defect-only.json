@@ -1478,10 +1478,10 @@
   ],
   "screenshot": "screenshots/defect-only.png",
   "timings": {
-    "loadMs": 351,
-    "waitMs": 300,
-    "collectMs": 24,
-    "screenshotMs": 83
+    "loadMs": 405,
+    "waitMs": 327,
+    "collectMs": 25,
+    "screenshotMs": 81
   },
   "image": {
     "type": "viewport",

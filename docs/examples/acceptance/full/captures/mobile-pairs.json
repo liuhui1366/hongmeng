@@ -1742,10 +1742,10 @@
   ],
   "screenshot": "screenshots/mobile-pairs.png",
   "timings": {
-    "loadMs": 241,
-    "waitMs": 202,
-    "collectMs": 12,
-    "screenshotMs": 68
+    "loadMs": 312,
+    "waitMs": 201,
+    "collectMs": 16,
+    "screenshotMs": 66
   },
   "image": {
     "type": "viewport",

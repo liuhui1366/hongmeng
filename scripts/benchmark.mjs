@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const config = 'config/demo.json';
 const demo = JSON.parse(await readFile(config, 'utf8'));
-const output = 'artifacts/benchmark';
+const output = process.argv[2] ?? 'artifacts/benchmark';
 const summary = join(output, 'summary.json');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const measurements = [];
@@ -26,6 +26,12 @@ for (let round = 1; round <= 5; round++) {
     const report = JSON.parse(await readFile(join(dir, 'report.json'), 'utf8'));
     assert.deepEqual(report.runs.map(r => r.scenario.id), demo.scenarios.map(s => s.id));
     assert.ok(report.runs.every(r => r.status === 'ok' && r.ruleErrors.length === 0));
+    // Each rule must fire on both paired views and the defects-only page.
+    // Identical but incomplete runs should not pass the performance check.
+    assert.deepEqual(report.summary.byRule, {
+      'small-touch-target': 3, 'layout-overflow': 3, 'unexpected-overlap': 3,
+      'unexpected-text-truncation': 3
+    });
     // Compare the actual findings, geometry and environment, excluding timing noise.
     const comparable = report.runs.map(({ timings, ...run }) => run);
     baseline ??= comparable;

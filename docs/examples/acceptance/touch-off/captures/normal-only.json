@@ -1478,10 +1478,10 @@
   ],
   "screenshot": "screenshots/normal-only.png",
   "timings": {
-    "loadMs": 607,
-    "waitMs": 319,
-    "collectMs": 27,
-    "screenshotMs": 65
+    "loadMs": 683,
+    "waitMs": 396,
+    "collectMs": 31,
+    "screenshotMs": 69
   },
   "image": {
     "type": "viewport",

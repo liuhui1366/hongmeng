@@ -1,6 +1,6 @@
 # P04 驱动与工程集成设计 · 成员 A
 
-本稿对应[详细分工计划书](../P04详细分工计划书.md)第十节。本阶段命令行入口已集成三条规则和 C 的正式报告。B 的非预期遮挡规则 `unexpected-overlap` 尚未实现。D 的独立评估和鸿蒙窗口实测仍待安排。
+本稿对应[详细分工计划书](../P04详细分工计划书.md)第十节。本阶段命令行入口已集成触控、溢出、遮挡、文字截断四条规则和 C 的正式报告。联调证据来自桌面浏览器。D 的独立评估和鸿蒙窗口实测仍待安排。
 
 ## 1.1 背景
 
@@ -19,9 +19,11 @@
 | 命令 | 查看结果 |
 | --- | --- |
 | `npm run scan` | 打开 `artifacts/save/index.html`，检查保存按钮断点两侧的触控结果 |
-| `npm run scan -- config/demo.json` | 打开 `artifacts/demo/index.html`，核对三条规则的正常与异常样例 |
+| `npm run scan -- config/demo.json` | 打开 `artifacts/demo/index.html`，核对桌面与窄屏下四条规则的正常与异常样例 |
+| `npm run scan -- config/overlap.json` | 打开 `artifacts/overlap/index.html`。此配置只启用遮挡规则，按设计允许 `#modal-layer` 拦截背景按钮的点击 |
 | `npm run scan -- config/recovery.json` | 打开 `artifacts/recovery/index.html`，核对目标缺失超时后其余场景是否完成。此批预期退出码为 1 |
-| `npm run acceptance` | 复核三规则全启用、关闭触控、页面加载失败和单规则异常。见[本阶段验收记录](./A-联调验收.md)与[归档摘要](./examples/acceptance/summary.json) |
+| `npm run acceptance` | 复核四规则全启用、单项停用、页面加载失败、单规则异常和允许遮挡。见[本阶段验收记录](./A-联调验收.md)与[归档摘要](./examples/acceptance/summary.json) |
+| `npm run benchmark` | 在同一份演示配置上比较串行与双并发，见[逐轮记录](./examples/benchmark.json) |
 
 下表沿用[首轮提交](https://github.com/liuhui1366/hongmeng/commit/cca4ac506c7a7bb522b0c76b1e89a8672eb67371)的触控与驱动样例。历史报告保留原格式，本阶段复跑以 `artifacts/` 下的正式报告为准。
 
@@ -35,15 +37,18 @@
 
 页面加载后逐帧检查目标可见、候选存在且字体就绪，设置滚动位置并比较矩形。示例稳定期为 180 毫秒，覆盖延迟按钮出现后 80 毫秒的临时位移。截图前后再比一次视口、滚动位置、元素定位、矩形和可见状态，如有变化就在同一超时预算内重试。稳定期后仍可能有异步更新，需根据页面选择就绪条件。
 
-三个插件使用同一场景的 DOM 快照。未显式停用的已注册规则默认执行。
+四个插件按入口注册顺序读取同一场景的 DOM 快照。未显式停用的已注册规则默认执行。
 
 | 规则与维护人 | 判定依据和边界 |
 | --- | --- |
 | [触控目标过小](../src/rules/touch.mjs) · C · `small-touch-target` | 可见、可交互且未禁用的元素，宽高任一低于 `minSize` 即报告。默认 44 CSS px 是可调工程初值 |
 | [布局溢出](../src/rules/overflow.mjs) · B · `layout-overflow` | 比较元素与直接父容器四边，越界超过容差时记录方向与距离。对允许且实际可滚动的轴免报，默认容差为 0 CSS px |
+| [非预期遮挡](../src/rules/overlap.mjs) · B · `unexpected-overlap` | 对可见、可交互、未禁用且能接收指针的目标，检查采样点实际命中的对象。至少有一个点被未许可的外部元素拦截，且拦截比例达到 `minBlockedRatio` 时报告 |
 | [非预期文字截断](../src/rules/text.mjs) · C · `unexpected-text-truncation` | 依据自身内容与可见尺寸之差及 `hidden`、`clip` 样式判断，默认容差为 1 CSS px。符合主动省略条件时默认返回 `level: 'info'` |
 
-文字规则当前读取 `textMetrics`。新增的文字存在标记、祖先裁切与命中信息供后续规则使用，尚不能据此宣称已检测祖先裁切或非预期遮挡。截图供复核位置，当前未用像素差异作判定。DOM 矩形无法描述 Canvas 内部绘制的控件。路线对照仍需 B、D 固定环境并取得独立标注后量化。
+**如何判读遮挡。** 驱动通过 `document.elementFromPoint` 记录目标可见区中心和四个象限的命中对象。命中目标或其后代时视为正常。配置中的 `allowedOccluders` 默认是空数组，许可项按 `hitSelector` 的精确字符串或祖先路径前缀匹配。`blockedRatio` 等于未许可拦截点数除以总采样点数，阈值 `minBlockedRatio` 取 0 至 1，默认 0。矩形交集仅表示可能受影响的区域。点数比例不能换算成实际遮挡面积，采样点之间的遮挡也可能漏检。
+
+**适用边界。** 文字规则当前读取 `textMetrics`，尚未使用 `hasText`、`clippedBy` 识别无文字元素或祖先裁剪。DOM 矩形无法描述 Canvas 内部绘制的控件。常规检测用截图复核位置，像素差异仅用于 B 的[技术路线对照](./B-技术路线对照.md)。可运行 `npm run route-compare` 重现自建样例实验，见[对照记录](./examples/route/summary.json)。D 仍需用独立标签评估误报和漏报。
 
 ## 2.3 系统结构
 
@@ -59,6 +64,7 @@ flowchart TB
   subgraph rules["规则层 · B / C"]
     run["runRules · 启停与错误隔离"] --> touch["touchRule.run · 触控尺寸"]
     run --> overflow["overflowRule.run · 布局溢出"]
+    run --> overlap["overlapRule.run · 非预期遮挡"]
     run --> text["textRule.run · 文字截断"]
   end
   subgraph report["报告层 · C"]
@@ -69,7 +75,7 @@ flowchart TB
   scan --> write
 ```
 
-驱动统一坐标和采集时机，规则共享同一张页面快照。扫描器接收插件列表和报告回调，调度器无需知道每条规则如何判定。C 的 `writeReport` 负责汇总、筛选界面和截图标注。将来接入遮挡规则时，应在入口注册插件并验证它的正反例、启停和异常行为。
+驱动统一坐标和采集时机，规则共享同一张页面快照。扫描器接收插件列表和报告回调，调度器无需知道每条规则如何判定。B 的遮挡规则仅依赖已采集的命中点及几何信息，无需再次打开页面。C 的 `writeReport` 负责汇总、筛选界面和截图标注。
 
 ### 2.3.2 一次窄屏检测的运行时交互
 
@@ -81,6 +87,7 @@ sequenceDiagram
   participant R as runRules
   participant T as touchRule
   participant O as overflowRule
+  participant H as overlapRule
   participant X as textRule
   participant W as writeReport
   S->>A: 请求 599 CSS px 视口
@@ -97,6 +104,8 @@ sequenceDiagram
   T-->>R: 一条触控问题
   R->>O: run(context, options)
   O-->>R: 无溢出问题
+  R->>H: run(context, options)
+  H-->>R: 保存按钮未被外部元素拦截
   R->>X: run(context, options)
   X-->>R: 无文字截断问题
   R-->>S: findings 和 ruleErrors
@@ -110,10 +119,12 @@ sequenceDiagram
 hongmeng/
 ├─ package.json、package-lock.json
 ├─ scan.mjs、scanner.mjs、smoke.mjs
-├─ config/       save.json、recovery.json、demo.json、layout.json、text.json
+├─ config/       save.json、recovery.json、demo.json、layout.json、overlap.json、text.json、route.json
 ├─ demo/         index.html、README.md
-├─ fixtures/     save.html、text.html、layout-overflow-defect.html、layout-overflow-scroll.html
-├─ scripts/      acceptance.mjs、benchmark.mjs
+├─ fixtures/
+│  ├─ save.html、text.html、overlap-modal.html、route-compare.html
+│  └─ layout-overflow-defect.html、layout-overflow-scroll.html
+├─ scripts/      acceptance.mjs、benchmark.mjs、route-compare.mjs
 ├─ src/
 │  ├─ driver/     browser.mjs、dom.mjs
 │  ├─ scheduler/  config.mjs、run.mjs、evidence.mjs（首轮导出，当前入口不调用）
@@ -124,11 +135,16 @@ hongmeng/
 │  ├─ demo.test.mjs
 │  ├─ driver/    dom.test.mjs、scan.test.mjs
 │  ├─ plugins/   runner.test.mjs
-│  ├─ rules/     overflow.test.mjs、overflow.browser.test.mjs、text.test.mjs、touch.test.mjs
+│  ├─ rules/
+│  │  ├─ overflow.test.mjs、overflow.browser.test.mjs
+│  │  ├─ overlap.test.mjs、overlap.browser.test.mjs
+│  │  └─ text.test.mjs、touch.test.mjs
 │  └─ report/    report.test.mjs
 └─ docs/
    ├─ A-设计与交接.md、A-联调验收.md
-   └─ examples/  save/、recovery/、layout/、repeat.csv、benchmark.json、acceptance/summary.json
+   └─ examples/
+      ├─ save/、recovery/、layout/、route/、repeat.csv、benchmark.json
+      └─ acceptance/  summary.json 和各批配置、报告、采集 JSON、截图
 ```
 
 ## 2.4 模块功能描述
@@ -174,7 +190,7 @@ sequenceDiagram
   participant R as runRules
   participant W as report / writeReport
   U->>CLI: npm run scan
-  CLI->>CLI: loadConfig，launchBrowser，构造 capture 和扫描器
+  CLI->>CLI: loadConfig，launchBrowser，构造 capture 和四规则扫描器
   CLI->>S: scan({ scenarios, concurrency, capture, config, report })
   loop 每个场景，受 concurrency 限制
     S->>A: capture(scenario)
@@ -227,7 +243,7 @@ sequenceDiagram
 | --- | --- | --- |
 | 入口 → 驱动 | `launchBrowser()`、`createCapture(browser, outputDir)` | 浏览器实例和采集函数，启动失败需检查浏览器安装 |
 | 调度器 → 驱动 | `capture(scenario)`，含 `id`、`url`、`viewport`、`waitFor`、`selectors`、`timeoutMs`、`stableMs`、`scroll`、`deviceScaleFactor` | 成功返回上下文，失败抛出含 `stage` 和 `timings` 的异常 |
-| 入口和测试 → 扫描器 | `createScanner(plugins)`，无参默认 `[touchRule, overflowRule]`。命令行显式传入 `[touchRule, overflowRule, textRule]` | 返回扫描函数，插件 ID 重复或定义无效时拒绝注册 |
+| 入口和测试 → 扫描器 | [`createScanner(plugins)`](../scanner.mjs) 无参默认 `[touchRule, overflowRule, overlapRule]`。[命令行入口](../scan.mjs) 显式传入 `[touchRule, overflowRule, overlapRule, textRule]` | 返回扫描函数，插件 ID 重复或定义无效时拒绝注册 |
 | 入口 → 调度器 | `scan({ scenarios, concurrency, capture, config, report })`，批次级 `concurrency` 默认 1 | 返回报告回调的结果。省略回调时返回 `{ runs }` |
 
 **交接检查。** B、C 从 `captures/<id>.json` 取同一场景。请求值在 `scenario`，实测值见 `viewport`、`scroll`、`devicePixelRatio`、`visualViewport`。元素的 `selector` 对应页面节点，`bounds` 单位为 CSS px。计时单位为毫秒。
@@ -248,7 +264,16 @@ sequenceDiagram
 
 ## 3.1 成员贡献
 
-A 负责浏览器驱动、配置、并发调度、工程集成和验收样例。B 提供[插件执行器与溢出规则](./B-插件与布局规则.md)，C 提供[触控、文字规则与正式报告](./C-设计与交接.md)。本阶段新增采集字段需由 B、C 复核，D 另以独立标签复测并汇编证据。
+A 负责浏览器驱动、配置、并发调度、四规则集成和验收样例。B 提供[插件执行器、溢出与遮挡规则](./B-插件与布局规则.md)，C 提供[触控、文字规则与正式报告](./C-设计与交接.md)。D 负责独立标注、复测和汇编证据。
+
+### 交给 D 的复核步骤
+
+1. 固定提交号、浏览器版本、视口和规则配置。在查看输出前人工标注[演示页面](../demo/index.html)的正常与异常元素。记录场景 ID、规则 ID、目标选择器、是否应报和依据。遮挡样例还要记录预期遮挡方和允许例外。
+2. 重跑 `npm run acceptance`，对照[全启用配置](./examples/acceptance/full/config.json)和[批次报告](./examples/acceptance/full/report.json)。先核对 `runs[].status`、`ruleErrors` 和开关。执行失败、停用和未执行的规则单列，`level: 'info'` 单列为设计允许信息。
+3. 用 `scenario.id`、`finding.ruleId`、`finding.selector` 匹配人工标签。每个标签与预测最多匹配一次。对于同一目标被多个对象拦截的情况，再核对 `finding.measured.occluders[].selector`，并保留重复报警记录。
+4. 以 `defect-only` 为例，在[原始采集](./examples/acceptance/full/captures/defect-only.json)中查找 `#overlap-defect`，把 `hitTests` 与报告中的 `measured.affectedPoints`、`measured.occluders` 及[场景截图](./examples/acceptance/full/screenshots/defect-only.png)对照。再查看 `overlap-allowed`，确认同一浮层被明确允许后仅消除遮挡报警。
+
+交接时保留完整导出目录、独立标签和复测记录。相同缺陷可在不同视口多次出现，报告问题总数不能直接用作准确率。
 
 ## 3.2 困难与思考
 
@@ -263,22 +288,25 @@ A 负责浏览器驱动、配置、并发调度、工程集成和验收样例。
 
 ### 本阶段联调与调度对照
 
-`npm run acceptance` 调用真实命令行入口，默认在 `artifacts/acceptance/` 生成四组配置与报告。检查 `summary.json` 的 `passed`，再按批次定位原始结果。
+`npm run acceptance` 调用真实命令行入口，默认在 `artifacts/acceptance/` 生成以下各批配置与报告。先检查 `summary.json` 的 `passed`，再按批次核对单个场景。仓库中的[归档摘要](./examples/acceptance/summary.json)可用于复测对照。
 
 | 批次 | 检查条件 | 预期结果 |
 | --- | --- | --- |
-| `full` | 启用全部三条已注册规则 | 正常组无问题。异常组分别定位到 `#touch-defect`、`#overflow-defect` 和 `#text-defect` |
-| `touch-off` | 仅关闭触控检测 | 异常组仍能检出布局溢出与文字截断 |
+| `full` | 启用全部四条规则 | 正常组无问题。异常组分别定位到 `#touch-defect`、`#overflow-defect`、`#overlap-defect` 和 `#text-defect` |
+| `touch-off` | 仅关闭触控检测 | 异常组保留溢出、遮挡和文字截断问题 |
+| `overlap-off` | 仅关闭遮挡检测 | 异常组保留触控、溢出和文字截断问题 |
 | `load-failure` | 先加载不存在的页面 | 首个场景在 `load` 阶段失败，后续异常组仍完成 |
-| `rule-error` | 触控阈值故意设为 0 | 场景为 `partial`，触控错误可见，其余两条规则的结果保留 |
+| `rule-error` | 将触控阈值 `minSize` 设为 0 | 场景为 `partial`，触控错误可见，其余三条规则的结果保留 |
+| `overlap-error` | 将遮挡阈值 `minBlockedRatio` 设为 2，超出允许范围 | 场景为 `partial`，`ruleErrors` 指向遮挡规则，保留触控、溢出和文字截断结果 |
+| `overlap-allowed` | 在异常页的 `allowedOccluders` 中加入 `#cover` | 遮挡规则仍启用，浮层的拦截被允许。场景为 `ok`，保留触控、溢出和文字截断问题 |
 
-后两组的子进程预期退出码为 1。脚本还核对遮挡候选的命中对象与坐标，供 B 接入第四条规则。此项只验证输入，没有将遮挡算作已检出的问题。
+`load-failure`、`rule-error` 和 `overlap-error` 的扫描子进程预期退出码为 1，其余批次为 0。这样可以分别验证失败续跑、单规则隔离和允许例外。`overlap-off` 与 `overlap-allowed` 在异常组得到相同的问题集合，复核时需通过 `config` 区分停用和允许遮挡。
 
-`npm run benchmark` 用同一份 [demo.json](../config/demo.json) 对照串行和并发 2 的场景结果与批次用时。并发场景可能同时运行，应直接比较 `batchMs`，避免把场景耗时相加。具体环境、结果与适用范围见 [A 的联调验收记录](./A-联调验收.md)。这项工程验证不代替 D 的独立标注评估。
+`npm run benchmark` 用同一份 [demo.json](../config/demo.json) 对照串行和并发 2 的场景结果与批次用时。并发场景可能同时运行，应直接比较 `batchMs`，避免把场景耗时相加。具体环境、结果与适用范围见 [A 的联调验收记录](./A-联调验收.md)和[基准数据](./examples/benchmark.json)。这项工程验证不代替 D 的独立标注评估。
 
 ### 首轮浏览器复跑记录
 
-首轮版本 `cca4ac5` 在 Windows 的 Edge 159.0.4402.55、Node.js 20.15.0 环境中，按 [save.json](../config/save.json) 连续启动 5 个独立批次。每批均先执行 599 再执行 601，固定窗口高 480、DPR 1、阈值 44 CSS px。以下 PowerShell 命令保留每轮文件。在当前版本执行会使用三条规则和正式报告，不能与首轮触控单规则耗时直接比较。
+首轮版本 `cca4ac5` 在 Windows 的 Edge 159.0.4402.55、Node.js 20.15.0 环境中，按 [save.json](../config/save.json) 连续启动 5 个独立批次。每批均先执行 599 再执行 601，固定窗口高 480、DPR 1、阈值 44 CSS px。以下 PowerShell 命令保留每轮文件。在当前版本执行会使用四条规则和正式报告，不能与首轮触控单规则耗时直接比较。
 
 ```powershell
 foreach ($round in 1..5) {
@@ -291,7 +319,7 @@ foreach ($round in 1..5) {
 
 ## 3.3 参考与鸿蒙交接记录
 
-本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L72)、[命中采样](../src/driver/dom.mjs#L120)、[插件执行](../src/plugins/runner.mjs#L21)和[报告导出](../src/report/report.mjs#L303)。归档时以重跑所用提交固定这些位置。
+本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L72)、[命中采样](../src/driver/dom.mjs#L120)、[插件执行](../src/plugins/runner.mjs#L21)、[遮挡判定](../src/rules/overlap.mjs#L52)和[报告导出](../src/report/report.mjs#L303)。归档时以重跑所用提交固定这些位置。
 
 当前证据来自桌面浏览器。鸿蒙设备型号、系统版本、窗口能力及源码链路均待 A、D 实测。若设备支持双窗口，可选 [OpenHarmony 窗口管理](https://gitcode.com/openharmony/window_window_manager) 的焦点切换作为追踪对象。
 
