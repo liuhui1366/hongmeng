@@ -309,8 +309,16 @@ npm run acceptance
 - **默认只要有一个非预期遮挡点就报**（`minBlockedRatio: 0`）；如果 D 的标签认为局部遮挡可接受，可在配置里提高阈值并在规则说明记录依据。
 - 只反映采集快照时的命中；截图后的异步出现/消失、伪元素、iframe 与 Shadow DOM 内部、Canvas 绘制内容等仍受 A 的驱动采集范围限制。`hitTests` 对滚动/裁切后的 `visibleBounds` 采样，不另加滚动量。
 
-## 5 后续
+## 5 后续与本轮新增交付
 
-- 用 D 的独立标签与误报/漏报样例固定页面、视口和配置，调整 `minBlockedRatio` / `allowedOccluders` 或补充规则例外；每次改动同时复跑正常反例。
-- 在代表性样例上对比 DOM 度量与最小像素基线（定位、动态内容、耗时），需 C 的每视口基准图与 D 的评估数据。
-- 汇总 A 的架构、C 的截图、D 的评估数据，完成答辩 PPT 与 2.4—2.6 的 B 部分定稿。
+已在本轮完成、不依赖其他成员的工作：
+
+- **技术路线预实验**：[`docs/B-技术路线对照.md`](./B-技术路线对照.md)、`fixtures/route-compare.html`、`config/route.json`、`scripts/route-compare.mjs`，原始数据与截图归档在 [`docs/examples/route/`](./examples/route/summary.json)。
+- **设计文档供稿**：[`docs/B-设计文档-2.4-2.6.md`](./B-设计文档-2.4-2.6.md)（2.2 的 B 部分、2.4 模块/实体、2.5 异常分支片段、2.6 调用/提供接口、单规则异常样例、代码锚点）；Mermaid 图源在 `docs/mermaid/b-2.4-plugin-entities.mmd`、`docs/mermaid/b-2.6-single-rule-error.mmd`。
+- **答辩 PPT 草稿**：[`docs/P04答辩PPT-草稿.pptx`](./P04答辩PPT-草稿.pptx)（16 页，另有同目录 PDF 预览）；生成脚本 `docs/ppt/build-defense-ppt.py`。
+
+仍待别人或数据：
+
+- 用 D 的独立标签与误报/漏报样例固定页面、视口和配置，调整 `minBlockedRatio` / `allowedOccluders` 或补充规则例外；每次改动同时复跑正常反例。D 目前没有仓库交付。
+- A 合并 PR #5 并更新 A 的三规则旧文档/归档；最终版本冻结。
+- C 为 `unexpected-overlap` 补中文规则标签和更友好的实测展示，并按可用的最终版本更新演示素材；D 的评估数据补入 PPT 指标页后由 B/组长定稿。

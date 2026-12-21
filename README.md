@@ -35,13 +35,14 @@ npm run benchmark
 - `acceptance` 逐批验证全启用、关闭触控、加载失败后继续、单条规则出错。查看 `artifacts/acceptance/summary.json` 的 `passed` 和 `artifacts/acceptance/full/index.html`。后两批故意引入错误，验收脚本会核对错误类型及其余检测结果。仅运行正常批次时可用 `npm run scan -- config/demo.json`。
 - `benchmark` 可选。它交替运行 5 轮串行和 5 轮双并发，检查场景顺序、判定和测量值，结果保存在 `artifacts/benchmark/summary.json`。
 
-[联调验收记录](./docs/A-联调验收.md)列出预期结果和交接步骤。也可直接查看[归档摘要](./docs/examples/acceptance/summary.json)与[完整报告数据](./docs/examples/acceptance/full/report.json)。离线查看时保留各批目录内的截图、采集文件和 HTML 的相对位置。
+[联调验收记录](./docs/A-联调验收.md)列出预期结果和交接步骤。也可直接查看[归档摘要](./docs/examples/acceptance/summary.json)与[完整报告数据](./docs/examples/acceptance/full/report.json)（归档为三规则版本，四规则结果请重新运行 `npm run acceptance` 生成）。离线查看时保留各批目录内的截图、采集文件和 HTML 的相对位置。
 
 ### 进阶复现与交接
 
 - `npm run test:driver` 在真实浏览器验证断点、截图、选择器、命中点、容器裁切、文本度量、等待及故障恢复。原来的 `npm test` 仅验证模拟输入。
 - `npm run test:rules` 验证插件注册、启停、单规则错误隔离、B 的 `layout-overflow` / `unexpected-overlap`，以及 C 的触控/文字规则与报告；`npm run scan -- config/layout.json` 运行布局溢出的三个场景（缺陷 1 条、右边缘对齐 0 条、允许横向滚动 0 条）。说明与字段见 [B 的插件与布局规则](./docs/B-插件与布局规则.md) 与 [C 的设计与交接](./docs/C-设计与交接.md)。
 - `npm run scan -- config/overlap.json` 运行设计允许的模态弹层样例：弹层覆盖背景按钮，但 `unexpected-overlap.allowedOccluders` 声明 `#modal-layer` 后不计为问题。`config/demo.json` 的异常组会同时报出 `unexpected-overlap:#overlap-defect`（`#cover` 拦截全部 5 个采样点），正常 `#overlap-normal` 为零条。
+- `npm run route-compare` 运行 B 的 DOM 度量 / 最小像素基线预实验（`config/route.json`、`fixtures/route-compare.html`），结果在 `artifacts/route/summary.json`；方法、阈值与数据见 [B 的技术路线对照](./docs/B-技术路线对照.md)，归档在 [docs/examples/route](./docs/examples/route/summary.json)。
 - `npm run scan -- config/recovery.json` 在 600 CSS px、DPR 2 下运行四个场景。第二项故意等待不存在的 `#missing`，应显示 `failed`，其后滚动和延迟按钮场景仍应成功。查看 `artifacts/recovery/index.html` 或[首轮存档](./docs/examples/recovery/report.json)。此批次按设计返回退出码 1。
 - 自定义运行示例为 `npm run scan -- config/save.json artifacts/trial-01`。使用独立目录保留每轮证据。同名输出会更新，以该轮的 `report.json` 为准。退出码 0 表示完整执行，1 表示一个或多个场景失败或部分失败，2 表示配置、启动或导出出错。
 - Windows 下没有 Edge 时，可先运行 `npx playwright-core install chromium`，在 PowerShell 设置 `$env:P04_BROWSER = "chromium"` 再启动。macOS 或 Linux 默认使用 Playwright Chromium，首次运行前执行相同的安装命令。已安装 Chrome 时也可选 `chrome`。
@@ -72,6 +73,9 @@ npm run benchmark
 | 今天交给谁、哪天联调 | [一周分工表](./P04项目分工方案.md) |
 | 采用什么接口、怎样评估、如何提交 | [详细分工计划书](./P04详细分工计划书.md) |
 | 插件怎样注册、如何隔离单规则错误、溢出怎么判 | [B 的插件与布局规则](./docs/B-插件与布局规则.md) |
+| B 的设计文档供稿（模板 2.2、2.4—2.6） | [B 设计文档 2.4—2.6](./docs/B-设计文档-2.4-2.6.md) |
+| DOM 度量 vs 最小像素基线的实测与选型 | [B 技术路线对照](./docs/B-技术路线对照.md) |
+| 答辩 PPT 草稿（待 D 评估数据补指标页） | [P04答辩PPT-草稿.pptx](./docs/P04答辩PPT-草稿.pptx)（同目录 PDF 预览） |
 | 触控/文字规则与正式报告接口 | [C 的设计与交接](./docs/C-设计与交接.md) |
 | C 负责的设计文档 2.4—2.7 与 UI 截图 | [C 设计文档 2.4—2.7](./docs/C-设计文档-2.4-2.7.md)（Word 版同目录 `.docx`） |
 

@@ -8,6 +8,7 @@
     "test:all": "node smoke.mjs && node --test --test-concurrency=2",
     "acceptance": "node scripts/acceptance.mjs",
     "benchmark": "node scripts/benchmark.mjs",
+    "route-compare": "node scripts/route-compare.mjs",
     "scan": "node scan.mjs"
   },
   "dependencies": {

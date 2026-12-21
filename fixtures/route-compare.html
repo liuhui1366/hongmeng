@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P04 · DOM 度量与像素基线对照样例</title>
+  <style>
+    * { box-sizing: border-box }
+    html, body { margin: 0 }
+    body { min-height: 320px; background: #eaf1f2; color: #152e36; font: 15px/1.6 "Microsoft YaHei", "Segoe UI", sans-serif }
+    main { width: 360px; margin: 28px auto }
+    h1 { margin: 0 0 12px; font-size: 20px; line-height: 1.4 }
+    #route-panel { width: 360px; height: 100px }
+    #route-card { width: 360px; height: 100px; display: flex; align-items: center; padding: 0 20px; border-radius: 0; background: #0b7a6c; color: white; font-weight: bold }
+    .is-overflow #route-card { width: 384px }
+    #route-actions { position: relative; width: 180px; height: 48px; margin: 16px auto 0 }
+    #route-button { width: 180px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: #25607a; color: white; font: inherit; font-weight: bold; cursor: pointer }
+    #route-cover { display: none; position: absolute; inset: 0; border-radius: 10px; background: repeating-linear-gradient(-45deg, #91331d99 0 7px, #ec84658c 7px 14px) }
+    .is-overlap #route-cover { display: block }
+    .live { width: 360px; margin: 14px auto 0; text-align: center; font-size: 13px; color: #415761 }
+    #live-value { display: inline-block; width: 96px; font-variant-numeric: tabular-nums }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DOM 度量 / 像素对照样例</h1>
+    <div id="route-panel"><div id="route-card">响应式卡片</div></div>
+    <div id="route-actions">
+      <button id="route-button" type="button">领取票券</button>
+      <div id="route-cover"></div>
+    </div>
+    <p class="live">动态编号 <span id="live-value">00000000</span></p>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    for (const mode of ['overflow', 'overlap']) {
+      if (query.has(mode)) document.documentElement.classList.add('is-' + mode);
+    }
+    if (query.has('dynamic')) {
+      const value = document.getElementById('live-value');
+      let n = 0;
+      setInterval(() => { value.textContent = String(++n).padStart(8, '0'); }, 60);
+    }
+  </script>
+</body>
+</html>
