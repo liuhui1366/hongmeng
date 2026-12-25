@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P04 独立评估样例 · 多端校园服务台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f4f7f8;
+      color: #162d34;
+      font: 14px/22px "Microsoft YaHei", system-ui, sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0d6e63;
+      color: #fff;
+      font-weight: 600;
+      padding: 0 14px;
+    }
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #10383f;
+      color: #fff;
+      border-radius: 12px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #p-nav-apply {
+      width: 120px;
+      height: 46px;
+    }
+    #p-filter-chip {
+      width: 96px;
+      height: 44px;
+      background: #1f5f68;
+    }
+    #p-close-btn {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      background: #28535c;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d7e3e5;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #124851;
+    }
+    .stat-box {
+      width: 100%;
+      padding: 6px;
+      border: 1px dashed #94b3b8;
+      border-radius: 8px;
+      overflow: visible;
+    }
+    #p-stat-strip {
+      width: 100%;
+      height: 40px;
+      line-height: 40px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: #e3f3ef;
+      color: #0e5a50;
+      font-weight: 600;
+      overflow: visible;
+    }
+    .promo-box {
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px;
+      border: 1px dashed #94b3b8;
+      border-radius: 8px;
+      overflow: visible;
+    }
+    #p-promo-banner {
+      width: 100%;
+      height: 38px;
+      line-height: 38px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      overflow: visible;
+    }
+    .tab-scroll-box {
+      width: 280px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid #cbd9dc;
+      border-radius: 8px;
+      padding: 6px;
+      margin-top: 8px;
+    }
+    #p-scroll-tabs {
+      width: 500px;
+      height: 34px;
+      line-height: 34px;
+      background: #eef6f7;
+      border-radius: 6px;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+    .export-stage {
+      position: relative;
+      width: 180px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+    #p-export-btn {
+      width: 140px;
+      height: 48px;
+    }
+    #p-help-fab {
+      display: none;
+    }
+    .notice-wrap {
+      display: grid;
+      gap: 8px;
+    }
+    #p-notice-text {
+      width: 240px;
+      font-size: 14px;
+      line-height: 22px;
+      background: #f8fafb;
+      border-radius: 6px;
+    }
+    #p-sku-code {
+      width: 420px;
+      max-width: 100%;
+      font-size: 14px;
+      line-height: 24px;
+      font-family: Consolas, monospace;
+      background: #f8fafb;
+      border-radius: 6px;
+      overflow: visible;
+    }
+    #p-ellipsis-title {
+      width: 170px;
+      font-size: 14px;
+      line-height: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #f1f5f9;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+    .bottom-dock {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .submit-stage, .dial-stage {
+      position: relative;
+      width: 168px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+    }
+    #p-submit-btn, #p-quick-dial {
+      width: 152px;
+      height: 48px;
+    }
+    #p-sticky-bar, #p-chat-float {
+      display: none;
+    }
+
+    /* 分屏 / 平板竖屏断点 (<= 900px) */
+    @media (max-width: 900px) {
+      .board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #p-filter-chip {
+        width: 76px;
+        height: 34px;
+      }
+      .stat-box {
+        width: 310px;
+      }
+      #p-stat-strip {
+        width: 354px;
+      }
+      #p-help-fab {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 140px;
+        height: 48px;
+        border-radius: 8px;
+        background: rgba(180, 62, 39, 0.9);
+        color: #fff;
+        font-weight: 700;
+      }
+      #p-notice-text {
+        height: 40px;
+        overflow: hidden;
+      }
+    }
+
+    /* 手机窄屏断点 (<= 480px) */
+    @media (max-width: 480px) {
+      #p-close-btn {
+        width: 32px;
+        height: 32px;
+      }
+      .promo-box {
+        width: 290px;
+      }
+      #p-promo-banner {
+        width: 330px;
+      }
+      /* 手机端浮层改为底部固定条与悬浮客服球，不再显示分屏帮助层 */
+      #p-help-fab {
+        display: none;
+      }
+      #p-sticky-bar {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        left: 0;
+        top: 3px;
+        width: 152px;
+        height: 48px;
+        border-radius: 8px;
+        background: rgba(20, 48, 56, 0.92);
+        color: #fff;
+        font-size: 13px;
+      }
+      #p-chat-float {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        left: 72px;
+        top: 3px;
+        width: 84px;
+        height: 48px;
+        border-radius: 24px;
+        background: #c45b2d;
+        color: #fff;
+        font-size: 13px;
+      }
+      #p-sku-code {
+        width: 140px;
+        max-width: none;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <strong>校园多端服务工作台</strong>
+      <div class="topbar-actions">
+        <button type="button" data-eval id="p-nav-apply">发起申请</button>
+        <button type="button" data-eval id="p-filter-chip">筛选条件</button>
+        <button type="button" data-eval id="p-close-btn" aria-label="收起面板">×</button>
+      </div>
+    </header>
+
+    <div class="board">
+      <section class="card">
+        <h2 class="card-title">预约统计与快捷栏</h2>
+        <div class="stat-box">
+          <div data-eval id="p-stat-strip">今日窗口队列：东区 18 · 西区 24</div>
+        </div>
+        <div class="promo-box">
+          <div data-eval id="p-promo-banner">跨校区班车时刻表 · 固定宽度横幅</div>
+        </div>
+        <div class="tab-scroll-box">
+          <div data-eval id="p-scroll-tabs">全部服务 · 学籍证明 · 成绩单 · 场地预约 · 校园卡补办 · 设备借用</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">场馆通知与凭据单号</h2>
+        <div class="notice-wrap">
+          <div class="export-stage">
+            <button type="button" data-eval id="p-export-btn">导出预约单</button>
+            <div id="p-help-fab">分屏帮助浮层</div>
+          </div>
+          <p data-eval id="p-notice-text">周六综合馆开放时段调整<br>请携带校园卡由南门核验<br>迟到十五分钟需重新排号</p>
+          <div data-eval id="p-sku-code">ORD-20261225-HARMONY-PORTAL-88990011</div>
+          <h3 data-eval id="p-ellipsis-title">关于寒假前实验室开放与安全巡检工作安排的通知</h3>
+        </div>
+      </section>
+    </div>
+
+    <footer class="card bottom-dock">
+      <div class="submit-stage">
+        <button type="button" data-eval id="p-submit-btn">提交预约</button>
+        <div id="p-sticky-bar">底部推广遮挡条</div>
+      </div>
+      <div class="dial-stage">
+        <button type="button" data-eval id="p-quick-dial">值班电话</button>
+        <div id="p-chat-float">在线客服</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

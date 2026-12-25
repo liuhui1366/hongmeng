@@ -9,6 +9,7 @@
     "acceptance": "node scripts/acceptance.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "route-compare": "node scripts/route-compare.mjs",
+    "evaluate": "node tests/evaluation/evaluate.mjs",
     "scan": "node scan.mjs"
   },
   "dependencies": {

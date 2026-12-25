@@ -48,7 +48,7 @@
 
 **如何判读遮挡。** 驱动通过 `document.elementFromPoint` 记录目标可见区中心和四个象限的命中对象。命中目标或其后代时视为正常。配置中的 `allowedOccluders` 默认是空数组，许可项按 `hitSelector` 的精确字符串或祖先路径前缀匹配。`blockedRatio` 等于未许可拦截点数除以总采样点数，阈值 `minBlockedRatio` 取 0 至 1，默认 0。矩形交集仅表示可能受影响的区域。点数比例不能换算成实际遮挡面积，采样点之间的遮挡也可能漏检。
 
-**适用边界。** 文字规则当前读取 `textMetrics`，尚未使用 `hasText`、`clippedBy` 识别无文字元素或祖先裁剪。DOM 矩形无法描述 Canvas 内部绘制的控件。常规检测用截图复核位置，像素差异仅用于 B 的[技术路线对照](./B-技术路线对照.md)。可运行 `npm run route-compare` 重现自建样例实验，见[对照记录](./examples/route/summary.json)。D 仍需用独立标签评估误报和漏报。
+**适用边界。** 文字规则读取 `hasText` 与 `textMetrics`（提交 `876af5c` 起已通过 `hasText === false` 排除无文字纯图形容器），当前仅判定元素自身裁切，尚未直接使用 `clippedBy` 判定跨层祖先裁剪。DOM 矩形无法描述 Canvas 内部绘制的控件。常规检测用截图复核位置，像素差异仅用于 B 的[技术路线对照](./B-技术路线对照.md)。可运行 `npm run route-compare` 重现自建样例实验，见[对照记录](./examples/route/summary.json)。D 已在独立标签集上完成误报与漏报评估，见 [D 的独立评估与源码追踪](./D-独立评估与源码追踪.md)。
 
 ## 2.3 系统结构
 

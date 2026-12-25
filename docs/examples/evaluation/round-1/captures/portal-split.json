@@ -1,0 +1,2235 @@
+{
+  "scenario": {
+    "waitFor": "#p-nav-apply",
+    "timeoutMs": 15000,
+    "stableMs": 180,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "deviceScaleFactor": 1,
+    "selectors": "[data-eval]",
+    "id": "portal-split",
+    "url": "tests/cases/portal.html",
+    "viewport": {
+      "width": 760,
+      "height": 1050
+    }
+  },
+  "viewport": {
+    "width": 760,
+    "height": 1050
+  },
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "devicePixelRatio": 1,
+  "visualViewport": {
+    "width": 760,
+    "height": 1050,
+    "offsetLeft": 0,
+    "offsetTop": 0,
+    "scale": 1
+  },
+  "elements": [
+    {
+      "selector": "#p-nav-apply",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 466,
+        "y": 28,
+        "width": 120,
+        "height": 46
+      },
+      "visibleBounds": {
+        "x": 466,
+        "y": 28,
+        "width": 120,
+        "height": 46
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 466,
+            "y": 28,
+            "width": 262,
+            "height": 46
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 70
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+        "bounds": {
+          "x": 466,
+          "y": 28,
+          "width": 262,
+          "height": 46
+        },
+        "clientWidth": 262,
+        "clientHeight": 46,
+        "scrollWidth": 262,
+        "scrollHeight": 50,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 120,
+        "clientHeight": 46,
+        "scrollWidth": 120,
+        "scrollHeight": 46,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 526,
+          "y": 51,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 496,
+          "y": 39.5,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 556,
+          "y": 39.5,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 496,
+          "y": 62.5,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 556,
+          "y": 62.5,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-filter-chip",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 596,
+        "y": 34,
+        "width": 76,
+        "height": 34
+      },
+      "visibleBounds": {
+        "x": 596,
+        "y": 34,
+        "width": 76,
+        "height": 34
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 466,
+            "y": 28,
+            "width": 262,
+            "height": 46
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 70
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+        "bounds": {
+          "x": 466,
+          "y": 28,
+          "width": 262,
+          "height": 46
+        },
+        "clientWidth": 262,
+        "clientHeight": 46,
+        "scrollWidth": 262,
+        "scrollHeight": 50,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 76,
+        "clientHeight": 34,
+        "scrollWidth": 76,
+        "scrollHeight": 44,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 634,
+          "y": 51,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 615,
+          "y": 42.5,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 653,
+          "y": 42.5,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 615,
+          "y": 59.5,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 653,
+          "y": 59.5,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-close-btn",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 682,
+        "y": 28,
+        "width": 46,
+        "height": 46
+      },
+      "visibleBounds": {
+        "x": 682,
+        "y": 28,
+        "width": 46,
+        "height": 46
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 466,
+            "y": 28,
+            "width": 262,
+            "height": 46
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 70
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
+        "bounds": {
+          "x": 466,
+          "y": 28,
+          "width": 262,
+          "height": 46
+        },
+        "clientWidth": 262,
+        "clientHeight": 46,
+        "scrollWidth": 262,
+        "scrollHeight": 50,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 46,
+        "clientHeight": 46,
+        "scrollWidth": 46,
+        "scrollHeight": 46,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 705,
+          "y": 51,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 693.5,
+          "y": 39.5,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 716.5,
+          "y": 39.5,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 693.5,
+          "y": 62.5,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 716.5,
+          "y": 62.5,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-stat-strip",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "40px",
+      "disabled": false,
+      "bounds": {
+        "x": 36,
+        "y": 148,
+        "width": 354,
+        "height": 40
+      },
+      "visibleBounds": {
+        "x": 36,
+        "y": 148,
+        "width": 354,
+        "height": 40
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 29,
+            "y": 141,
+            "width": 310,
+            "height": 54
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 226
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+        "bounds": {
+          "x": 29,
+          "y": 141,
+          "width": 310,
+          "height": 54
+        },
+        "clientWidth": 308,
+        "clientHeight": 52,
+        "scrollWidth": 360,
+        "scrollHeight": 52,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 354,
+        "clientHeight": 40,
+        "scrollWidth": 354,
+        "scrollHeight": 40,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 213,
+          "y": 168,
+          "hitSelector": "#p-stat-strip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          }
+        },
+        {
+          "x": 124.5,
+          "y": 158,
+          "hitSelector": "#p-stat-strip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          }
+        },
+        {
+          "x": 301.5,
+          "y": 158,
+          "hitSelector": "#p-stat-strip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          }
+        },
+        {
+          "x": 124.5,
+          "y": 178,
+          "hitSelector": "#p-stat-strip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          }
+        },
+        {
+          "x": 301.5,
+          "y": 178,
+          "hitSelector": "#p-stat-strip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-promo-banner",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "38px",
+      "disabled": false,
+      "bounds": {
+        "x": 36,
+        "y": 210,
+        "width": 688,
+        "height": 38
+      },
+      "visibleBounds": {
+        "x": 36,
+        "y": 210,
+        "width": 688,
+        "height": 38
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+          "bounds": {
+            "x": 29,
+            "y": 203,
+            "width": 702,
+            "height": 52
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 226
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+        "bounds": {
+          "x": 29,
+          "y": 203,
+          "width": 702,
+          "height": 52
+        },
+        "clientWidth": 700,
+        "clientHeight": 50,
+        "scrollWidth": 700,
+        "scrollHeight": 50,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 688,
+        "clientHeight": 38,
+        "scrollWidth": 688,
+        "scrollHeight": 38,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 380,
+          "y": 229,
+          "hitSelector": "#p-promo-banner",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 210,
+            "width": 688,
+            "height": 38
+          }
+        },
+        {
+          "x": 208,
+          "y": 219.5,
+          "hitSelector": "#p-promo-banner",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 210,
+            "width": 688,
+            "height": 38
+          }
+        },
+        {
+          "x": 552,
+          "y": 219.5,
+          "hitSelector": "#p-promo-banner",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 210,
+            "width": 688,
+            "height": 38
+          }
+        },
+        {
+          "x": 208,
+          "y": 238.5,
+          "hitSelector": "#p-promo-banner",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 210,
+            "width": 688,
+            "height": 38
+          }
+        },
+        {
+          "x": 552,
+          "y": 238.5,
+          "hitSelector": "#p-promo-banner",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 210,
+            "width": 688,
+            "height": 38
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-scroll-tabs",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "34px",
+      "disabled": false,
+      "bounds": {
+        "x": 36,
+        "y": 270,
+        "width": 500,
+        "height": 34
+      },
+      "visibleBounds": {
+        "x": 36,
+        "y": 270,
+        "width": 272,
+        "height": 34
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
+          "bounds": {
+            "x": 29,
+            "y": 263,
+            "width": 280,
+            "height": 48
+          },
+          "overflowX": "auto",
+          "overflowY": "hidden"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 226
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
+        "bounds": {
+          "x": 29,
+          "y": 263,
+          "width": 280,
+          "height": 48
+        },
+        "clientWidth": 278,
+        "clientHeight": 46,
+        "scrollWidth": 512,
+        "scrollHeight": 46,
+        "overflowX": "auto",
+        "overflowY": "hidden",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "clippedBy": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
+        "bounds": {
+          "x": 29,
+          "y": 263,
+          "width": 280,
+          "height": 48
+        }
+      },
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
+        "bounds": {
+          "x": 29,
+          "y": 263,
+          "width": 280,
+          "height": 48
+        },
+        "clientWidth": 278,
+        "clientHeight": 46,
+        "scrollWidth": 512,
+        "scrollHeight": 46,
+        "overflowX": "auto",
+        "overflowY": "hidden",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 500,
+        "clientHeight": 34,
+        "scrollWidth": 500,
+        "scrollHeight": 34,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 172,
+          "y": 287,
+          "hitSelector": "#p-scroll-tabs",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 270,
+            "width": 500,
+            "height": 34
+          }
+        },
+        {
+          "x": 104,
+          "y": 278.5,
+          "hitSelector": "#p-scroll-tabs",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 270,
+            "width": 500,
+            "height": 34
+          }
+        },
+        {
+          "x": 240,
+          "y": 278.5,
+          "hitSelector": "#p-scroll-tabs",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 270,
+            "width": 500,
+            "height": 34
+          }
+        },
+        {
+          "x": 104,
+          "y": 295.5,
+          "hitSelector": "#p-scroll-tabs",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 270,
+            "width": 500,
+            "height": 34
+          }
+        },
+        {
+          "x": 240,
+          "y": 295.5,
+          "hitSelector": "#p-scroll-tabs",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 36,
+            "y": 270,
+            "width": 500,
+            "height": 34
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-export-btn",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 29,
+        "y": 383,
+        "width": 140,
+        "height": 48
+      },
+      "visibleBounds": {
+        "x": 29,
+        "y": 383,
+        "width": 140,
+        "height": 48
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 29,
+            "y": 379,
+            "width": 180,
+            "height": 56
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 29,
+            "y": 379,
+            "width": 702,
+            "height": 168
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 336,
+            "width": 728,
+            "height": 224
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
+        "bounds": {
+          "x": 29,
+          "y": 379,
+          "width": 180,
+          "height": 56
+        },
+        "clientWidth": 180,
+        "clientHeight": 56,
+        "scrollWidth": 180,
+        "scrollHeight": 56,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 140,
+        "clientHeight": 48,
+        "scrollWidth": 140,
+        "scrollHeight": 48,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 99,
+          "y": 407,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 64,
+          "y": 395,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 134,
+          "y": 395,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 64,
+          "y": 419,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 134,
+          "y": 419,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-notice-text",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 29,
+        "y": 443,
+        "width": 240,
+        "height": 40
+      },
+      "visibleBounds": {
+        "x": 29,
+        "y": 443,
+        "width": 240,
+        "height": 40
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 29,
+            "y": 379,
+            "width": 702,
+            "height": 168
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 336,
+            "width": 728,
+            "height": 224
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+        "bounds": {
+          "x": 29,
+          "y": 379,
+          "width": 702,
+          "height": 168
+        },
+        "clientWidth": 702,
+        "clientHeight": 168,
+        "scrollWidth": 702,
+        "scrollHeight": 168,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 240,
+        "clientHeight": 40,
+        "scrollWidth": 240,
+        "scrollHeight": 66,
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 149,
+          "y": 463,
+          "hitSelector": "#p-notice-text",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          }
+        },
+        {
+          "x": 89,
+          "y": 453,
+          "hitSelector": "#p-notice-text",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          }
+        },
+        {
+          "x": 209,
+          "y": 453,
+          "hitSelector": "#p-notice-text",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          }
+        },
+        {
+          "x": 89,
+          "y": 473,
+          "hitSelector": "#p-notice-text",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          }
+        },
+        {
+          "x": 209,
+          "y": 473,
+          "hitSelector": "#p-notice-text",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-sku-code",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "24px",
+      "disabled": false,
+      "bounds": {
+        "x": 29,
+        "y": 491,
+        "width": 420,
+        "height": 24
+      },
+      "visibleBounds": {
+        "x": 29,
+        "y": 491,
+        "width": 420,
+        "height": 24
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 29,
+            "y": 379,
+            "width": 702,
+            "height": 168
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 336,
+            "width": 728,
+            "height": 224
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+        "bounds": {
+          "x": 29,
+          "y": 379,
+          "width": 702,
+          "height": 168
+        },
+        "clientWidth": 702,
+        "clientHeight": 168,
+        "scrollWidth": 702,
+        "scrollHeight": 168,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 420,
+        "clientHeight": 24,
+        "scrollWidth": 420,
+        "scrollHeight": 24,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 239,
+          "y": 503,
+          "hitSelector": "#p-sku-code",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 491,
+            "width": 420,
+            "height": 24
+          }
+        },
+        {
+          "x": 134,
+          "y": 497,
+          "hitSelector": "#p-sku-code",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 491,
+            "width": 420,
+            "height": 24
+          }
+        },
+        {
+          "x": 344,
+          "y": 497,
+          "hitSelector": "#p-sku-code",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 491,
+            "width": 420,
+            "height": 24
+          }
+        },
+        {
+          "x": 134,
+          "y": 509,
+          "hitSelector": "#p-sku-code",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 491,
+            "width": 420,
+            "height": 24
+          }
+        },
+        {
+          "x": 344,
+          "y": 509,
+          "hitSelector": "#p-sku-code",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 491,
+            "width": 420,
+            "height": 24
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-ellipsis-title",
+      "interactive": false,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "24px",
+      "disabled": false,
+      "bounds": {
+        "x": 29,
+        "y": 523,
+        "width": 170,
+        "height": 24
+      },
+      "visibleBounds": {
+        "x": 29,
+        "y": 523,
+        "width": 170,
+        "height": 24
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 29,
+            "y": 379,
+            "width": 702,
+            "height": 168
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 336,
+            "width": 728,
+            "height": 224
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+          "bounds": {
+            "x": 16,
+            "y": 98,
+            "width": 728,
+            "height": 462
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
+        "bounds": {
+          "x": 29,
+          "y": 379,
+          "width": 702,
+          "height": 168
+        },
+        "clientWidth": 702,
+        "clientHeight": 168,
+        "scrollWidth": 702,
+        "scrollHeight": 168,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 170,
+        "clientHeight": 24,
+        "scrollWidth": 320,
+        "scrollHeight": 24,
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "whiteSpace": "nowrap",
+        "textOverflow": "ellipsis",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 114,
+          "y": 535,
+          "hitSelector": "#p-ellipsis-title",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          }
+        },
+        {
+          "x": 71.5,
+          "y": 529,
+          "hitSelector": "#p-ellipsis-title",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          }
+        },
+        {
+          "x": 156.5,
+          "y": 529,
+          "hitSelector": "#p-ellipsis-title",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          }
+        },
+        {
+          "x": 71.5,
+          "y": 541,
+          "hitSelector": "#p-ellipsis-title",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          }
+        },
+        {
+          "x": 156.5,
+          "y": 541,
+          "hitSelector": "#p-ellipsis-title",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-submit-btn",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 29,
+        "y": 588,
+        "width": 152,
+        "height": 48
+      },
+      "visibleBounds": {
+        "x": 29,
+        "y": 588,
+        "width": 152,
+        "height": 48
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1)",
+          "bounds": {
+            "x": 29,
+            "y": 585,
+            "width": 168,
+            "height": 54
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+          "bounds": {
+            "x": 16,
+            "y": 572,
+            "width": 728,
+            "height": 80
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1)",
+        "bounds": {
+          "x": 29,
+          "y": 585,
+          "width": 168,
+          "height": 54
+        },
+        "clientWidth": 168,
+        "clientHeight": 54,
+        "scrollWidth": 168,
+        "scrollHeight": 54,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 152,
+        "clientHeight": 48,
+        "scrollWidth": 152,
+        "scrollHeight": 48,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 105,
+          "y": 612,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 67,
+          "y": 600,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 143,
+          "y": 600,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 67,
+          "y": 624,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 143,
+          "y": 624,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#p-quick-dial",
+      "interactive": true,
+      "visible": true,
+      "pointerEvents": "auto",
+      "hasText": true,
+      "display": "block",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "disabled": false,
+      "bounds": {
+        "x": 213,
+        "y": 588,
+        "width": 152,
+        "height": 48
+      },
+      "visibleBounds": {
+        "x": 213,
+        "y": 588,
+        "width": 152,
+        "height": 48
+      },
+      "ancestors": [
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2)",
+          "bounds": {
+            "x": 213,
+            "y": 585,
+            "width": 168,
+            "height": 54
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+          "bounds": {
+            "x": 16,
+            "y": 572,
+            "width": 728,
+            "height": 80
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2) > :nth-child(1)",
+          "bounds": {
+            "x": 16,
+            "y": 16,
+            "width": 728,
+            "height": 636
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root > :nth-child(2)",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        {
+          "selector": ":root",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 760,
+            "height": 668
+          },
+          "overflowX": "visible",
+          "overflowY": "visible"
+        }
+      ],
+      "scrollContainer": null,
+      "clippedBy": null,
+      "container": {
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2)",
+        "bounds": {
+          "x": 213,
+          "y": 585,
+          "width": 168,
+          "height": 54
+        },
+        "clientWidth": 168,
+        "clientHeight": 54,
+        "scrollWidth": 168,
+        "scrollHeight": 54,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "textMetrics": {
+        "clientWidth": 152,
+        "clientHeight": 48,
+        "scrollWidth": 152,
+        "scrollHeight": 48,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "lineClamp": "none"
+      },
+      "hitTests": [
+        {
+          "x": 289,
+          "y": 612,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 251,
+          "y": 600,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 327,
+          "y": 600,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 251,
+          "y": 624,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 327,
+          "y": 624,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        }
+      ]
+    }
+  ],
+  "screenshot": "screenshots/portal-split.png",
+  "timings": {
+    "loadMs": 230,
+    "waitMs": 200,
+    "collectMs": 22,
+    "screenshotMs": 49
+  },
+  "image": {
+    "type": "viewport",
+    "origin": "top-left",
+    "unit": "CSS px",
+    "scale": 1,
+    "width": 760,
+    "height": 1050
+  },
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "155.0.4283.45",
+    "os": "win32",
+    "node": "v24.18.0"
+  }
+}

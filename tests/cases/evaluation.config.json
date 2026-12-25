@@ -1,0 +1,58 @@
+{
+  "concurrency": 2,
+  "defaults": {
+    "selectors": "[data-eval]",
+    "stableMs": 180,
+    "timeoutMs": 15000
+  },
+  "config": {
+    "small-touch-target": {
+      "enabled": true,
+      "minSize": 44
+    },
+    "layout-overflow": {
+      "enabled": true,
+      "tolerance": 0
+    },
+    "unexpected-overlap": {
+      "enabled": true,
+      "minBlockedRatio": 0,
+      "allowedOccluders": ["#auth-modal"]
+    },
+    "unexpected-text-truncation": {
+      "enabled": true,
+      "tolerance": 1,
+      "includeInfo": true
+    }
+  },
+  "scenarios": [
+    {
+      "id": "portal-desktop",
+      "url": "tests/cases/portal.html",
+      "waitFor": "#p-nav-apply",
+      "viewport": { "width": 1280, "height": 900 },
+      "deviceScaleFactor": 1
+    },
+    {
+      "id": "portal-split",
+      "url": "tests/cases/portal.html",
+      "waitFor": "#p-nav-apply",
+      "viewport": { "width": 760, "height": 1050 },
+      "deviceScaleFactor": 1
+    },
+    {
+      "id": "portal-mobile",
+      "url": "tests/cases/portal.html",
+      "waitFor": "#p-nav-apply",
+      "viewport": { "width": 375, "height": 1350 },
+      "deviceScaleFactor": 2
+    },
+    {
+      "id": "boundary-standard",
+      "url": "tests/cases/boundaries.html",
+      "waitFor": "#bnd-touch-exact",
+      "viewport": { "width": 420, "height": 1450 },
+      "deviceScaleFactor": 1
+    }
+  ]
+}

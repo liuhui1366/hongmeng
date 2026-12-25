@@ -1,10 +1,10 @@
 # P04 Web 多屏适配智能检测工具
 
-本工具批量检查网页在不同视口下的触控目标、布局溢出、非预期遮挡和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器接入四条规则：`small-touch-target`、`layout-overflow`、`unexpected-overlap`、`unexpected-text-truncation`。D 的独立评估和鸿蒙窗口验证仍待完成。
+本工具批量检查网页在不同视口下的触控目标、布局溢出、非预期遮挡和文字截断，生成可离线查看的 HTML 报告、JSON 数据和截图。当前已在 Windows 桌面浏览器接入四条规则：`small-touch-target`、`layout-overflow`、`unexpected-overlap`、`unexpected-text-truncation`，并完成成员 D 的 48 条独立人工标签评估与 OpenHarmony 窗口焦点源码链路锚点核实；鸿蒙真机窗口表现仍待物理设备验证。
 
 ## 交付与验证
 
-[交付清单与分工](docs/交付与彩排.md) · [离线窗口验证页](docs/窗口验证.html) · [七批验收](docs/examples/acceptance/summary.json)
+[交付清单与分工](docs/交付与彩排.md) · [独立评估与源码锚点](docs/D-独立评估与源码追踪.md) · [离线窗口验证页](docs/窗口验证.html) · [七批验收](docs/examples/acceptance/summary.json)
 
 检测代码 `876af5c` 已排除纯图形容器的文字裁切误报。窗口验证页可直接复制到设备浏览器，采集当前窗口的测量记录。设备端结论需要实际运行。
 
@@ -34,11 +34,13 @@ C 的文字截断样例：`npm run scan -- config/text.json`，打开 `artifacts
 ```powershell
 npm run test:all
 npm run acceptance
+npm run evaluate
 npm run benchmark
 ```
 
-- `test:all` 运行基础检查及所有自动化测试，包括打开离线报告、筛选遮挡问题和核对窄屏截图。
+- `test:all` 运行基础检查及全部 **58 项**自动化测试，包括打开离线报告、筛选遮挡问题、核对窄屏截图、评估器校准及双轮独立样本一致性断言。
 - `acceptance` 运行 7 批、13 个场景。它核对四规则全启用、分别停用触控或遮挡、加载失败后续跑、两种错误阈值和允许指定遮挡层。脚本会检查故意触发的失败，最终以 `artifacts/acceptance/summary.json` 的 `passed` 为准。
+- `evaluate` 运行成员 D 的 4 场景、48 条独立人工标签五轮评估，输出分规则 TP/FP/FN/TN、误报占比（13.04%）、漏报率（4.76%）、纯图形回归验证与五轮分段耗时。查看 `artifacts/evaluation/summary.json` 或[评估归档](./docs/examples/evaluation/summary.json)。
 - `benchmark` 交替运行 5 轮串行和 5 轮双并发，逐批核对四条规则、场景顺序和测量值。查看 `artifacts/benchmark/summary.json` 或[本轮性能记录](./docs/examples/benchmark.json)。要另存一轮结果，可运行 `npm run benchmark -- artifacts/benchmark-02`。
 
 **直接看报告**　解压后双击 `docs/examples/acceptance/full/index.html`，保留同级的截图和采集目录。在规则筛选框中选择 `unexpected-overlap`，应有 3 个场景命中 `#overlap-defect`。取消筛选后，4 个场景共 12 条问题，纯正常页为 0 条。只重跑这一批可用 `npm run scan -- config/demo.json`，然后查看 `artifacts/demo/index.html`。
@@ -86,6 +88,7 @@ npm run benchmark
 | 答辩演示 | [答辩稿](./docs/P04答辩PPT.pptx)、[PDF](./docs/P04答辩PPT.pdf)、[演示视频](./docs/演示视频.mp4) |
 | 触控/文字规则与正式报告接口 | [C 的设计与交接](./docs/C-设计与交接.md) |
 | C 负责的设计文档 2.4—2.7 与 UI 截图 | [C 设计文档 2.4—2.7](./docs/C-设计文档-2.4-2.7.md)（Word 版同目录 `.docx`） |
+| D 的独立标注评估、纯图形回归与鸿蒙源码逐跳锚点 | [D 独立评估与源码追踪](./docs/D-独立评估与源码追踪.md)、[五轮评估数据](./docs/examples/evaluation/summary.json) |
 
 ## 开发目录
 

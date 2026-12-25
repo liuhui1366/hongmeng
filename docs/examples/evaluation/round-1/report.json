@@ -1,0 +1,1258 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "small-touch-target": {
+      "enabled": true,
+      "minSize": 44
+    },
+    "layout-overflow": {
+      "enabled": true,
+      "tolerance": 0
+    },
+    "unexpected-overlap": {
+      "enabled": true,
+      "minBlockedRatio": 0,
+      "allowedOccluders": [
+        "#auth-modal"
+      ]
+    },
+    "unexpected-text-truncation": {
+      "enabled": true,
+      "tolerance": 1,
+      "includeInfo": true
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#p-nav-apply",
+        "timeoutMs": 15000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "selectors": "[data-eval]",
+        "id": "portal-desktop",
+        "url": "tests/cases/portal.html",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      "timings": {
+        "loadMs": 216,
+        "waitMs": 215,
+        "collectMs": 15,
+        "screenshotMs": 56,
+        "rulesMs": 0,
+        "totalMs": 519
+      },
+      "screenshot": "screenshots/portal-desktop.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#p-ellipsis-title",
+          "bounds": {
+            "x": 659,
+            "y": 311,
+            "width": 170,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 170,
+            "clientHeight": 24,
+            "scrollWidth": 320,
+            "scrollHeight": 24
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "info",
+          "reason": "按设计允许的省略处理（text-overflow: ellipsis）",
+          "whiteSpace": "nowrap",
+          "textOverflow": "ellipsis",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 659,
+            "y": 311,
+            "width": 170,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/portal-desktop.json",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 1280,
+        "height": 900
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#p-nav-apply",
+        "timeoutMs": 15000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "selectors": "[data-eval]",
+        "id": "portal-split",
+        "url": "tests/cases/portal.html",
+        "viewport": {
+          "width": 760,
+          "height": 1050
+        }
+      },
+      "timings": {
+        "loadMs": 230,
+        "waitMs": 200,
+        "collectMs": 22,
+        "screenshotMs": 49,
+        "rulesMs": 1,
+        "totalMs": 512
+      },
+      "screenshot": "screenshots/portal-split.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#p-filter-chip",
+          "bounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          },
+          "measured": {
+            "width": 76,
+            "height": 34
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#p-stat-strip",
+          "bounds": {
+            "x": 36,
+            "y": 148,
+            "width": 354,
+            "height": 40
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+              "bounds": {
+                "x": 29,
+                "y": 141,
+                "width": 310,
+                "height": 54
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 51,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 51
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 51 CSS px；超过容器 :root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#p-export-btn",
+          "bounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 5,
+            "blockedRatio": 1,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#p-help-fab",
+                "bounds": {
+                  "x": 29,
+                  "y": 383,
+                  "width": 140,
+                  "height": 48
+                },
+                "hitPoints": 5,
+                "intersection": {
+                  "x": 29,
+                  "y": 383,
+                  "width": 140,
+                  "height": 48
+                },
+                "intersectionArea": 6720,
+                "intersectionRatio": 1
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 99,
+                "y": 407,
+                "hitSelector": "#p-help-fab"
+              },
+              {
+                "x": 64,
+                "y": 395,
+                "hitSelector": "#p-help-fab"
+              },
+              {
+                "x": 134,
+                "y": 395,
+                "hitSelector": "#p-help-fab"
+              },
+              {
+                "x": 64,
+                "y": 419,
+                "hitSelector": "#p-help-fab"
+              },
+              {
+                "x": 134,
+                "y": 419,
+                "hitSelector": "#p-help-fab"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 5 个被 #p-help-fab 拦截（100%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#p-notice-text",
+          "bounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          },
+          "measured": {
+            "clientWidth": 240,
+            "clientHeight": 40,
+            "scrollWidth": 240,
+            "scrollHeight": 66
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 26 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 29,
+            "y": 443,
+            "width": 240,
+            "height": 40
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#p-ellipsis-title",
+          "bounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 170,
+            "clientHeight": 24,
+            "scrollWidth": 320,
+            "scrollHeight": 24
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "info",
+          "reason": "按设计允许的省略处理（text-overflow: ellipsis）",
+          "whiteSpace": "nowrap",
+          "textOverflow": "ellipsis",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 29,
+            "y": 523,
+            "width": 170,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/portal-split.json",
+      "viewport": {
+        "width": 760,
+        "height": 1050
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 760,
+        "height": 1050
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#p-nav-apply",
+        "timeoutMs": 15000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 2,
+        "selectors": "[data-eval]",
+        "id": "portal-mobile",
+        "url": "tests/cases/portal.html",
+        "viewport": {
+          "width": 375,
+          "height": 1350
+        }
+      },
+      "timings": {
+        "loadMs": 155,
+        "waitMs": 205,
+        "collectMs": 8,
+        "screenshotMs": 33,
+        "rulesMs": 0,
+        "totalMs": 418
+      },
+      "screenshot": "screenshots/portal-mobile.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#p-filter-chip",
+          "bounds": {
+            "x": 225,
+            "y": 44,
+            "width": 76,
+            "height": 34
+          },
+          "measured": {
+            "width": 76,
+            "height": 34
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#p-close-btn",
+          "bounds": {
+            "x": 311,
+            "y": 45,
+            "width": 32,
+            "height": 32
+          },
+          "measured": {
+            "width": 32,
+            "height": 32
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#p-stat-strip",
+          "bounds": {
+            "x": 36,
+            "y": 168,
+            "width": 354,
+            "height": 40
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2)",
+              "bounds": {
+                "x": 29,
+                "y": 161,
+                "width": 310,
+                "height": 54
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 51,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 51
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 51 CSS px；超过容器 :root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#p-promo-banner",
+          "bounds": {
+            "x": 36,
+            "y": 230,
+            "width": 330,
+            "height": 38
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+              "bounds": {
+                "x": 29,
+                "y": 223,
+                "width": 290,
+                "height": 52
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 47,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 47
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 47 CSS px；超过容器 :root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#p-submit-btn",
+          "bounds": {
+            "x": 29,
+            "y": 608,
+            "width": 152,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 29,
+            "y": 608,
+            "width": 152,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 5,
+            "blockedRatio": 1,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#p-sticky-bar",
+                "bounds": {
+                  "x": 29,
+                  "y": 608,
+                  "width": 152,
+                  "height": 48
+                },
+                "hitPoints": 5,
+                "intersection": {
+                  "x": 29,
+                  "y": 608,
+                  "width": 152,
+                  "height": 48
+                },
+                "intersectionArea": 7296,
+                "intersectionRatio": 1
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 105,
+                "y": 632,
+                "hitSelector": "#p-sticky-bar"
+              },
+              {
+                "x": 67,
+                "y": 620,
+                "hitSelector": "#p-sticky-bar"
+              },
+              {
+                "x": 143,
+                "y": 620,
+                "hitSelector": "#p-sticky-bar"
+              },
+              {
+                "x": 67,
+                "y": 644,
+                "hitSelector": "#p-sticky-bar"
+              },
+              {
+                "x": 143,
+                "y": 644,
+                "hitSelector": "#p-sticky-bar"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 5 个被 #p-sticky-bar 拦截（100%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#p-quick-dial",
+          "bounds": {
+            "x": 29,
+            "y": 678,
+            "width": 152,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 29,
+            "y": 678,
+            "width": 152,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 3,
+            "blockedRatio": 0.6,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#p-chat-float",
+                "bounds": {
+                  "x": 101,
+                  "y": 678,
+                  "width": 84,
+                  "height": 48
+                },
+                "hitPoints": 3,
+                "intersection": {
+                  "x": 101,
+                  "y": 678,
+                  "width": 80,
+                  "height": 48
+                },
+                "intersectionArea": 3840,
+                "intersectionRatio": 0.5263
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 105,
+                "y": 702,
+                "hitSelector": "#p-chat-float"
+              },
+              {
+                "x": 143,
+                "y": 690,
+                "hitSelector": "#p-chat-float"
+              },
+              {
+                "x": 143,
+                "y": 714,
+                "hitSelector": "#p-chat-float"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 3 个被 #p-chat-float 拦截（60%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#p-notice-text",
+          "bounds": {
+            "x": 29,
+            "y": 463,
+            "width": 240,
+            "height": 40
+          },
+          "measured": {
+            "clientWidth": 240,
+            "clientHeight": 40,
+            "scrollWidth": 240,
+            "scrollHeight": 66
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 26 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 29,
+            "y": 463,
+            "width": 240,
+            "height": 40
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#p-sku-code",
+          "bounds": {
+            "x": 29,
+            "y": 511,
+            "width": 140,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 140,
+            "clientHeight": 24,
+            "scrollWidth": 277,
+            "scrollHeight": 24
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "error",
+          "reason": "文本内容被裁切：横向 137 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "nowrap",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 29,
+            "y": 511,
+            "width": 140,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#p-ellipsis-title",
+          "bounds": {
+            "x": 29,
+            "y": 543,
+            "width": 170,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 170,
+            "clientHeight": 24,
+            "scrollWidth": 320,
+            "scrollHeight": 24
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "info",
+          "reason": "按设计允许的省略处理（text-overflow: ellipsis）",
+          "whiteSpace": "nowrap",
+          "textOverflow": "ellipsis",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 29,
+            "y": 543,
+            "width": 170,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/portal-mobile.json",
+      "viewport": {
+        "width": 375,
+        "height": 1350
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 2,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 375,
+        "height": 1350
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#bnd-touch-exact",
+        "timeoutMs": 15000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "selectors": "[data-eval]",
+        "id": "boundary-standard",
+        "url": "tests/cases/boundaries.html",
+        "viewport": {
+          "width": 420,
+          "height": 1450
+        }
+      },
+      "timings": {
+        "loadMs": 176,
+        "waitMs": 188,
+        "collectMs": 11,
+        "screenshotMs": 57,
+        "rulesMs": 0,
+        "totalMs": 440
+      },
+      "screenshot": "screenshots/boundary-standard.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#bnd-touch-width",
+          "bounds": {
+            "x": 25,
+            "y": 58,
+            "width": 28,
+            "height": 46
+          },
+          "measured": {
+            "width": 28,
+            "height": 46
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "width",
+          "level": "error",
+          "reason": "触控区域宽度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#bnd-touch-both",
+          "bounds": {
+            "x": 63,
+            "y": 64,
+            "width": 34,
+            "height": 34
+          },
+          "measured": {
+            "width": 34,
+            "height": 34
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#lim-pseudo-touch",
+          "bounds": {
+            "x": 213,
+            "y": 67,
+            "width": 28,
+            "height": 28
+          },
+          "measured": {
+            "width": 28,
+            "height": 28
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "both",
+          "level": "error",
+          "reason": "触控区域宽度和高度均低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#bnd-overflow-left",
+          "bounds": {
+            "x": 32,
+            "y": 174,
+            "width": 180,
+            "height": 30
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": "#bnd-left-box",
+              "bounds": {
+                "x": 49,
+                "y": 169,
+                "width": 260,
+                "height": 40
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 17
+            },
+            "directions": [
+              "left"
+            ],
+            "maxOverflow": 17
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "左侧溢出 17 CSS px；超过容器 #bnd-left-box 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#bnd-overflow-bottom",
+          "bounds": {
+            "x": 30,
+            "y": 222,
+            "width": 220,
+            "height": 86
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": "#bnd-bottom-box",
+              "bounds": {
+                "x": 25,
+                "y": 217,
+                "width": 260,
+                "height": 54
+              },
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 0,
+              "bottom": 37,
+              "left": 0
+            },
+            "directions": [
+              "bottom"
+            ],
+            "maxOverflow": 37
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "下侧溢出 37 CSS px；超过容器 #bnd-bottom-box 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#lim-nested-overflow",
+          "bounds": {
+            "x": 30,
+            "y": 284,
+            "width": 400,
+            "height": 30
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": "#lim-mid-wrap",
+              "bounds": {
+                "x": 30,
+                "y": 284,
+                "width": 260,
+                "height": 30
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "overflow": {
+              "top": 0,
+              "right": 140,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 140
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "reason": "右侧溢出 140 CSS px；超过容器 #lim-mid-wrap 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#bnd-overlap-toast-btn",
+          "bounds": {
+            "x": 25,
+            "y": 381,
+            "width": 148,
+            "height": 46
+          },
+          "visibleBounds": {
+            "x": 25,
+            "y": 381,
+            "width": 148,
+            "height": 46
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 3,
+            "blockedRatio": 0.6,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#bnd-toast-banner",
+                "bounds": {
+                  "x": 25,
+                  "y": 381,
+                  "width": 148,
+                  "height": 30
+                },
+                "hitPoints": 3,
+                "intersection": {
+                  "x": 25,
+                  "y": 381,
+                  "width": 148,
+                  "height": 30
+                },
+                "intersectionArea": 4440,
+                "intersectionRatio": 0.6522
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 99,
+                "y": 404,
+                "hitSelector": "#bnd-toast-banner"
+              },
+              {
+                "x": 62,
+                "y": 392.5,
+                "hitSelector": "#bnd-toast-banner"
+              },
+              {
+                "x": 136,
+                "y": 392.5,
+                "hitSelector": "#bnd-toast-banner"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 3 个被 #bnd-toast-banner 拦截（60%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#bnd-overlap-partial",
+          "bounds": {
+            "x": 195,
+            "y": 381,
+            "width": 148,
+            "height": 46
+          },
+          "visibleBounds": {
+            "x": 195,
+            "y": 381,
+            "width": 148,
+            "height": 46
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 1,
+            "blockedRatio": 0.2,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#bnd-corner-tag",
+                "bounds": {
+                  "x": 269,
+                  "y": 403,
+                  "width": 74,
+                  "height": 24
+                },
+                "hitPoints": 1,
+                "intersection": {
+                  "x": 269,
+                  "y": 403,
+                  "width": 74,
+                  "height": 24
+                },
+                "intersectionArea": 1776,
+                "intersectionRatio": 0.2609
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 306,
+                "y": 415.5,
+                "hitSelector": "#bnd-corner-tag"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 1 个被 #bnd-corner-tag 拦截（20%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#bnd-text-clip-css",
+          "bounds": {
+            "x": 25,
+            "y": 677,
+            "width": 140,
+            "height": 22
+          },
+          "measured": {
+            "clientWidth": 140,
+            "clientHeight": 22,
+            "scrollWidth": 350,
+            "scrollHeight": 22
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "error",
+          "reason": "文本内容被裁切：横向 210 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "nowrap",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 25,
+            "y": 677,
+            "width": 140,
+            "height": 22
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#bnd-text-vclip",
+          "bounds": {
+            "x": 25,
+            "y": 707,
+            "width": 200,
+            "height": 34
+          },
+          "measured": {
+            "clientWidth": 200,
+            "clientHeight": 34,
+            "scrollWidth": 200,
+            "scrollHeight": 110
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 76 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 25,
+            "y": 707,
+            "width": 200,
+            "height": 34
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#bnd-clamp-2",
+          "bounds": {
+            "x": 25,
+            "y": 797,
+            "width": 190,
+            "height": 40
+          },
+          "measured": {
+            "clientWidth": 190,
+            "clientHeight": 40,
+            "scrollWidth": 190,
+            "scrollHeight": 100
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "info",
+          "reason": "按设计允许的省略处理（line-clamp: 2）",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "2",
+          "visibleBounds": {
+            "x": 25,
+            "y": 797,
+            "width": 190,
+            "height": 40
+          },
+          "ruleId": "unexpected-text-truncation"
+        },
+        {
+          "selector": "#lim-mixed-card",
+          "bounds": {
+            "x": 25,
+            "y": 845,
+            "width": 200,
+            "height": 44
+          },
+          "measured": {
+            "clientWidth": 198,
+            "clientHeight": 42,
+            "scrollWidth": 268,
+            "scrollHeight": 42
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "horizontal",
+          "level": "error",
+          "reason": "文本内容被裁切：横向 70 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 25,
+            "y": 845,
+            "width": 200,
+            "height": 44
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/boundary-standard.json",
+      "viewport": {
+        "width": 420,
+        "height": 1450
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 420,
+        "height": 1450
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 4,
+    "ok": 4,
+    "partial": 0,
+    "failed": 0,
+    "findings": 23,
+    "info": 4,
+    "byRule": {
+      "small-touch-target": 6,
+      "layout-overflow": 6,
+      "unexpected-overlap": 5,
+      "unexpected-text-truncation": 6
+    }
+  },
+  "timings": {
+    "reportMs": 4,
+    "batchMs": 1154
+  }
+}

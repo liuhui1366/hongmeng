@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P04 · 多屏适配检查报告</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#f5f7fa;color:#1f2937;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.top{max-width:1180px;margin:0 auto 16px}
+h1{font-size:24px;margin:0 0 8px}
+.summary{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px;color:#374151}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:10px 14px}
+.filters label{display:inline-flex;gap:6px;align-items:center}
+.filters select,.filters input{font:inherit}
+main{max-width:1180px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.card[hidden]{display:none}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2{font-size:18px;margin:0}
+.badge{font-size:13px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e6f4ef;color:#046c4e}
+.badge.warn{background:#fef3c7;color:#92400e}
+.badge.fail{background:#fee2e2;color:#991b1b}
+.meta{color:#4b5563;margin:6px 0}
+.shot{position:relative;display:block;width:max-content;max-width:100%;border:1px solid #d9e2ec;border-radius:6px;overflow:hidden;margin:8px 0;background:#fff}
+.shot img{display:block;max-width:100%;height:auto}
+.box{position:absolute;border:2px solid #dc2626;background:rgba(220,38,38,.12);box-shadow:0 0 0 1px rgba(255,255,255,.8);pointer-events:none}
+.findings{list-style:none;padding:0;margin:10px 0}
+.finding{border:1px solid #e5e7eb;border-left:4px solid #dc2626;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.finding.info{border-left-color:#2563eb}
+.finding[hidden]{display:none}
+.finding p{margin:2px 0}
+.finding-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rule{font-size:12px;color:#6b7280}
+.measure{color:#374151;font-size:13px}
+.error-line{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px 10px}
+details{border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;margin:8px 0}
+summary{cursor:pointer}
+.allowed{background:#f8fafc}
+.rule-errors{background:#fff7ed;border-color:#fed7aa}
+.rule-errors li[hidden]{display:none}
+.links{display:flex;gap:12px;margin:6px 0 0}
+a{color:#0369a1}
+pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
+.empty{max-width:1180px;margin:16px auto;color:#6b7280}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>P04 · 多屏适配检查报告</h1>
+  <div class="summary"><span>场景 <b>4</b></span>
+    <span>完整执行 <b>4</b></span>
+    <span>部分失败 <b>0</b></span>
+    <span>失败 <b>0</b></span>
+    <span>问题 <b>23</b></span>
+    <span>设计允许信息 <b>4</b></span></div>
+  <div class="filters">
+    <label>场景 <select id="filter-scenario"><option value="">全部场景</option><option value="portal-desktop">portal-desktop</option><option value="portal-split">portal-split</option><option value="portal-mobile">portal-mobile</option><option value="boundary-standard">boundary-standard</option></select></label>
+    <label>规则 <select id="filter-rule"><option value="">全部规则</option><option value="layout-overflow">布局溢出（layout-overflow）</option><option value="small-touch-target">触控目标过小（small-touch-target）</option><option value="unexpected-overlap">非预期遮挡（unexpected-overlap）</option><option value="unexpected-text-truncation">非预期文字截断（unexpected-text-truncation）</option></select></label>
+    <label><input type="checkbox" id="filter-failed"> 只看失败 / 部分失败</label>
+    <span>显示 <b id="visible-count">4</b> / 4 个场景</span>
+    <a href="report.json">批次 JSON</a>
+  </div>
+  <details class="config"><summary>规则配置</summary><pre>{
+  &quot;small-touch-target&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;minSize&quot;: 44
+  },
+  &quot;layout-overflow&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;tolerance&quot;: 0
+  },
+  &quot;unexpected-overlap&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;minBlockedRatio&quot;: 0,
+    &quot;allowedOccluders&quot;: [
+      &quot;#auth-modal&quot;
+    ]
+  },
+  &quot;unexpected-text-truncation&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;tolerance&quot;: 1,
+    &quot;includeInfo&quot;: true
+  }
+}</pre></details>
+</header>
+<p class="empty" id="empty-note" hidden>没有符合筛选条件的场景。</p>
+<main><article class="card" data-scenario="portal-desktop" data-status="ok">
+    <header><h2>portal-desktop</h2><span class="badge ok">未发现问题</span></header>
+    <p class="meta">实际视口 1280 × 900 CSS px · 519 ms</p>
+    <div class="shot"><img src="screenshots/portal-desktop.png" alt="portal-desktop 视口截图"></div>
+    
+    
+    <details class="allowed"><summary>设计允许的省略（信息 1 条，不计入问题）</summary><ul class="findings info"><li class="finding info" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-ellipsis-title</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>按设计允许的省略处理（text-overflow: ellipsis）</p>
+      <p class="measure">可见区 170 × 24 CSS px · 内容 320 × 24 CSS px</p>
+      
+    </li></ul></details>
+    
+    <p class="links"><a href="captures/portal-desktop.json">采集 JSON</a> <a href="screenshots/portal-desktop.png">原始截图</a></p>
+  </article>
+<article class="card" data-scenario="portal-split" data-status="ok">
+    <header><h2>portal-split</h2><span class="badge warn">4 条问题</span></header>
+    <p class="meta">实际视口 760 × 1050 CSS px · 512 ms</p>
+    <div class="shot"><img src="screenshots/portal-split.png" alt="portal-split 视口截图"><span class="box" style="left:78.421%;top:3.238%;width:10.000%;height:3.238%" title="small-touch-target · #p-filter-chip"></span><span class="box" style="left:4.737%;top:14.095%;width:46.579%;height:3.810%" title="layout-overflow · #p-stat-strip"></span><span class="box" style="left:3.816%;top:36.476%;width:18.421%;height:4.571%" title="unexpected-overlap · #p-export-btn"></span><span class="box" style="left:3.816%;top:42.190%;width:31.579%;height:3.810%" title="unexpected-text-truncation · #p-notice-text"></span></div>
+    
+    <ul class="findings"><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#p-filter-chip</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域高度低于配置阈值</p>
+      <p class="measure">实测 76 × 34 CSS px · 阈值 44 CSS px · 触发 高度</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#p-stat-strip</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>右侧溢出 51 CSS px；超过容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：右侧 51 CSS px · 容差 0 CSS px · 容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) · 最大 51 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-overlap">
+      <div class="finding-head"><code>#p-export-btn</code>
+      <span class="rule">非预期遮挡（unexpected-overlap）</span></div>
+      <p>可见区 5 个采样点中 5 个被 #p-help-fab 拦截（100%），交互目标被非预期遮挡</p>
+      <p class="measure">受阻采样点 5/5（100%） · 任一点受阻即提示 · 遮挡元素 #p-help-fab（5 点）</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-notice-text</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：纵向 26 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 240 × 40 CSS px · 内容 240 × 66 CSS px</p>
+      
+    </li></ul>
+    <details class="allowed"><summary>设计允许的省略（信息 1 条，不计入问题）</summary><ul class="findings info"><li class="finding info" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-ellipsis-title</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>按设计允许的省略处理（text-overflow: ellipsis）</p>
+      <p class="measure">可见区 170 × 24 CSS px · 内容 320 × 24 CSS px</p>
+      
+    </li></ul></details>
+    
+    <p class="links"><a href="captures/portal-split.json">采集 JSON</a> <a href="screenshots/portal-split.png">原始截图</a></p>
+  </article>
+<article class="card" data-scenario="portal-mobile" data-status="ok">
+    <header><h2>portal-mobile</h2><span class="badge warn">8 条问题</span></header>
+    <p class="meta">实际视口 375 × 1350 CSS px · 418 ms</p>
+    <div class="shot"><img src="screenshots/portal-mobile.png" alt="portal-mobile 视口截图"><span class="box" style="left:60.000%;top:3.259%;width:20.267%;height:2.519%" title="small-touch-target · #p-filter-chip"></span><span class="box" style="left:82.933%;top:3.333%;width:8.533%;height:2.370%" title="small-touch-target · #p-close-btn"></span><span class="box" style="left:9.600%;top:12.444%;width:90.400%;height:2.963%" title="layout-overflow · #p-stat-strip"></span><span class="box" style="left:9.600%;top:17.037%;width:88.000%;height:2.815%" title="layout-overflow · #p-promo-banner"></span><span class="box" style="left:7.733%;top:45.037%;width:40.533%;height:3.556%" title="unexpected-overlap · #p-submit-btn"></span><span class="box" style="left:7.733%;top:50.222%;width:40.533%;height:3.556%" title="unexpected-overlap · #p-quick-dial"></span><span class="box" style="left:7.733%;top:34.296%;width:64.000%;height:2.963%" title="unexpected-text-truncation · #p-notice-text"></span><span class="box" style="left:7.733%;top:37.852%;width:37.333%;height:1.778%" title="unexpected-text-truncation · #p-sku-code"></span></div>
+    
+    <ul class="findings"><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#p-filter-chip</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域高度低于配置阈值</p>
+      <p class="measure">实测 76 × 34 CSS px · 阈值 44 CSS px · 触发 高度</p>
+      
+    </li><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#p-close-btn</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域宽度和高度均低于配置阈值</p>
+      <p class="measure">实测 32 × 32 CSS px · 阈值 44 CSS px · 触发 宽高均不足</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#p-stat-strip</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>右侧溢出 51 CSS px；超过容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：右侧 51 CSS px · 容差 0 CSS px · 容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) · 最大 51 CSS px</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#p-promo-banner</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>右侧溢出 47 CSS px；超过容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：右侧 47 CSS px · 容差 0 CSS px · 容器 :root &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(2) &gt; :nth-child(1) &gt; :nth-child(3) · 最大 47 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-overlap">
+      <div class="finding-head"><code>#p-submit-btn</code>
+      <span class="rule">非预期遮挡（unexpected-overlap）</span></div>
+      <p>可见区 5 个采样点中 5 个被 #p-sticky-bar 拦截（100%），交互目标被非预期遮挡</p>
+      <p class="measure">受阻采样点 5/5（100%） · 任一点受阻即提示 · 遮挡元素 #p-sticky-bar（5 点）</p>
+      
+    </li><li class="finding error" data-rule="unexpected-overlap">
+      <div class="finding-head"><code>#p-quick-dial</code>
+      <span class="rule">非预期遮挡（unexpected-overlap）</span></div>
+      <p>可见区 5 个采样点中 3 个被 #p-chat-float 拦截（60%），交互目标被非预期遮挡</p>
+      <p class="measure">受阻采样点 3/5（60%） · 任一点受阻即提示 · 遮挡元素 #p-chat-float（3 点）</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-notice-text</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：纵向 26 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 240 × 40 CSS px · 内容 240 × 66 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-sku-code</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：横向 137 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 140 × 24 CSS px · 内容 277 × 24 CSS px</p>
+      
+    </li></ul>
+    <details class="allowed"><summary>设计允许的省略（信息 1 条，不计入问题）</summary><ul class="findings info"><li class="finding info" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#p-ellipsis-title</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>按设计允许的省略处理（text-overflow: ellipsis）</p>
+      <p class="measure">可见区 170 × 24 CSS px · 内容 320 × 24 CSS px</p>
+      
+    </li></ul></details>
+    
+    <p class="links"><a href="captures/portal-mobile.json">采集 JSON</a> <a href="screenshots/portal-mobile.png">原始截图</a></p>
+  </article>
+<article class="card" data-scenario="boundary-standard" data-status="ok">
+    <header><h2>boundary-standard</h2><span class="badge warn">11 条问题</span></header>
+    <p class="meta">实际视口 420 × 1450 CSS px · 440 ms</p>
+    <div class="shot"><img src="screenshots/boundary-standard.png" alt="boundary-standard 视口截图"><span class="box" style="left:5.952%;top:4.000%;width:6.667%;height:3.172%" title="small-touch-target · #bnd-touch-width"></span><span class="box" style="left:15.000%;top:4.414%;width:8.095%;height:2.345%" title="small-touch-target · #bnd-touch-both"></span><span class="box" style="left:50.714%;top:4.621%;width:6.667%;height:1.931%" title="small-touch-target · #lim-pseudo-touch"></span><span class="box" style="left:7.619%;top:12.000%;width:42.857%;height:2.069%" title="layout-overflow · #bnd-overflow-left"></span><span class="box" style="left:7.143%;top:15.310%;width:52.381%;height:5.931%" title="layout-overflow · #bnd-overflow-bottom"></span><span class="box" style="left:7.143%;top:19.586%;width:92.857%;height:2.069%" title="layout-overflow · #lim-nested-overflow"></span><span class="box" style="left:5.952%;top:26.276%;width:35.238%;height:3.172%" title="unexpected-overlap · #bnd-overlap-toast-btn"></span><span class="box" style="left:46.429%;top:26.276%;width:35.238%;height:3.172%" title="unexpected-overlap · #bnd-overlap-partial"></span><span class="box" style="left:5.952%;top:46.690%;width:33.333%;height:1.517%" title="unexpected-text-truncation · #bnd-text-clip-css"></span><span class="box" style="left:5.952%;top:48.759%;width:47.619%;height:2.345%" title="unexpected-text-truncation · #bnd-text-vclip"></span><span class="box" style="left:5.952%;top:58.276%;width:47.619%;height:3.034%" title="unexpected-text-truncation · #lim-mixed-card"></span></div>
+    
+    <ul class="findings"><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#bnd-touch-width</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域宽度低于配置阈值</p>
+      <p class="measure">实测 28 × 46 CSS px · 阈值 44 CSS px · 触发 宽度</p>
+      
+    </li><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#bnd-touch-both</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域宽度和高度均低于配置阈值</p>
+      <p class="measure">实测 34 × 34 CSS px · 阈值 44 CSS px · 触发 宽高均不足</p>
+      
+    </li><li class="finding error" data-rule="small-touch-target">
+      <div class="finding-head"><code>#lim-pseudo-touch</code>
+      <span class="rule">触控目标过小（small-touch-target）</span></div>
+      <p>触控区域宽度和高度均低于配置阈值</p>
+      <p class="measure">实测 28 × 28 CSS px · 阈值 44 CSS px · 触发 宽高均不足</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#bnd-overflow-left</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>左侧溢出 17 CSS px；超过容器 #bnd-left-box 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：左侧 17 CSS px · 容差 0 CSS px · 容器 #bnd-left-box · 最大 17 CSS px</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#bnd-overflow-bottom</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>下侧溢出 37 CSS px；超过容器 #bnd-bottom-box 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：下侧 37 CSS px · 容差 0 CSS px · 容器 #bnd-bottom-box · 最大 37 CSS px</p>
+      
+    </li><li class="finding error" data-rule="layout-overflow">
+      <div class="finding-head"><code>#lim-nested-overflow</code>
+      <span class="rule">布局溢出（layout-overflow）</span></div>
+      <p>右侧溢出 140 CSS px；超过容器 #lim-mid-wrap 的边界（容差 0 CSS px）</p>
+      <p class="measure">越界：右侧 140 CSS px · 容差 0 CSS px · 容器 #lim-mid-wrap · 最大 140 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-overlap">
+      <div class="finding-head"><code>#bnd-overlap-toast-btn</code>
+      <span class="rule">非预期遮挡（unexpected-overlap）</span></div>
+      <p>可见区 5 个采样点中 3 个被 #bnd-toast-banner 拦截（60%），交互目标被非预期遮挡</p>
+      <p class="measure">受阻采样点 3/5（60%） · 任一点受阻即提示 · 遮挡元素 #bnd-toast-banner（3 点）</p>
+      
+    </li><li class="finding error" data-rule="unexpected-overlap">
+      <div class="finding-head"><code>#bnd-overlap-partial</code>
+      <span class="rule">非预期遮挡（unexpected-overlap）</span></div>
+      <p>可见区 5 个采样点中 1 个被 #bnd-corner-tag 拦截（20%），交互目标被非预期遮挡</p>
+      <p class="measure">受阻采样点 1/5（20%） · 任一点受阻即提示 · 遮挡元素 #bnd-corner-tag（1 点）</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#bnd-text-clip-css</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：横向 210 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 140 × 22 CSS px · 内容 350 × 22 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#bnd-text-vclip</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：纵向 76 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 200 × 34 CSS px · 内容 200 × 110 CSS px</p>
+      
+    </li><li class="finding error" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#lim-mixed-card</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>文本内容被裁切：横向 70 CSS px 超出可见区，且未设置允许省略</p>
+      <p class="measure">可见区 198 × 42 CSS px · 内容 268 × 42 CSS px</p>
+      
+    </li></ul>
+    <details class="allowed"><summary>设计允许的省略（信息 1 条，不计入问题）</summary><ul class="findings info"><li class="finding info" data-rule="unexpected-text-truncation">
+      <div class="finding-head"><code>#bnd-clamp-2</code>
+      <span class="rule">非预期文字截断（unexpected-text-truncation）</span></div>
+      <p>按设计允许的省略处理（line-clamp: 2）</p>
+      <p class="measure">可见区 190 × 40 CSS px · 内容 190 × 100 CSS px</p>
+      
+    </li></ul></details>
+    
+    <p class="links"><a href="captures/boundary-standard.json">采集 JSON</a> <a href="screenshots/boundary-standard.png">原始截图</a></p>
+  </article></main>
+<script>
+(function () {
+  var scenario = document.getElementById('filter-scenario');
+  var rule = document.getElementById('filter-rule');
+  var failed = document.getElementById('filter-failed');
+  var count = document.getElementById('visible-count');
+  var empty = document.getElementById('empty-note');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var visible = (!scenario.value || card.dataset.scenario === scenario.value) &&
+        (!failed.checked || card.dataset.status !== 'ok');
+      var matched = false;
+      Array.prototype.forEach.call(card.querySelectorAll('[data-rule]'), function (item) {
+        var ok = !rule.value || item.dataset.rule === rule.value;
+        item.hidden = !ok;
+        if (ok) matched = true;
+      });
+      if (rule.value && card.dataset.status === 'ok' && !matched) visible = false;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    count.textContent = String(shown);
+    empty.hidden = shown !== 0;
+  }
+  [scenario, rule, failed].forEach(function (el) { el.addEventListener('change', apply); });
+  apply();
+})();
+</script>
+</body>
+</html>
