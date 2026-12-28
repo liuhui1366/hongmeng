@@ -18,7 +18,8 @@ const safeRatio = (num, den) => den > 0 ? roundRate(num / den) : null;
 export function median(values) {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
 /**
@@ -31,6 +32,8 @@ export function median(values) {
 export function evaluateReport(report, labelSet, ruleIds = KNOWN_RULES) {
   const labels = Array.isArray(labelSet?.labels) ? labelSet.labels : [];
   const runsByScenario = new Map((report?.runs ?? []).map(run => [run.scenario?.id, run]));
+  assert.equal(runsByScenario.size, report?.runs?.length ?? 0, '重复的场景 ID');
+  const labelKeys = new Set();
   const config = report?.config ?? {};
 
   const statsByRule = Object.fromEntries(ruleIds.map(id => [id, {
@@ -105,22 +108,29 @@ export function evaluateReport(report, labelSet, ruleIds = KNOWN_RULES) {
     const { id, scenarioId, ruleId, selector, expected, expectedOccluders } = label;
     const bucket = statsByRule[ruleId];
     if (!bucket) continue;
+    const key = `${scenarioId}::${ruleId}::${selector}`;
+    assert.ok(!labelKeys.has(key), '重复的标签三元组 ' + key);
+    labelKeys.add(key);
+    assert.equal(typeof expected, 'boolean', '标签缺少布尔预期 ' + id);
     if (expected) bucket.labeledPositives += 1;
     else bucket.labeledNegatives += 1;
 
     const run = runsByScenario.get(scenarioId);
     const ruleDisabled = config[ruleId]?.enabled === false;
     const ruleErrored = (run?.ruleErrors ?? []).some(e => e.ruleId === ruleId);
-    if (!run || run.status === 'failed' || ruleDisabled || ruleErrored) {
+    const missing = run?.capturedSelectors && !run.capturedSelectors.has(selector);
+    const wrongViewport = label.viewport && run?.viewport &&
+      (label.viewport.width !== run.viewport.width || label.viewport.height !== run.viewport.height);
+    if (!run || run.status === 'failed' || ruleDisabled || ruleErrored || missing || wrongViewport) {
       bucket.unexecutedLabels += 1;
       const reason = !run ? 'missing-scenario'
         : run.status === 'failed' ? `scenario-failed:${run.stage ?? 'unknown'}`
-        : ruleDisabled ? 'rule-disabled' : 'rule-error';
+        : ruleDisabled ? 'rule-disabled' : ruleErrored ? 'rule-error'
+        : missing ? 'missing-element' : 'unexpected-viewport';
       details.unexecuted.push({ labelId: id, scenarioId, ruleId, selector, expected, reason });
       continue;
     }
 
-    const key = `${scenarioId}::${ruleId}::${selector}`;
     const pred = activePredictions.get(key);
     if (pred) {
       pred.matched = true;
@@ -135,6 +145,12 @@ export function evaluateReport(report, labelSet, ruleIds = KNOWN_RULES) {
         });
       } else {
         bucket.fp += 1;
+        // A wrong blocker is both a spurious attribution and a missed expected pair.
+        if (expected) {
+          bucket.fn += 1;
+          details.falseNegatives.push({ labelId: id, scenarioId, ruleId, selector,
+            category: 'occluder-mismatch', expectedOccluders, actualOccluders });
+        }
         details.falsePositives.push({
           labelId: id, scenarioId, ruleId, selector,
           source: expected ? 'occluder-mismatch' : 'labeled-negative',
@@ -177,9 +193,7 @@ export function evaluateReport(report, labelSet, ruleIds = KNOWN_RULES) {
     const s = statsByRule[id];
     const precision = safeRatio(s.tp, s.tp + s.fp);
     const recall = safeRatio(s.tp, s.tp + s.fn);
-    const f1 = (precision !== null && recall !== null && precision + recall > 0)
-      ? Number(((2 * precision * recall) / (precision + recall)).toFixed(2))
-      : null;
+    const f1 = safeRatio(2 * s.tp, 2 * s.tp + s.fp + s.fn);
     return {
       ...s,
       // 按分工计划书定义：误报占比 = FP/(TP+FP)，漏报率 = FN/(TP+FN)；同时给出反例误报率 FP/(FP+TN)
@@ -217,9 +231,7 @@ export function evaluateReport(report, labelSet, ruleIds = KNOWN_RULES) {
     missRatePercent: safeRatio(totals.fn, totals.tp + totals.fn),
     precisionPercent: precision,
     recallPercent: recall,
-    f1Percent: (precision !== null && recall !== null && precision + recall > 0)
-      ? Number(((2 * precision * recall) / (precision + recall)).toFixed(2))
-      : null
+    f1Percent: safeRatio(2 * totals.tp, 2 * totals.tp + totals.fp + totals.fn)
   };
 
   return { overall, perRule, details };
@@ -238,7 +250,9 @@ export function stableSignature(report) {
       ruleId: f.ruleId,
       selector: f.selector,
       level: f.level ?? 'error',
-      bounds: f.bounds
+      bounds: f.bounds,
+      measured: f.measured,
+      threshold: f.threshold
     })).sort((a, b) =>
       `${a.ruleId}::${a.selector}::${a.level}`.localeCompare(`${b.ruleId}::${b.selector}::${b.level}`)
     )
@@ -248,7 +262,7 @@ export function stableSignature(report) {
 /**
  * 模拟修复前（提交 3e09615，未过滤 hasText === false）与修复后（876af5c+）在边界集采集快照上的回归对比。
  */
-export function verifyPureGraphicRegression(captureSnapshot) {
+export function verifyPureGraphicRegression(captureSnapshot, run) {
   const target = (captureSnapshot?.elements ?? []).find(e => e.selector === '#bnd-pure-graphic');
   if (!target) return { verified: false, reason: 'missing #bnd-pure-graphic in capture' };
   const m = target.textMetrics;
@@ -258,9 +272,13 @@ export function verifyPureGraphicRegression(captureSnapshot) {
     ((m.scrollWidth - m.clientWidth > 1 && ['hidden', 'clip'].includes(m.overflowX)) ||
      (m.scrollHeight - m.clientHeight > 1 && ['hidden', 'clip'].includes(m.overflowY)))
   );
-  const fixedSuppresses = target.hasText === false;
+  const alerts = new Set((run?.findings ?? []).filter(f =>
+    f.ruleId === 'unexpected-text-truncation' && f.level !== 'info').map(f => f.selector));
+  const positiveControl = alerts.has('#bnd-text-clip-css') && alerts.has('#bnd-text-vclip');
+  const currentAlerts = alerts.has(target.selector);
   return {
-    verified: legacyWouldAlert && fixedSuppresses,
+    verified: legacyWouldAlert && target.hasText === false && !currentAlerts &&
+      positiveControl && run?.status === 'ok',
     selector: '#bnd-pure-graphic',
     baselineCommit: '3e09615',
     fixedCommit: '876af5c',
@@ -268,8 +286,19 @@ export function verifyPureGraphicRegression(captureSnapshot) {
     clientWidth: m?.clientWidth ?? null,
     scrollWidth: m?.scrollWidth ?? null,
     legacyWouldAlert,
-    currentAlerts: !fixedSuppresses && legacyWouldAlert
+    positiveControl,
+    currentAlerts
   };
+}
+
+// Compare defect keys independently of geometry and wall-clock timings.
+export function jaccard(left, right) {
+  const keys = report => new Set(report.runs.flatMap(run => (run.findings ?? [])
+    .filter(f => f.level !== 'info')
+    .map(f => JSON.stringify([run.scenario.id, f.ruleId, f.selector]))));
+  const a = keys(left), b = keys(right);
+  const union = new Set([...a, ...b]);
+  return union.size ? (a.size + b.size - union.size) / union.size : 1;
 }
 
 export async function runMultiRoundEvaluation({
@@ -278,9 +307,12 @@ export async function runMultiRoundEvaluation({
   outputDir = 'artifacts/evaluation',
   rounds = 5
 } = {}) {
+  assert.ok(Number.isSafeInteger(rounds) && rounds > 0, 'rounds 必须是正整数');
   const out = resolve(outputDir);
   await mkdir(out, { recursive: true });
   const labelSet = JSON.parse(await readFile(resolve(labelsPath), 'utf8'));
+  assert.ok(labelSet.labels?.length && labelSet.labels.every(l => KNOWN_RULES.includes(l.ruleId)),
+    '标签集不能为空或包含未知规则');
   const roundRecords = [];
   let baselineSig = null;
   let allConsistent = true;
@@ -298,15 +330,26 @@ export async function runMultiRoundEvaluation({
     assert.equal(res.status, 0, `第 ${round} 轮扫描异常退出 (${res.status}): ${res.stderr}`);
 
     const report = JSON.parse(await readFile(join(roundDir, 'report.json'), 'utf8'));
+    let regressionCheck;
+    for (const run of report.runs) {
+      if (!run.capture) {
+        run.capturedSelectors = new Set();
+        continue;
+      }
+      const capture = JSON.parse(await readFile(join(roundDir, run.capture), 'utf8'));
+      run.capturedSelectors = new Set(capture.elements.map(el => el.selector));
+      if (run.scenario.id === 'boundary-standard') regressionCheck = verifyPureGraphicRegression(capture, run);
+    }
+    const evaluation = evaluateReport(report, labelSet);
+    const { fp, fn, duplicates, unexecutedLabels } = evaluation.overall;
+    const passed = report.runs.every(run => run.status === 'ok') && Boolean(regressionCheck?.verified)
+      && fp === 0 && fn === 0 && duplicates === 0 && unexecutedLabels === 0;
     const sig = JSON.stringify(stableSignature(report));
     if (baselineSig === null) {
       baselineSig = sig;
       firstReport = report;
-      firstEvaluation = evaluateReport(report, labelSet);
-      const boundaryCapture = JSON.parse(
-        await readFile(join(roundDir, 'captures', 'boundary-standard.json'), 'utf8')
-      );
-      regression = verifyPureGraphicRegression(boundaryCapture);
+      firstEvaluation = evaluation;
+      regression = regressionCheck;
     } else if (sig !== baselineSig) {
       allConsistent = false;
     }
@@ -324,6 +367,8 @@ export async function runMultiRoundEvaluation({
 
     roundRecords.push({
       round,
+      passed, fp, fn, duplicates, unexecutedLabels,
+      jaccardWithRound1: jaccard(firstReport, report),
       batchMs: report.timings?.batchMs ?? 0,
       reportMs: report.timings?.reportMs ?? 0,
       findings: report.summary?.findings ?? 0,
@@ -336,7 +381,7 @@ export async function runMultiRoundEvaluation({
 
   const batchTimes = roundRecords.map(r => r.batchMs);
   const summary = {
-    passed: allConsistent && firstEvaluation.overall.unexecutedLabels === 0 && Boolean(regression?.verified),
+    passed: allConsistent && roundRecords.every(r => r.passed),
     labelSetId: labelSet.labelSetId,
     configPath,
     labelsPath,
@@ -344,7 +389,7 @@ export async function runMultiRoundEvaluation({
     environment: firstReport?.runs?.[0]?.environment ?? null,
     consistency: {
       allRoundsIdentical: allConsistent,
-      jaccardSimilarity: allConsistent ? 1 : 0,
+      jaccardSimilarity: Math.min(...roundRecords.map(r => r.jaccardWithRound1)),
       findingsPerRound: roundRecords.map(r => r.findings),
       infoPerRound: roundRecords.map(r => r.info)
     },
@@ -382,7 +427,7 @@ export async function runMultiRoundEvaluation({
 const isCli = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isCli) {
   const outputDir = process.argv[2] ?? 'artifacts/evaluation';
-  const rounds = Number.parseInt(process.argv[3] ?? '5', 10);
+  const rounds = Number(process.argv[3] ?? '5');
   const summary = await runMultiRoundEvaluation({ outputDir, rounds });
   console.log('评估完成:', {
     passed: summary.passed,

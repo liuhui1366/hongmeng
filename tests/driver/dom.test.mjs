@@ -149,3 +149,16 @@ test('returns computed text and pointer metadata but no text, values or false cl
   assert.equal(textarea.hasText, false);
   assert.doesNotMatch(JSON.stringify(data), /private-/);
 });
+
+test('offline sampler keeps visibility and text filtering without checkVisibility', async t => {
+  const page = await fixture(t, `
+    <button>visible</button>
+    <div style="opacity:0"><button>transparent</button></div>
+    <button style="visibility:hidden">hidden</button>
+    <button style="display:none">absent</button>
+  `);
+  await page.evaluate(() => { Element.prototype.checkVisibility = undefined; });
+  const { elements } = await page.evaluate(readPage, { selectors: 'button' });
+  assert.deepEqual(elements.map(e => e.visible), [true, false, false, false]);
+  assert.deepEqual(elements.map(e => e.hasText), [true, false, false, false]);
+});

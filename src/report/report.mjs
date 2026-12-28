@@ -39,7 +39,7 @@ function describeMeasure(finding) {
       + ` · 内容 ${measured.scrollWidth} × ${measured.scrollHeight}${unit}`;
   }
   if ('width' in measured && 'height' in measured) {
-    let text = `实测 ${measured.width} × ${measured.height}${unit}`;
+    let text = `${finding.touchBounds ? '含扩展热区' : '实测'} ${measured.width} × ${measured.height}${unit}`;
     if (finding.threshold != null) text += ` · 阈值 ${finding.threshold}${unit}`;
     if (finding.kind) {
       text += ` · 触发 ${finding.kind === 'both' ? '宽高均不足'
@@ -333,7 +333,7 @@ export async function writeReport({ runs, config = {}, outputDir, started = perf
   const environment = result.runs.find(run => run.environment)?.environment;
   result.mode = environment?.mode ?? 'browser-viewport';
   result.summary = summarize(result.runs);
-  await writeFile(join(outputDir, 'index.html'), renderHtml(result));
+  await writeFile(join(outputDir, 'index.html'), renderHtml(result).replace(/[ \t]+$/gm, ''));
   const finished = performance.now();
   result.timings = { reportMs: Math.round(finished - reporting), batchMs: Math.round(finished - started) };
   await writeFile(join(outputDir, 'report.json'), json(result));

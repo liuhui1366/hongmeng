@@ -61,8 +61,17 @@ export const overlapRule = {
       if (element.pointerEvents === 'none') continue;
       const area = element.visibleBounds === undefined ? element.bounds : element.visibleBounds;
       if (!isBox(area) || area.width <= 0 || area.height <= 0) continue;
-      const hits = Array.isArray(element.hitTests) ? element.hitTests : [];
+      let hits = Array.isArray(element.hitTests) ? element.hitTests : [];
       if (!hits.length) continue;
+      // Retain the five-point ratio for established core obstructions. If the
+      // core is clear or allowlisted, add side probes and use all nine points.
+      const allowedAt = hit => isAllowedOccluder(hit.hitSelector, allowedOccluders) ||
+        hit.hitAncestors?.some(selector => isAllowedOccluder(selector, allowedOccluders));
+      const blockedAt = hit => hit && !hit.withinTarget && typeof hit.hitSelector === 'string' &&
+        hit.hitSelector && !allowedAt(hit);
+      if (!hits.some(blockedAt) && Array.isArray(element.edgeHitTests)) {
+        hits = hits.concat(element.edgeHitTests);
+      }
 
       const areaSize = areaOf(area);
       const allowedPoints = [];
@@ -70,7 +79,7 @@ export const overlapRule = {
       for (const hit of hits) {
         if (!hit || hit.withinTarget === true) continue;
         if (typeof hit.hitSelector !== 'string' || !hit.hitSelector) continue;
-        if (isAllowedOccluder(hit.hitSelector, allowedOccluders)) allowedPoints.push(hit);
+        if (allowedAt(hit)) allowedPoints.push(hit);
         else blocked.push(hit);
       }
       if (!blocked.length) continue;

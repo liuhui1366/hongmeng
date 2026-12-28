@@ -61,9 +61,16 @@ export const overflowRule = {
         bottom: (bounds.y + bounds.height) - (box.y + box.height),
         left: box.x - bounds.x
       };
+      // New captures distinguish each reachable end, including outer scrollers.
+      // For older captures keep the original direct-container policy.
       const axes = scrollableAxes(container);
-      if (axes.includes('x')) overflow.left = overflow.right = 0;
-      if (axes.includes('y')) overflow.top = overflow.bottom = 0;
+      for (const [axis, start, end] of [['x', 'left', 'right'], ['y', 'top', 'bottom']]) {
+        const access = element.scrollAccess === undefined
+          ? { start: axes.includes(axis), end: axes.includes(axis) }
+          : element.scrollAccess[axis];
+        if (access?.start) overflow[start] = 0;
+        if (access?.end) overflow[end] = 0;
+      }
 
       const directions = SIDE_ORDER.filter(side => overflow[side] > tolerance + EPSILON);
       if (!directions.length) continue;
@@ -82,6 +89,7 @@ export const overflowRule = {
             scrollableAxes: axes
           },
           tolerance,
+          ...(element.scrollAccess ? { scrollAccess: element.scrollAccess } : {}),
           overflow: Object.fromEntries(SIDE_ORDER.map(side => [side, Math.max(0, round(overflow[side]))])),
           directions,
           maxOverflow: Math.max(...directions.map(side => round(overflow[side])))

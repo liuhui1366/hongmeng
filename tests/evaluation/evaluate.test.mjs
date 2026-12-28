@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   evaluateReport,
+  jaccard,
+  median,
   runMultiRoundEvaluation,
   stableSignature,
   verifyPureGraphicRegression
@@ -72,6 +74,42 @@ test('evaluator calibrates hit, false positive, miss, duplicate, info and failed
   assert.equal(res.overall.missRatePercent, 50);
 });
 
+test('rejects duplicate labels, excludes missing targets, and accounts for a wrong blocker', () => {
+  const base = { scenarioId: 's', ruleId: 'unexpected-overlap', selector: '#cta', expected: true,
+    expectedOccluders: ['#panel'] };
+  const report = { runs: [{ scenario: { id: 's' }, status: 'ok', capturedSelectors: new Set(['#cta']),
+    findings: [{ ruleId: base.ruleId, selector: '#cta', measured: { occluders: [{ selector: '#wrong' }] } }] }] };
+  assert.throws(() => evaluateReport(report, { labels: [base, base] }), /重复/);
+  const result = evaluateReport(report, { labels: [base, { ...base, selector: '#omitted', expected: false }] });
+  assert.equal(result.overall.unexecutedLabels, 1);
+  assert.equal(result.overall.tn, 0);
+  assert.equal(result.overall.fp, 1);
+  assert.equal(result.overall.fn, 1);
+  assert.equal(result.overall.f1Percent, 0);
+});
+
+test('measures non-binary Jaccard similarity, even medians and invalid round counts', async () => {
+  const make = (...selectors) => ({ runs: [{ scenario: { id: 's' }, findings:
+    selectors.map(selector => ({ ruleId: 'layout-overflow', selector })) }] });
+  assert.equal(jaccard(make('#a', '#b'), make('#b', '#c')), 1 / 3);
+  assert.equal(jaccard(make(), make()), 1);
+  assert.equal(median([2, 8, 3, 1]), 2.5);
+  await assert.rejects(runMultiRoundEvaluation({ rounds: 0 }), /rounds/);
+});
+
+test('requires a real positive text control and no graphic warning in the current report', () => {
+  const snapshot = { elements: [{ selector: '#bnd-pure-graphic', hasText: false,
+    textMetrics: { clientWidth: 80, scrollWidth: 99, clientHeight: 20, scrollHeight: 20, overflowX: 'hidden' } }] };
+  const run = { status: 'ok', findings: [] };
+  assert.equal(verifyPureGraphicRegression(snapshot, run).verified, false);
+  for (const selector of ['#bnd-text-clip-css', '#bnd-text-vclip']) {
+    run.findings.push({ ruleId: 'unexpected-text-truncation', selector });
+  }
+  assert.equal(verifyPureGraphicRegression(snapshot, run).verified, true);
+  run.findings.push({ ruleId: 'unexpected-text-truncation', selector: '#bnd-pure-graphic' });
+  assert.equal(verifyPureGraphicRegression(snapshot, run).verified, false);
+});
+
 test('independent ground-truth suite evaluates four rules consistently across two browser rounds', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'p04-eval-'));
   try {
@@ -82,11 +120,14 @@ test('independent ground-truth suite evaluates four rules consistently across tw
     assert.equal(summary.accuracy.overall.unexecutedLabels, 0);
     assert.equal(summary.accuracy.overall.duplicates, 0);
 
-    // 核对 21 个缺陷正例命中 20 个、漏报 1 个（5 点采样边缘盲区）；27 个反例正确排除 24 个、已知边界误报 3 个
-    assert.equal(summary.accuracy.overall.tp, 20);
-    assert.equal(summary.accuracy.overall.fp, 3);
-    assert.equal(summary.accuracy.overall.fn, 1);
-    assert.equal(summary.accuracy.overall.tn, 24);
+    // Keep the original independent labels unchanged as a regression target.
+    assert.equal(summary.accuracy.overall.tp, 21);
+    assert.equal(summary.accuracy.overall.fp, 0);
+    assert.equal(summary.accuracy.overall.fn, 0);
+    assert.equal(summary.accuracy.overall.tn, 27);
+    assert.equal(summary.accuracy.overall.infoCount, 4);
+    assert.equal(summary.consistency.jaccardSimilarity, 1);
+    assert.ok(summary.timings.rounds.every(r => r.passed));
     assert.equal(summary.regressionCheck.verified, true);
 
     const round1Report = JSON.parse(await readFile(join(dir, 'round-1', 'report.json'), 'utf8'));

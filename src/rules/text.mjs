@@ -22,8 +22,12 @@ export const textRule = {
       if (!(clientWidth > 0) || !(clientHeight > 0)) continue;
       const overflowWidth = scrollWidth - clientWidth;
       const overflowHeight = scrollHeight - clientHeight;
-      const clipsX = overflowWidth > tolerance && CLIPPING.has(overflowX);
-      const clipsY = overflowHeight > tolerance && CLIPPING.has(overflowY);
+      // Decorations can inflate scroll dimensions even when the text fits.
+      const text = metrics.textOverflowPx;
+      const clipsX = overflowWidth > tolerance && CLIPPING.has(overflowX) &&
+        (text?.x === undefined || text.x > tolerance);
+      const clipsY = overflowHeight > tolerance && CLIPPING.has(overflowY) &&
+        (text?.y === undefined || text.y > tolerance);
       // overflow: auto/scroll 是可滚动内容，不属于"被裁掉看不见"。
       if (!clipsX && !clipsY) continue;
       const direction = clipsX && clipsY ? 'both' : clipsX ? 'horizontal' : 'vertical';
@@ -32,15 +36,17 @@ export const textRule = {
       const clamped = Number.isFinite(clampNumber) && clampNumber > 0;
       const ellipsis = textOverflow === 'ellipsis';
       const noWrap = NO_WRAP.has(whiteSpace);
-      const allowed = (clamped && clipsY) || (ellipsis && noWrap && clipsX);
+      const allowed = (!clipsY || clamped) && (!clipsX || (ellipsis && noWrap));
       if (allowed && !includeInfo) continue;
       const excess = [];
-      if (clipsX) excess.push(`横向 ${overflowWidth}`);
-      if (clipsY) excess.push(`纵向 ${overflowHeight}`);
+      const round = value => Math.round(value * 100) / 100;
+      if (clipsX) excess.push(`横向 ${round(text?.x ?? overflowWidth)}`);
+      if (clipsY) excess.push(`纵向 ${round(text?.y ?? overflowHeight)}`);
       const finding = {
         selector: element.selector,
         bounds: element.bounds,
-        measured: { clientWidth, clientHeight, scrollWidth, scrollHeight },
+        measured: { clientWidth, clientHeight, scrollWidth, scrollHeight,
+          ...(text ? { textOverflowPx: text } : {}) },
         threshold: null,
         unit: 'CSS px',
         direction,
