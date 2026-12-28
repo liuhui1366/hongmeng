@@ -96,6 +96,7 @@ export const overflowRule = {
         },
         threshold: tolerance,
         unit: 'CSS px',
+        level: 'error',
         reason: reasonOf(directions, overflow, container, tolerance)
       });
     }

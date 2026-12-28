@@ -3,6 +3,27 @@ import test from 'node:test';
 import { createRuleRunner } from '../../src/plugins/runner.mjs';
 import { runScenarios } from '../../src/scheduler/run.mjs';
 import { exampleDisabledRule } from '../../docs/examples/plugins/example-rule.mjs';
+import { createScanner } from '../../scanner.mjs';
+
+test('public scanner runs all four rules by default and honors explicit plugins and text opt-out', async () => {
+  const bounds = { x: 0, y: 0, width: 28, height: 28 };
+  const element = {
+    selector: '#cta', interactive: true, visible: true, bounds,
+    container: { selector: '#wrap', bounds: { ...bounds, width: 20 } },
+    hitTests: [{ x: 12, y: 12, hitSelector: '#layer', withinTarget: false }],
+    hasText: true, textMetrics: { clientWidth: 28, clientHeight: 28, scrollWidth: 60,
+      scrollHeight: 28, overflowX: 'hidden', whiteSpace: 'nowrap' }
+  };
+  const options = { scenarios: [{ id: 'one' }], capture: () => ({ elements: [element] }) };
+  const scan = createScanner();
+  const { runs: [full] } = await scan(options);
+  assert.deepEqual(full.findings.map(f => f.ruleId), ['small-touch-target', 'layout-overflow',
+    'unexpected-overlap', 'unexpected-text-truncation']);
+  assert.ok(full.findings.every(f => f.level === 'error'));
+  const { runs: [off] } = await scan({ ...options, config: { 'unexpected-text-truncation': { enabled: false } } });
+  assert.deepEqual(off.findings, full.findings.slice(0, 3));
+  assert.deepEqual((await createScanner([])(options)).runs[0].findings, []);
+});
 
 const finding = (selector, extra = {}) => ({
   selector,

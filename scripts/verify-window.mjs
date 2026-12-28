@@ -5,13 +5,10 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRuleRunner } from '../src/plugins/runner.mjs';
-import { touchRule } from '../src/rules/touch.mjs';
-import { overflowRule } from '../src/rules/overflow.mjs';
-import { overlapRule } from '../src/rules/overlap.mjs';
-import { textRule } from '../src/rules/text.mjs';
+import { defaultRules, touchRule, overflowRule, overlapRule, textRule } from '../scanner.mjs';
 
 const rules = { touch: touchRule, overflow: overflowRule, overlap: overlapRule, text: textRule };
-const scan = createRuleRunner(Object.values(rules));
+const scan = createRuleRunner(defaultRules);
 const positive = x => Number.isFinite(x) && x > 0;
 
 export async function verifyWindow(log) {
