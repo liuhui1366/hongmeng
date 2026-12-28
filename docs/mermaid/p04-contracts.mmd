@@ -1,0 +1,34 @@
+classDiagram
+  direction TB
+  class Scanner {
+    +createScanner(plugins)
+    +scan(options)
+  }
+  class Context {
+    +viewport
+    +elements
+    +image
+  }
+  class RuleRunner {
+    +runRules(context, config)
+  }
+  class Rule {
+    +id
+    +run(context, options)
+  }
+  class Finding {
+    +ruleId
+    +selector
+    +bounds
+    +measured
+    +level
+  }
+  class Report {
+    +writeReport(runs)
+  }
+  Scanner --> Context : 采集
+  Scanner --> RuleRunner : 调用
+  RuleRunner --> Rule : 遍历
+  Rule --> Finding : 返回
+  RuleRunner --> Report : 经调度汇总
+  Report ..> Finding : 聚合

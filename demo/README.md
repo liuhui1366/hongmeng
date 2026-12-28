@@ -16,4 +16,8 @@ node --test tests/demo.test.mjs
 npm run scan -- config/demo.json
 ```
 
-扫描范围为 `[data-sample]`，生成的报告位于 `artifacts/demo/index.html`。窄屏场景使用加高视口，保证八个目标同时进入截图。`scanner.mjs` 默认注册触控、溢出、遮挡三条规则（`tests/demo.test.mjs` 按这三条断言）；正式入口 `scan.mjs` 额外注册 C 的文字截断规则，因此 `npm run scan -- config/demo.json` 的对照组和仅异常组各报四条（含 `unexpected-overlap:#overlap-defect` 和 `unexpected-text-truncation:#text-defect`），仅正常组报零条。浏览器测试另行核对遮挡命中点、实际点击和文字裁切。
+扫描范围为 `[data-sample]`，生成的报告位于 `artifacts/demo/index.html`。窄屏场景使用加高视口，保证八个目标同时进入截图。命令行和无参 `createScanner()` 默认启用相同的四条规则。桌面、窄屏、仅正常和仅异常分别报告 4、4、0、4 条问题。[演示页测试](../tests/demo.test.mjs)另外显式指定三条规则，验证插件子集和交互行为。
+
+页面显示的“裁切高度”取内容高度与可用高度之差，综合页为 48 − 34 = 14 CSS px。报告另测文字片段，当前 Edge 的文字下缘超出可见区 11 CSS px。两项读数的差异来自行内留白。[核对原始测量](../docs/examples/acceptance/full/report.json)
+
+另有[预约页](../tests/breakpoints/workshop.html)用于断点复核。运行 `npm run check:breakpoints`，检查 599、600、601 三种宽度和 539、540 两种高度组合下的 [24 项预期](../tests/breakpoints/expectations.json)。

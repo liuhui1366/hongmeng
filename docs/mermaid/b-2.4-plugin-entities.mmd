@@ -2,7 +2,7 @@ flowchart LR
   subgraph ext["周边模块（灰底）"]
     A1["createScanner()<br/>scanner.mjs · A"]
     A2["runScenarios()<br/>scheduler/run.mjs · A"]
-    A3["readPage() / createCapture()<br/>driver/dom.mjs · A"]
+    A3["readPage() / createCapture()<br/>driver/dom.mjs 与 browser.mjs · A"]
     C1["touchRule / textRule<br/>C"]
     C2["writeReport()<br/>report/report.mjs · C"]
   end

@@ -152,6 +152,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
@@ -307,6 +308,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
@@ -518,6 +520,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
@@ -673,6 +676,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
@@ -754,6 +758,56 @@
         {
           "x": 960.5,
           "y": 395,
+          "hitSelector": "#cover",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 865.36,
+          "y": 383,
+          "hitSelector": "#cover",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          }
+        },
+        {
+          "x": 984.64,
+          "y": 383,
+          "hitSelector": "#cover",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          }
+        },
+        {
+          "x": 925,
+          "y": 362.84,
+          "hitSelector": "#cover",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 854,
+            "y": 359,
+            "width": 142,
+            "height": 48
+          }
+        },
+        {
+          "x": 925,
+          "y": 403.16,
           "hitSelector": "#cover",
           "withinTarget": false,
           "hitBounds": {
@@ -884,6 +938,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(3) > :nth-child(1) > :nth-child(2) > :nth-child(1)",
@@ -1039,6 +1094,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
@@ -1120,6 +1176,56 @@
         {
           "x": 363,
           "y": 698,
+          "hitSelector": "#touch-defect",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 339,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 341.56,
+          "y": 690,
+          "hitSelector": "#touch-defect",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 339,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "x": 368.44,
+          "y": 690,
+          "hitSelector": "#touch-defect",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 339,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "x": 355,
+          "y": 676.56,
+          "hitSelector": "#touch-defect",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 339,
+            "y": 674,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "x": 355,
+          "y": 703.44,
           "hitSelector": "#touch-defect",
           "withinTarget": true,
           "hitBounds": {
@@ -1239,6 +1345,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(4) > :nth-child(3) > :nth-child(1) > :nth-child(2)",
@@ -1383,6 +1490,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(4) > :nth-child(3) > :nth-child(2) > :nth-child(2)",
@@ -1408,6 +1516,10 @@
         "scrollHeight": 48,
         "overflowX": "hidden",
         "overflowY": "hidden",
+        "textOverflowPx": {
+          "x": 0,
+          "y": 11
+        },
         "whiteSpace": "normal",
         "textOverflow": "clip",
         "lineClamp": "none"
@@ -1478,10 +1590,10 @@
   ],
   "screenshot": "screenshots/defect-only.png",
   "timings": {
-    "loadMs": 144,
-    "waitMs": 189,
-    "collectMs": 8,
-    "screenshotMs": 39
+    "loadMs": 302,
+    "waitMs": 196,
+    "collectMs": 11,
+    "screenshotMs": 56
   },
   "image": {
     "type": "viewport",

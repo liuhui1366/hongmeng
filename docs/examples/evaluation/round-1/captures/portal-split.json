@@ -113,6 +113,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
@@ -194,6 +195,56 @@
         {
           "x": 556,
           "y": 62.5,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 475.6,
+          "y": 51,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 576.4,
+          "y": 51,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 526,
+          "y": 31.68,
+          "hitSelector": "#p-nav-apply",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 466,
+            "y": 28,
+            "width": 120,
+            "height": 46
+          }
+        },
+        {
+          "x": 526,
+          "y": 70.32,
           "hitSelector": "#p-nav-apply",
           "withinTarget": true,
           "hitBounds": {
@@ -285,6 +336,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
@@ -366,6 +418,56 @@
         {
           "x": 653,
           "y": 59.5,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 602.08,
+          "y": 51,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 665.92,
+          "y": 51,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 634,
+          "y": 36.72,
+          "hitSelector": "#p-filter-chip",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 596,
+            "y": 34,
+            "width": 76,
+            "height": 34
+          }
+        },
+        {
+          "x": 634,
+          "y": 65.28,
           "hitSelector": "#p-filter-chip",
           "withinTarget": true,
           "hitBounds": {
@@ -457,6 +559,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2)",
@@ -538,6 +641,56 @@
         {
           "x": 716.5,
           "y": 62.5,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 685.68,
+          "y": 51,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 724.32,
+          "y": 51,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 705,
+          "y": 31.68,
+          "hitSelector": "#p-close-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 682,
+            "y": 28,
+            "width": 46,
+            "height": 46
+          }
+        },
+        {
+          "x": 705,
+          "y": 70.32,
           "hitSelector": "#p-close-btn",
           "withinTarget": true,
           "hitBounds": {
@@ -640,6 +793,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2)",
@@ -823,6 +977,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3)",
@@ -1021,6 +1176,14 @@
         "overflowY": "hidden",
         "scrollLeft": 0,
         "scrollTop": 0
+      },
+      "scrollAccess": {
+        "x": {
+          "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
+          "start": true,
+          "end": true
+        },
+        "y": null
       },
       "clippedBy": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4)",
@@ -1224,6 +1387,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1)",
@@ -1305,6 +1469,56 @@
         {
           "x": 134,
           "y": 419,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 40.2,
+          "y": 407,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 157.8,
+          "y": 407,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 99,
+          "y": 386.84,
+          "hitSelector": "#p-help-fab",
+          "withinTarget": false,
+          "hitBounds": {
+            "x": 29,
+            "y": 383,
+            "width": 140,
+            "height": 48
+          }
+        },
+        {
+          "x": 99,
+          "y": 427.16,
           "hitSelector": "#p-help-fab",
           "withinTarget": false,
           "hitBounds": {
@@ -1407,6 +1621,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
@@ -1432,6 +1647,10 @@
         "scrollHeight": 66,
         "overflowX": "hidden",
         "overflowY": "hidden",
+        "textOverflowPx": {
+          "x": 0,
+          "y": 24
+        },
         "whiteSpace": "normal",
         "textOverflow": "clip",
         "lineClamp": "none"
@@ -1590,6 +1809,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
@@ -1773,6 +1993,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2)",
@@ -1798,6 +2019,10 @@
         "scrollHeight": 24,
         "overflowX": "hidden",
         "overflowY": "hidden",
+        "textOverflowPx": {
+          "x": 144,
+          "y": 0
+        },
         "whiteSpace": "nowrap",
         "textOverflow": "ellipsis",
         "lineClamp": "none"
@@ -1945,6 +2170,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1)",
@@ -2026,6 +2252,56 @@
         {
           "x": 143,
           "y": 624,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 41.16,
+          "y": 612,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 168.84,
+          "y": 612,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 105,
+          "y": 591.84,
+          "hitSelector": "#p-submit-btn",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 29,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 105,
+          "y": 632.16,
           "hitSelector": "#p-submit-btn",
           "withinTarget": true,
           "hitBounds": {
@@ -2117,6 +2393,7 @@
         }
       ],
       "scrollContainer": null,
+      "scrollAccess": {},
       "clippedBy": null,
       "container": {
         "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2)",
@@ -2207,15 +2484,65 @@
             "height": 48
           }
         }
+      ],
+      "edgeHitTests": [
+        {
+          "x": 225.16,
+          "y": 612,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 352.84000000000003,
+          "y": 612,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 289,
+          "y": 591.84,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        },
+        {
+          "x": 289,
+          "y": 632.16,
+          "hitSelector": "#p-quick-dial",
+          "withinTarget": true,
+          "hitBounds": {
+            "x": 213,
+            "y": 588,
+            "width": 152,
+            "height": 48
+          }
+        }
       ]
     }
   ],
   "screenshot": "screenshots/portal-split.png",
   "timings": {
-    "loadMs": 230,
-    "waitMs": 200,
-    "collectMs": 22,
-    "screenshotMs": 49
+    "loadMs": 628,
+    "waitMs": 262,
+    "collectMs": 37,
+    "screenshotMs": 90
   },
   "image": {
     "type": "viewport",

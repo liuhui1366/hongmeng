@@ -109,10 +109,10 @@ const { runs } = await scan({
 | 溢出 | `container.overflowX/overflowY`、`clientWidth/Height`、`scrollWidth/Height` | 判断哪一轴按设计可滚动 | 已提供 |
 | 通用 | `context.viewport`、`scroll`、`devicePixelRatio`、`visualViewport`、`image`、`screenshot` | 坐标系、截图对齐、环境记录 | 已提供 |
 | 遮挡 | `element.interactive`、`visible`、`disabled`、`pointerEvents` | 只检查可见、未禁用、可交互且接收指针的目标 | 已提供 |
-| 遮挡 | `element.bounds`、`visibleBounds` | 目标定位与有效采样区（与视口、裁切祖先相交的近似）；5 个采样点位于 `visibleBounds` | 已提供 |
+| 遮挡 | `element.bounds`、`visibleBounds` | 目标定位与有效采样区，包括五个核心点和四个边缘点 | 已提供 |
 | 遮挡 | `element.hitTests[{ x, y, hitSelector, hitBounds, withinTarget }]` | 有效区实际命中；`hitBounds` 为命中对象包围盒；`withinTarget` 用 `node.contains(hit)` 判断，自身后代为真 | 已提供（中心 + 四象限中心共 5 点） |
 | 遮挡诊断 | `element.ancestors`、`scrollContainer`、`clippedBy` | 判断裁切与嵌套滚动来源；本轮规则未直接依赖 | 已提供 |
-| 溢出后续 | `element.ancestors`、`element.scrollContainer` | 未来可支持任意外层容器、嵌套滚动边界 | 已提供，v1 溢出规则仍只用直接父容器 |
+| 溢出 | `element.scrollAccess`、`ancestors`、`scrollContainer` | 记录嵌套滚动方向、可达端点与裁剪祖先 | 已提供 |
 
 首轮列出的三个待补字段（`hitBounds`、`pointerEvents`、祖先/滚动容器信息）已由 A 在 PR #4 补齐；第 4 节的遮挡规则已使用 `hitTests.hitBounds` 和 `pointerEvents`。
 
@@ -141,7 +141,7 @@ const { runs } = await scan({
    left   = container.x - element.x
    ```
 
-3. **设计允许的滚动**：若容器在 x 轴可滚动（`overflowX ∈ {auto, scroll, overlay}` 且 `scrollWidth > clientWidth`），该轴的 `left/right` 都按 0 处理；y 轴同理（`overflowY` 且 `scrollHeight > clientHeight`）。只要有一轴可滚动，就整轴不报——例如横向列表滚到 `scrollLeft = 120` 时子项坐标为负，这是正常滚动结果，不是左侧越界。
+3. 分轴检查 `scrollAccess`。只对具有实际滚动范围且可到达的端点免报。中间的 hidden 或 clip 会阻断向外查找。没有该字段的历史快照按直接容器的滚动范围处理。
 4. 只在 `overflow[side] > tolerance`（内部加 `1e-6` 防浮点噪声）时把该方向计入 `directions`；都未超过则不出 finding。
 5. 有方向超限时对照 `element.bounds` 生成一条 finding；数值显示四舍五入到 0.01，`reason` 用中文说明每侧数值、容器与容差。
 
@@ -152,11 +152,11 @@ const { runs } = await scan({
 | 字段 | 含义 |
 | --- | --- |
 | `unit` | `'CSS px'` |
-| `boundary` | 固定 `'container'`（v1 只按直接父容器判） |
+| `boundary` | 固定为 `container`，使用直接父容器计算原始距离，再按祖先滚动可达性排除相应方向 |
 | `container.selector`、`container.bounds` | 判定用的容器与边界矩形 |
 | `container.overflowX/overflowY`、`scrollableAxes` | 容器滚动策略、实际可滚动的轴（`['x']`、`['y']` 或 `[]`） |
 | `tolerance` | 本次生效的容差（与顶层 `threshold` 相同） |
-| `overflow` | `{ top, right, bottom, left }`，已把被滚动豁免的轴置 0、负值截为 0、四舍五入到 0.01 |
+| `overflow` | `{ top, right, bottom, left }`，已把滚动可达的方向置 0、负值截为 0、四舍五入到 0.01 |
 | `directions` | 超过容差的方向数组，如 `['right']` |
 | `maxOverflow` | `directions` 中最大的越界量 |
 
@@ -185,8 +185,8 @@ npm run scan -- config/layout.json
 
 ### 3.5 已知局限
 
-- **只比较直接父容器**：A 已提供 `ancestors`、`scrollContainer`、`clippedBy` 字段，但 v1 溢出规则仍只用 `element.container`；若外层还有更合适的指定容器或嵌套滚动容器，可能出现按直接父容器报出、但按外层容器本应豁免（或相反）的情况，后续可用这些字段升级。
-- **按轴豁免较粗**：容器某轴可滚动时，该轴上的所有越界都不报；如果容器意外地把不该滚的内容设成 `auto`，规则按约定视为设计允许，需要 D 在标签里说明或后续增补更细的判定。
+- **嵌套滚动**　沿每个轴寻找首个非 visible 的祖先。仅当存在真实滚动、越过相应可视边界且端点可到达时，才免除该方向的告警。
+- **滚动意图**　是否应当设置滚动由设计决定。工具记录可达性，业务上不应滚动的内容还需人工复核。
 - **不单独做文档/视口级溢出**：页面没有容器、或直接父容器比视口宽时，不会按视口边界另算；翻页滚动导致的视口外坐标也不在 v1 的判定范围。
 - **只判盒子几何**：不检查 `outline`、阴影、伪元素、Canvas 内容；`bounds` 来自 `getBoundingClientRect`，已包含 transform 后的视觉盒子；不看 z-index/绘制顺序（属于遮挡规则）。
 - **不覆盖 RTL/负向滚动等特例**；默认容差 0 时若页面有亚像素舍入，可在配置里给 `tolerance` 设一个小值（如 0.5），并在规则说明记录依据。
@@ -215,8 +215,8 @@ npm run scan -- config/layout.json
 
 1. 只检查可交互、可见、未禁用且 `pointerEvents !== 'none'` 的目标。禁用控件、非交互内容和 `pointer-events:none` 的目标不报：后者本来就不接收指针，命中落空不能归因于遮挡。`visibleBounds` 缺失（旧采集或 mock）时退回 `bounds`；为 `null` 或非正面积则跳过。
 2. 遍历 `hitTests`：`withinTarget === true` 表示实际命中目标自身或其后代（包括按钮内的图标、文字子节点），不算遮挡。`withinTarget !== true` 且有 `hitSelector` 的点先记为被拦截。
-3. 若命中的 `hitSelector` 匹配 `allowedOccluders`，该点按设计允许忽略（计入 `measured.allowedPoints`），不进入 finding；其余点为“非预期遮挡点”。
-4. 没有非预期遮挡点，或 `blockedPoints / sampledPoints < minBlockedRatio` → 不报。`blockedRatio` 是采样点比例，不是真实覆盖面积。
+3. 命中获准遮挡层或其子层时按允许处理。由 `hitSelector`、结构路径和 `hitAncestors` 中的祖先 ID 共同核对。若核心五点均无异常，追加 `edgeHitTests` 中四个距边 8% 的点。
+4. 受阻点数为零或 `blockedPoints / sampledPoints < minBlockedRatio` 时跳过。发现核心遮挡按五点计算，补测时按九点计算。几何交集另记为 `intersectionRatio`。
 5. 按 `hitSelector` 汇总实际命中的遮挡元素：`selector`、`bounds`（取 `hitBounds`）、`hitPoints`、`intersection`（`visibleBounds ∩ hitBounds` 的正面积矩形）、`intersectionArea`、`intersectionRatio`（交集面积 / 可见区面积）。这只是候选遮挡范围的矩形近似；**触发条件是 `hitTests` 的真实命中，而不是矩形相交**。
 6. 输出 `affectedPoints`（每个非预期遮挡点的 `{ x, y, hitSelector }`）、`sampledPoints`、`blockedPoints`、`blockedRatio`、`threshold`、`occluders` 与 `reason`；顶层 `bounds` 保留目标完整矩形，`visibleBounds` 保留有效采样区。
 
@@ -293,7 +293,7 @@ npm run acceptance
 | 部分遮挡与阈值 | 单测：5 点中 1 点被 `#cover` 命中 | `blockedPoints: 1`、`blockedRatio: 0.2`；`minBlockedRatio: 0.2` 报，`0.21` 不报 |
 | 非目标 | 非交互、禁用、不可见、`pointerEvents: 'none'`、无采样点、`visibleBounds: null` | 全部跳过，0 条 |
 
-本地实际结果（Windows，Node.js v24.22.3，Edge 159.0.4402.55，2026-12-21）：
+PR #5 阶段的本地记录使用 Windows、Node.js v24.22.3、Edge 159.0.4402.55，记录日期为 2026-12-21。当前验收见[A 的联调记录](A-联调验收.md)。
 
 - `node --test --test-concurrency=2`：**PR #5 阶段 53 项全部通过**（原 41 项 + 遮挡 10 项单元/采集测试 + 2 项浏览器测试）。
 - `node scan.mjs config/demo.json artifacts/review-demo`：`desktop-pairs`、`mobile-pairs`、`defect-only` 各 4 条（四条规则各 1 条，含 `unexpected-overlap:#overlap-defect`），`normal-only` 0 条，退出码 0。
@@ -302,23 +302,21 @@ npm run acceptance
 
 ### 4.5 已知局限与忽略条件
 
-- **只有 5 个采样点**：可见区中心 + 四个象限中心（25%/75% 处）。覆盖层很小、只在边缘、或落在采样点之间时可能**漏报**；反过来一个点被挡只证明该点不可点，不代表整块面积都被覆盖，`blockedRatio` 是采样比例，`intersectionRatio` 只是矩形近似，不是真实遮挡面积。
+- **有限采样**　先判断五个核心点，再按需要补测四边，能识别边界测试中右侧 16% 遮挡。比采样间距更窄的局部拦截仍可能漏检。形状外的点不算遮挡。
 - **只记录最上层命中**：`document.elementFromPoint` 每点返回最上层元素；更下层的遮挡层不可见，不会分别列出。`pointer-events: none` 的装饰层不拦截指针，不算遮挡（纯视觉重叠不在本规则范围）。
 - **只检查交互目标**：只检查 `interactive` 的可见、未禁用元素；非交互文字/图片的遮挡不在本规则内。目标被视口或裁切祖先裁掉的部分不采样（`visibleBounds` 之外不参与），完全不可见的目标无 `hitTests`，跳过。
 - **设计允许的遮挡必须显式声明**：采集字段不包含 `role="dialog"`、`aria-modal` 等语义，规则无法自动判断弹层是否合乎设计；需在配置的 `allowedOccluders` 填 `capture` 中的 `hitSelector` 精确值或祖先 id 前缀（DOM 结构变化后选择器路径也可能变化）。模态样例见 `fixtures/overlap-modal.html`。
 - **默认只要有一个非预期遮挡点就报**（`minBlockedRatio: 0`）；如果 D 的标签认为局部遮挡可接受，可在配置里提高阈值并在规则说明记录依据。
 - 只反映采集快照时的命中；截图后的异步出现/消失、伪元素、iframe 与 Shadow DOM 内部、Canvas 绘制内容等仍受 A 的驱动采集范围限制。`hitTests` 对滚动/裁切后的 `visibleBounds` 采样，不另加滚动量。
 
-## 5 后续与本轮新增交付
+## 5 归档材料和复测
 
-已在本轮完成、不依赖其他成员的工作：
+以下材料与当前检测实现配套。
 
 - **技术路线预实验**：[`docs/B-技术路线对照.md`](./B-技术路线对照.md)、`fixtures/route-compare.html`、`config/route.json`、`scripts/route-compare.mjs`，原始数据与截图归档在 [`docs/examples/route/`](./examples/route/summary.json)。
 - **设计文档供稿**：[`docs/B-设计文档-2.4-2.6.md`](./B-设计文档-2.4-2.6.md)（2.2 的 B 部分、2.4 模块/实体、2.5 异常分支片段、2.6 调用/提供接口、单规则异常样例、代码锚点）；Mermaid 图源在 `docs/mermaid/b-2.4-plugin-entities.mmd`、`docs/mermaid/b-2.6-single-rule-error.mmd`。
 - [四规则答辩稿](./P04答辩PPT.pptx)与[预览版](./P04答辩PPT.pdf)包含工程验收、性能对照和实验边界。
 
-独立标注到位后再进行阈值校准。
+D 的初测在布局规则中发现一处嵌套滚动误报和一处边缘遮挡漏报。修复后按方向判断能否滚动到达，并在核心五点无意外拦截时检查四边。两项复测均符合预期，默认阈值保持不变。
 
-- 用 D 的独立标签与误报/漏报样例固定页面、视口和配置，调整 `minBlockedRatio` / `allowedOccluders` 或补充规则例外；每次改动同时复跑正常反例。D 目前没有仓库交付。
-
-当前检测版本 `876af5c` 共通过 56 项测试与七批验收。布局容差和遮挡比例阈值均保留默认值 0。复跑两种视口的内部路线对照，24 px 越界、5 个受阻点均可复现。正式误报率和漏报率须由独立样本计算。
+检测实现 `7abf61b` 与演示复验版 `edd7a01` 共通过 69 项自动化测试与 7 批验收。综合演示页仍复现 24 CSS px 越界和 5/5 受阻。另见[四处边界的初测与回归](D-独立评估与源码追踪.md)。

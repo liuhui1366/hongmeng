@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "generatedAt": "2026-12-21T06:37:40.084Z",
+  "generatedAt": "2026-12-28T09:24:06.492Z",
   "note": "成员 B 自有样例上的预实验：基准图由同一驱动在同一视口对 normal 模式采集，尚未经 D 独立标注。",
   "config": "config/route.json",
   "method": {
@@ -60,20 +60,20 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 329,
-            "waitMs": 407,
-            "collectMs": 18,
-            "screenshotMs": 45
+            "loadMs": 210,
+            "waitMs": 195,
+            "collectMs": 17,
+            "screenshotMs": 36
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
-          "domRuleMs": 0.007
+          "domRuleMs": 0.009
         },
         {
           "name": "repeat",
@@ -105,20 +105,20 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 280,
-            "waitMs": 193,
-            "collectMs": 9,
-            "screenshotMs": 26
+            "loadMs": 171,
+            "waitMs": 199,
+            "collectMs": 11,
+            "screenshotMs": 22
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
-          "domRuleMs": 0.004
+          "domRuleMs": 0.005
         },
         {
           "name": "overflow",
@@ -150,17 +150,17 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 260,
+            "loadMs": 162,
             "waitMs": 192,
-            "collectMs": 9,
-            "screenshotMs": 34
+            "collectMs": 10,
+            "screenshotMs": 23
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [
             {
@@ -187,6 +187,7 @@
                   "scrollableAxes": []
                 },
                 "tolerance": 0,
+                "scrollAccess": {},
                 "overflow": {
                   "top": 0,
                   "right": 24,
@@ -200,11 +201,12 @@
               },
               "threshold": 0,
               "unit": "CSS px",
+              "level": "error",
               "reason": "右侧溢出 24 CSS px；超过容器 #route-panel 的边界（容差 0 CSS px）",
               "ruleId": "layout-overflow"
             }
           ],
-          "domRuleMs": 0.009
+          "domRuleMs": 0.007
         },
         {
           "name": "overlap",
@@ -236,17 +238,17 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 249,
-            "waitMs": 192,
-            "collectMs": 7,
-            "screenshotMs": 34
+            "loadMs": 166,
+            "waitMs": 193,
+            "collectMs": 12,
+            "screenshotMs": 23
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [
             {
@@ -324,7 +326,7 @@
               "ruleId": "unexpected-overlap"
             }
           ],
-          "domRuleMs": 0.013
+          "domRuleMs": 0.012
         },
         {
           "name": "dynamic",
@@ -356,17 +358,17 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 224,
-            "waitMs": 198,
-            "collectMs": 7,
-            "screenshotMs": 32
+            "loadMs": 175,
+            "waitMs": 190,
+            "collectMs": 11,
+            "screenshotMs": 48
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
           "domRuleMs": 0.004
@@ -387,11 +389,11 @@
           "componentCount": 0,
           "components": [],
           "unionBBox": null,
-          "elapsedMs": 3.9,
+          "elapsedMs": 4,
           "elapsedRoundsMs": [
-            34,
-            3.9,
-            3.9
+            12.9,
+            4,
+            3
           ],
           "localization": null
         },
@@ -422,11 +424,11 @@
             "width": 24,
             "height": 100
           },
-          "elapsedMs": 7.4,
+          "elapsedMs": 5.1,
           "elapsedRoundsMs": [
-            15.3,
-            7.4,
-            4.4
+            12,
+            4.9,
+            5.1
           ],
           "localization": {
             "domBounds": {
@@ -473,11 +475,11 @@
             "width": 180,
             "height": 48
           },
-          "elapsedMs": 6.7,
+          "elapsedMs": 6.5,
           "elapsedRoundsMs": [
-            8.6,
-            6.3,
-            6.7
+            7.1,
+            6.5,
+            3.7
           ],
           "localization": {
             "domBounds": {
@@ -524,11 +526,11 @@
             "width": 8,
             "height": 10
           },
-          "elapsedMs": 4.9,
+          "elapsedMs": 3.8,
           "elapsedRoundsMs": [
-            7.3,
-            4.6,
-            4.9
+            4.9,
+            3,
+            3.8
           ],
           "localization": null
         }
@@ -571,20 +573,20 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 207,
-            "waitMs": 189,
-            "collectMs": 9,
-            "screenshotMs": 35
+            "loadMs": 148,
+            "waitMs": 190,
+            "collectMs": 11,
+            "screenshotMs": 33
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
-          "domRuleMs": 0.004
+          "domRuleMs": 0.006
         },
         {
           "name": "repeat",
@@ -616,20 +618,20 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 229,
-            "waitMs": 333,
-            "collectMs": 12,
-            "screenshotMs": 31
+            "loadMs": 211,
+            "waitMs": 197,
+            "collectMs": 7,
+            "screenshotMs": 28
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
-          "domRuleMs": 0.004
+          "domRuleMs": 0.003
         },
         {
           "name": "overflow",
@@ -661,17 +663,17 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 211,
-            "waitMs": 190,
-            "collectMs": 8,
-            "screenshotMs": 31
+            "loadMs": 229,
+            "waitMs": 193,
+            "collectMs": 7,
+            "screenshotMs": 34
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [
             {
@@ -698,6 +700,7 @@
                   "scrollableAxes": []
                 },
                 "tolerance": 0,
+                "scrollAccess": {},
                 "overflow": {
                   "top": 0,
                   "right": 24,
@@ -711,11 +714,12 @@
               },
               "threshold": 0,
               "unit": "CSS px",
+              "level": "error",
               "reason": "右侧溢出 24 CSS px；超过容器 #route-panel 的边界（容差 0 CSS px）",
               "ruleId": "layout-overflow"
             }
           ],
-          "domRuleMs": 0.006
+          "domRuleMs": 0.005
         },
         {
           "name": "overlap",
@@ -747,17 +751,17 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 218,
-            "waitMs": 194,
-            "collectMs": 11,
-            "screenshotMs": 35
+            "loadMs": 173,
+            "waitMs": 191,
+            "collectMs": 9,
+            "screenshotMs": 38
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [
             {
@@ -835,7 +839,7 @@
               "ruleId": "unexpected-overlap"
             }
           ],
-          "domRuleMs": 0.005
+          "domRuleMs": 0.007
         },
         {
           "name": "dynamic",
@@ -867,20 +871,20 @@
             "height": 320
           },
           "captureTimings": {
-            "loadMs": 235,
-            "waitMs": 192,
-            "collectMs": 20,
-            "screenshotMs": 52
+            "loadMs": 195,
+            "waitMs": 200,
+            "collectMs": 11,
+            "screenshotMs": 23
           },
           "environment": {
             "mode": "browser-viewport",
             "browser": "msedge",
-            "version": "159.0.4402.55",
+            "version": "155.0.4283.45",
             "os": "win32",
-            "node": "v24.22.3"
+            "node": "v24.18.0"
           },
           "domFindings": [],
-          "domRuleMs": 0.005
+          "domRuleMs": 0.003
         }
       ],
       "comparisons": {
@@ -898,11 +902,11 @@
           "componentCount": 0,
           "components": [],
           "unionBBox": null,
-          "elapsedMs": 8.1,
+          "elapsedMs": 4.6,
           "elapsedRoundsMs": [
-            7.7,
-            9.6,
-            8.1
+            8.2,
+            4.6,
+            4.6
           ],
           "localization": null
         },
@@ -933,11 +937,11 @@
             "width": 24,
             "height": 100
           },
-          "elapsedMs": 6.8,
+          "elapsedMs": 7.4,
           "elapsedRoundsMs": [
-            9.6,
-            6.1,
-            6.8
+            8.4,
+            5.2,
+            7.4
           ],
           "localization": {
             "domBounds": {
@@ -984,11 +988,11 @@
             "width": 180,
             "height": 48
           },
-          "elapsedMs": 9.2,
+          "elapsedMs": 5.5,
           "elapsedRoundsMs": [
-            9.5,
-            9.2,
-            8.2
+            11.9,
+            5.5,
+            5.2
           ],
           "localization": {
             "domBounds": {
@@ -1011,35 +1015,35 @@
         "dynamic": {
           "threshold": 24,
           "counts": {
-            "4": 69,
-            "8": 69,
-            "16": 69,
-            "24": 68,
-            "32": 61,
-            "48": 60
+            "4": 56,
+            "8": 56,
+            "16": 56,
+            "24": 51,
+            "32": 38,
+            "48": 37
           },
           "maxDelta": 169,
           "componentCount": 1,
           "components": [
             {
-              "x": 410,
+              "x": 411,
               "y": 251,
-              "width": 9,
+              "width": 8,
               "height": 10,
-              "pixels": 68
+              "pixels": 51
             }
           ],
           "unionBBox": {
-            "x": 410,
+            "x": 411,
             "y": 251,
-            "width": 9,
+            "width": 8,
             "height": 10
           },
-          "elapsedMs": 7.5,
+          "elapsedMs": 5.2,
           "elapsedRoundsMs": [
-            8.7,
-            7.5,
-            6.5
+            5.2,
+            5.2,
+            5
           ],
           "localization": null
         }

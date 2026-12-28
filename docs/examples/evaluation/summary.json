@@ -15,11 +15,11 @@
     "allRoundsIdentical": true,
     "jaccardSimilarity": 1,
     "findingsPerRound": [
-      23,
-      23,
-      23,
-      23,
-      23
+      21,
+      21,
+      21,
+      21,
+      21
     ],
     "infoPerRound": [
       4,
@@ -30,191 +30,221 @@
     ]
   },
   "timings": {
-    "medianBatchMs": 1160,
-    "minBatchMs": 1135,
-    "maxBatchMs": 1171,
-    "medianReportMs": 4,
+    "medianBatchMs": 2021,
+    "minBatchMs": 1781,
+    "maxBatchMs": 2179,
+    "medianReportMs": 11,
     "medianStageSumMs": {
-      "loadMs": 858,
-      "waitMs": 800,
-      "collectMs": 54,
-      "screenshotMs": 195,
-      "rulesMs": 1
+      "loadMs": 1784,
+      "waitMs": 865,
+      "collectMs": 111,
+      "screenshotMs": 354,
+      "rulesMs": 3
     },
     "rounds": [
       {
         "round": 1,
-        "batchMs": 1154,
-        "reportMs": 4,
-        "findings": 23,
+        "passed": true,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "unexecutedLabels": 0,
+        "jaccardWithRound1": 1,
+        "batchMs": 2179,
+        "reportMs": 11,
+        "findings": 21,
         "info": 4,
         "consistentWithRound1": true,
         "stageSumMs": {
-          "loadMs": 777,
-          "waitMs": 808,
-          "collectMs": 56,
-          "screenshotMs": 195,
-          "rulesMs": 1,
-          "sceneTotalMs": 1889
+          "loadMs": 2126,
+          "waitMs": 972,
+          "collectMs": 112,
+          "screenshotMs": 354,
+          "rulesMs": 3,
+          "sceneTotalMs": 3678
         },
         "perScenarioMs": {
-          "portal-desktop": 519,
-          "portal-split": 512,
-          "portal-mobile": 418,
-          "boundary-standard": 440
+          "portal-desktop": 1057,
+          "portal-split": 1039,
+          "portal-mobile": 766,
+          "boundary-standard": 816
         }
       },
       {
         "round": 2,
-        "batchMs": 1160,
-        "reportMs": 4,
-        "findings": 23,
+        "passed": true,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "unexecutedLabels": 0,
+        "jaccardWithRound1": 1,
+        "batchMs": 2118,
+        "reportMs": 13,
+        "findings": 21,
         "info": 4,
         "consistentWithRound1": true,
         "stageSumMs": {
-          "loadMs": 880,
-          "waitMs": 780,
-          "collectMs": 53,
-          "screenshotMs": 180,
-          "rulesMs": 1,
-          "sceneTotalMs": 1942
+          "loadMs": 1971,
+          "waitMs": 905,
+          "collectMs": 111,
+          "screenshotMs": 400,
+          "rulesMs": 3,
+          "sceneTotalMs": 3519
         },
         "perScenarioMs": {
-          "portal-desktop": 530,
-          "portal-split": 538,
-          "portal-mobile": 421,
-          "boundary-standard": 453
+          "portal-desktop": 988,
+          "portal-split": 968,
+          "portal-mobile": 783,
+          "boundary-standard": 780
         }
       },
       {
         "round": 3,
-        "batchMs": 1164,
-        "reportMs": 4,
-        "findings": 23,
+        "passed": true,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "unexecutedLabels": 0,
+        "jaccardWithRound1": 1,
+        "batchMs": 2021,
+        "reportMs": 10,
+        "findings": 21,
         "info": 4,
         "consistentWithRound1": true,
         "stageSumMs": {
-          "loadMs": 858,
-          "waitMs": 800,
-          "collectMs": 52,
-          "screenshotMs": 198,
-          "rulesMs": 1,
-          "sceneTotalMs": 1955
+          "loadMs": 1784,
+          "waitMs": 865,
+          "collectMs": 108,
+          "screenshotMs": 374,
+          "rulesMs": 3,
+          "sceneTotalMs": 3235
         },
         "perScenarioMs": {
-          "portal-desktop": 550,
-          "portal-split": 524,
-          "portal-mobile": 435,
-          "boundary-standard": 446
+          "portal-desktop": 883,
+          "portal-split": 897,
+          "portal-mobile": 727,
+          "boundary-standard": 728
         }
       },
       {
         "round": 4,
-        "batchMs": 1135,
-        "reportMs": 4,
-        "findings": 23,
+        "passed": true,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "unexecutedLabels": 0,
+        "jaccardWithRound1": 1,
+        "batchMs": 1781,
+        "reportMs": 18,
+        "findings": 21,
         "info": 4,
         "consistentWithRound1": true,
         "stageSumMs": {
-          "loadMs": 793,
-          "waitMs": 812,
-          "collectMs": 54,
-          "screenshotMs": 180,
-          "rulesMs": 1,
-          "sceneTotalMs": 1884
+          "loadMs": 1601,
+          "waitMs": 832,
+          "collectMs": 128,
+          "screenshotMs": 289,
+          "rulesMs": 2,
+          "sceneTotalMs": 2935
         },
         "perScenarioMs": {
-          "portal-desktop": 517,
-          "portal-split": 508,
-          "portal-mobile": 415,
-          "boundary-standard": 444
+          "portal-desktop": 823,
+          "portal-split": 810,
+          "portal-mobile": 651,
+          "boundary-standard": 651
         }
       },
       {
         "round": 5,
-        "batchMs": 1171,
-        "reportMs": 4,
-        "findings": 23,
+        "passed": true,
+        "fp": 0,
+        "fn": 0,
+        "duplicates": 0,
+        "unexecutedLabels": 0,
+        "jaccardWithRound1": 1,
+        "batchMs": 1793,
+        "reportMs": 10,
+        "findings": 21,
         "info": 4,
         "consistentWithRound1": true,
         "stageSumMs": {
-          "loadMs": 926,
-          "waitMs": 769,
-          "collectMs": 56,
-          "screenshotMs": 220,
-          "rulesMs": 1,
-          "sceneTotalMs": 2042
+          "loadMs": 1602,
+          "waitMs": 858,
+          "collectMs": 105,
+          "screenshotMs": 272,
+          "rulesMs": 2,
+          "sceneTotalMs": 2911
         },
         "perScenarioMs": {
-          "portal-desktop": 545,
-          "portal-split": 509,
-          "portal-mobile": 515,
-          "boundary-standard": 473
+          "portal-desktop": 813,
+          "portal-split": 800,
+          "portal-mobile": 618,
+          "boundary-standard": 680
         }
       }
     ]
   },
   "accuracy": {
     "overall": {
-      "tp": 20,
-      "fp": 3,
-      "fn": 1,
-      "tn": 24,
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "tn": 27,
       "duplicates": 0,
       "infoCount": 4,
       "unexecutedLabels": 0,
       "labeledPositives": 21,
       "labeledNegatives": 27,
       "totalLabels": 48,
-      "falseDiscoveryRatePercent": 13.04,
-      "falsePositiveRatePercent": 11.11,
-      "missRatePercent": 4.76,
-      "precisionPercent": 86.96,
-      "recallPercent": 95.24,
-      "f1Percent": 90.91
+      "falseDiscoveryRatePercent": 0,
+      "falsePositiveRatePercent": 0,
+      "missRatePercent": 0,
+      "precisionPercent": 100,
+      "recallPercent": 100,
+      "f1Percent": 100
     },
     "perRule": [
       {
         "ruleId": "small-touch-target",
         "tp": 5,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
-        "tn": 6,
+        "tn": 7,
         "duplicates": 0,
         "infoCount": 0,
         "unexecutedLabels": 0,
         "labeledPositives": 5,
         "labeledNegatives": 7,
-        "falseDiscoveryRatePercent": 16.67,
-        "falsePositiveRatePercent": 14.29,
+        "falseDiscoveryRatePercent": 0,
+        "falsePositiveRatePercent": 0,
         "missRatePercent": 0,
-        "precisionPercent": 83.33,
+        "precisionPercent": 100,
         "recallPercent": 100,
-        "f1Percent": 90.91
+        "f1Percent": 100
       },
       {
         "ruleId": "layout-overflow",
         "tp": 5,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
-        "tn": 6,
+        "tn": 7,
         "duplicates": 0,
         "infoCount": 0,
         "unexecutedLabels": 0,
         "labeledPositives": 5,
         "labeledNegatives": 7,
-        "falseDiscoveryRatePercent": 16.67,
-        "falsePositiveRatePercent": 14.29,
+        "falseDiscoveryRatePercent": 0,
+        "falsePositiveRatePercent": 0,
         "missRatePercent": 0,
-        "precisionPercent": 83.33,
+        "precisionPercent": 100,
         "recallPercent": 100,
-        "f1Percent": 90.91
+        "f1Percent": 100
       },
       {
         "ruleId": "unexpected-overlap",
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "tn": 6,
         "duplicates": 0,
         "infoCount": 0,
@@ -223,71 +253,34 @@
         "labeledNegatives": 6,
         "falseDiscoveryRatePercent": 0,
         "falsePositiveRatePercent": 0,
-        "missRatePercent": 16.67,
+        "missRatePercent": 0,
         "precisionPercent": 100,
-        "recallPercent": 83.33,
-        "f1Percent": 90.91
+        "recallPercent": 100,
+        "f1Percent": 100
       },
       {
         "ruleId": "unexpected-text-truncation",
         "tp": 5,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
-        "tn": 6,
+        "tn": 7,
         "duplicates": 0,
         "infoCount": 4,
         "unexecutedLabels": 0,
         "labeledPositives": 5,
         "labeledNegatives": 7,
-        "falseDiscoveryRatePercent": 16.67,
-        "falsePositiveRatePercent": 14.29,
+        "falseDiscoveryRatePercent": 0,
+        "falsePositiveRatePercent": 0,
         "missRatePercent": 0,
-        "precisionPercent": 83.33,
+        "precisionPercent": 100,
         "recallPercent": 100,
-        "f1Percent": 90.91
+        "f1Percent": 100
       }
     ]
   },
   "discrepancies": {
-    "falsePositives": [
-      {
-        "labelId": "L-TOUCH-12",
-        "scenarioId": "boundary-standard",
-        "ruleId": "small-touch-target",
-        "selector": "#lim-pseudo-touch",
-        "source": "labeled-negative",
-        "rationale": "按钮视觉盒为 28×28 CSS px，但已通过 ::after { inset: -10px } 将实际点击热区扩展至 48×48 CSS px，人工实测触控正常。",
-        "actualReason": "触控区域宽度和高度均低于配置阈值"
-      },
-      {
-        "labelId": "L-OVERFLOW-12",
-        "scenarioId": "boundary-standard",
-        "ruleId": "layout-overflow",
-        "selector": "#lim-nested-overflow",
-        "source": "labeled-negative",
-        "rationale": "虽然直接父层 #lim-mid-wrap 未设滚动，但外层祖先 #lim-outer-scroll 已设 overflow-x:auto 可完整横向滚动查看，人工判定无溢出缺陷。",
-        "actualReason": "右侧溢出 140 CSS px；超过容器 #lim-mid-wrap 的边界（容差 0 CSS px）"
-      },
-      {
-        "labelId": "L-TEXT-12",
-        "scenarioId": "boundary-standard",
-        "ruleId": "unexpected-text-truncation",
-        "selector": "#lim-mixed-card",
-        "source": "labeled-negative",
-        "rationale": "图文混排卡片内“服务正常”四个字完整可见，超出 200px 被裁切的仅是顶部 268px 装饰色带，人工判定无文字截断。",
-        "actualReason": "文本内容被裁切：横向 70 CSS px 超出可见区，且未设置允许省略"
-      }
-    ],
-    "falseNegatives": [
-      {
-        "labelId": "L-OVERLAP-06",
-        "scenarioId": "boundary-standard",
-        "ruleId": "unexpected-overlap",
-        "selector": "#lim-edge-overlap-btn",
-        "category": "boundary",
-        "rationale": "侧贴浮层 #lim-edge-blocker 覆盖按钮最右侧 32×48 CSS px（16% 宽度）并拦截该区点击，属于非预期边缘遮挡。"
-      }
-    ],
+    "falsePositives": [],
+    "falseNegatives": [],
     "duplicates": [],
     "unexecuted": []
   },
@@ -300,6 +293,7 @@
     "clientWidth": 78,
     "scrollWidth": 116,
     "legacyWouldAlert": true,
+    "positiveControl": true,
     "currentAlerts": false
   }
 }

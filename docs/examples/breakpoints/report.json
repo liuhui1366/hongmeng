@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "mode": "browser-viewport",
+  "config": {
+    "small-touch-target": {
+      "enabled": true
+    },
+    "layout-overflow": {
+      "enabled": true
+    },
+    "unexpected-overlap": {
+      "enabled": true
+    },
+    "unexpected-text-truncation": {
+      "enabled": true
+    }
+  },
+  "runs": [
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w599-h539",
+        "viewport": {
+          "width": 599,
+          "height": 539
+        }
+      },
+      "timings": {
+        "loadMs": 321,
+        "waitMs": 186,
+        "collectMs": 8,
+        "screenshotMs": 32,
+        "rulesMs": 0,
+        "totalMs": 563
+      },
+      "screenshot": "screenshots/w599-h539.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#save",
+          "bounds": {
+            "x": 471,
+            "y": 32,
+            "width": 96,
+            "height": 43
+          },
+          "measured": {
+            "width": 96,
+            "height": 43
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#schedule",
+          "bounds": {
+            "x": 32,
+            "y": 151,
+            "width": 536,
+            "height": 68.1875
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+              "bounds": {
+                "x": 32,
+                "y": 151,
+                "width": 535,
+                "height": 68.1875
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "scrollAccess": {},
+            "overflow": {
+              "top": 0,
+              "right": 1,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 1
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "右侧溢出 1 CSS px；超过容器 :root > :nth-child(2) > :nth-child(1) > :nth-child(3) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#book",
+          "bounds": {
+            "x": 391,
+            "y": 318.1875,
+            "width": 176,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 391,
+            "y": 318.1875,
+            "width": 176,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 2,
+            "blockedRatio": 0.4,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#badge",
+                "bounds": {
+                  "x": 511,
+                  "y": 318.1875,
+                  "width": 56,
+                  "height": 48
+                },
+                "hitPoints": 2,
+                "intersection": {
+                  "x": 511,
+                  "y": 318.1875,
+                  "width": 56,
+                  "height": 48
+                },
+                "intersectionArea": 2688,
+                "intersectionRatio": 0.3182
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 523,
+                "y": 330.1875,
+                "hitSelector": "#badge"
+              },
+              {
+                "x": 523,
+                "y": 354.1875,
+                "hitSelector": "#badge"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 2 个被 #badge 拦截（40%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#notice",
+          "bounds": {
+            "x": 32,
+            "y": 243.1875,
+            "width": 535,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 535,
+            "clientHeight": 24,
+            "scrollWidth": 535,
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 22
+            }
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 22 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 32,
+            "y": 243.1875,
+            "width": 535,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/w599-h539.json",
+      "viewport": {
+        "width": 599,
+        "height": 539
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 599,
+        "height": 539
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w600-h539",
+        "viewport": {
+          "width": 600,
+          "height": 539
+        }
+      },
+      "timings": {
+        "loadMs": 323,
+        "waitMs": 184,
+        "collectMs": 11,
+        "screenshotMs": 26,
+        "rulesMs": 1,
+        "totalMs": 556
+      },
+      "screenshot": "screenshots/w600-h539.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#save",
+          "bounds": {
+            "x": 472,
+            "y": 32,
+            "width": 96,
+            "height": 43
+          },
+          "measured": {
+            "width": 96,
+            "height": 43
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#book",
+          "bounds": {
+            "x": 392,
+            "y": 318.1875,
+            "width": 176,
+            "height": 48
+          },
+          "visibleBounds": {
+            "x": 392,
+            "y": 318.1875,
+            "width": 176,
+            "height": 48
+          },
+          "measured": {
+            "unit": "CSS px",
+            "sampledPoints": 5,
+            "blockedPoints": 2,
+            "blockedRatio": 0.4,
+            "threshold": 0,
+            "occluders": [
+              {
+                "selector": "#badge",
+                "bounds": {
+                  "x": 512,
+                  "y": 318.1875,
+                  "width": 56,
+                  "height": 48
+                },
+                "hitPoints": 2,
+                "intersection": {
+                  "x": 512,
+                  "y": 318.1875,
+                  "width": 56,
+                  "height": 48
+                },
+                "intersectionArea": 2688,
+                "intersectionRatio": 0.3182
+              }
+            ],
+            "affectedPoints": [
+              {
+                "x": 524,
+                "y": 330.1875,
+                "hitSelector": "#badge"
+              },
+              {
+                "x": 524,
+                "y": 354.1875,
+                "hitSelector": "#badge"
+              }
+            ]
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "可见区 5 个采样点中 2 个被 #badge 拦截（40%），交互目标被非预期遮挡",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#notice",
+          "bounds": {
+            "x": 32,
+            "y": 243.1875,
+            "width": 536,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 536,
+            "clientHeight": 24,
+            "scrollWidth": 536,
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 22
+            }
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 22 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 32,
+            "y": 243.1875,
+            "width": 536,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/w600-h539.json",
+      "viewport": {
+        "width": 600,
+        "height": 539
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 600,
+        "height": 539
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w601-h539",
+        "viewport": {
+          "width": 601,
+          "height": 539
+        }
+      },
+      "timings": {
+        "loadMs": 187,
+        "waitMs": 195,
+        "collectMs": 8,
+        "screenshotMs": 29,
+        "rulesMs": 0,
+        "totalMs": 429
+      },
+      "screenshot": "screenshots/w601-h539.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#notice",
+          "bounds": {
+            "x": 32,
+            "y": 244.1875,
+            "width": 537,
+            "height": 24
+          },
+          "measured": {
+            "clientWidth": 537,
+            "clientHeight": 24,
+            "scrollWidth": 537,
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 22
+            }
+          },
+          "threshold": null,
+          "unit": "CSS px",
+          "direction": "vertical",
+          "level": "error",
+          "reason": "文本内容被裁切：纵向 22 CSS px 超出可见区，且未设置允许省略",
+          "whiteSpace": "normal",
+          "textOverflow": "clip",
+          "lineClamp": "none",
+          "visibleBounds": {
+            "x": 32,
+            "y": 244.1875,
+            "width": 537,
+            "height": 24
+          },
+          "ruleId": "unexpected-text-truncation"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/w601-h539.json",
+      "viewport": {
+        "width": 601,
+        "height": 539
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 601,
+        "height": 539
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w599-h540",
+        "viewport": {
+          "width": 599,
+          "height": 540
+        }
+      },
+      "timings": {
+        "loadMs": 187,
+        "waitMs": 199,
+        "collectMs": 4,
+        "screenshotMs": 24,
+        "rulesMs": 0,
+        "totalMs": 430
+      },
+      "screenshot": "screenshots/w599-h540.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#save",
+          "bounds": {
+            "x": 471,
+            "y": 32,
+            "width": 96,
+            "height": 43
+          },
+          "measured": {
+            "width": 96,
+            "height": 43
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#schedule",
+          "bounds": {
+            "x": 32,
+            "y": 151,
+            "width": 536,
+            "height": 68.1875
+          },
+          "measured": {
+            "unit": "CSS px",
+            "boundary": "container",
+            "container": {
+              "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(3)",
+              "bounds": {
+                "x": 32,
+                "y": 151,
+                "width": 535,
+                "height": 68.1875
+              },
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "scrollableAxes": []
+            },
+            "tolerance": 0,
+            "scrollAccess": {},
+            "overflow": {
+              "top": 0,
+              "right": 1,
+              "bottom": 0,
+              "left": 0
+            },
+            "directions": [
+              "right"
+            ],
+            "maxOverflow": 1
+          },
+          "threshold": 0,
+          "unit": "CSS px",
+          "level": "error",
+          "reason": "右侧溢出 1 CSS px；超过容器 :root > :nth-child(2) > :nth-child(1) > :nth-child(3) 的边界（容差 0 CSS px）",
+          "ruleId": "layout-overflow"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/w599-h540.json",
+      "viewport": {
+        "width": 599,
+        "height": 540
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 599,
+        "height": 540
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w600-h540",
+        "viewport": {
+          "width": 600,
+          "height": 540
+        }
+      },
+      "timings": {
+        "loadMs": 203,
+        "waitMs": 192,
+        "collectMs": 6,
+        "screenshotMs": 24,
+        "rulesMs": 0,
+        "totalMs": 434
+      },
+      "screenshot": "screenshots/w600-h540.png",
+      "status": "ok",
+      "findings": [
+        {
+          "selector": "#save",
+          "bounds": {
+            "x": 472,
+            "y": 32,
+            "width": 96,
+            "height": 43
+          },
+          "measured": {
+            "width": 96,
+            "height": 43
+          },
+          "threshold": 44,
+          "unit": "CSS px",
+          "kind": "height",
+          "level": "error",
+          "reason": "触控区域高度低于配置阈值",
+          "ruleId": "small-touch-target"
+        }
+      ],
+      "ruleErrors": [],
+      "capture": "captures/w600-h540.json",
+      "viewport": {
+        "width": 600,
+        "height": 540
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 600,
+        "height": 540
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    },
+    {
+      "scenario": {
+        "waitFor": "#book",
+        "timeoutMs": 10000,
+        "stableMs": 180,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        },
+        "deviceScaleFactor": 1,
+        "url": "tests/breakpoints/workshop.html",
+        "selectors": "[data-check]",
+        "id": "w601-h540",
+        "viewport": {
+          "width": 601,
+          "height": 540
+        }
+      },
+      "timings": {
+        "loadMs": 192,
+        "waitMs": 193,
+        "collectMs": 5,
+        "screenshotMs": 26,
+        "rulesMs": 0,
+        "totalMs": 433
+      },
+      "screenshot": "screenshots/w601-h540.png",
+      "status": "ok",
+      "findings": [],
+      "ruleErrors": [],
+      "capture": "captures/w601-h540.json",
+      "viewport": {
+        "width": 601,
+        "height": 540
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "devicePixelRatio": 1,
+      "image": {
+        "type": "viewport",
+        "origin": "top-left",
+        "unit": "CSS px",
+        "scale": 1,
+        "width": 601,
+        "height": 540
+      },
+      "environment": {
+        "mode": "browser-viewport",
+        "browser": "msedge",
+        "version": "155.0.4283.45",
+        "os": "win32",
+        "node": "v24.18.0"
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 6,
+    "ok": 6,
+    "partial": 0,
+    "failed": 0,
+    "findings": 11,
+    "info": 0,
+    "byRule": {
+      "small-touch-target": 4,
+      "layout-overflow": 2,
+      "unexpected-overlap": 2,
+      "unexpected-text-truncation": 3
+    }
+  },
+  "timings": {
+    "reportMs": 5,
+    "batchMs": 1792
+  }
+}

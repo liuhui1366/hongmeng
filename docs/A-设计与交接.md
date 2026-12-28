@@ -1,6 +1,6 @@
 # P04 驱动与工程集成设计 · 成员 A
 
-本稿对应[详细分工计划书](../P04详细分工计划书.md)第十节。本阶段命令行入口已集成触控、溢出、遮挡、文字截断四条规则和 C 的正式报告。联调证据来自桌面浏览器。D 的独立评估和鸿蒙窗口实测仍待安排。
+本稿对应[详细分工计划书](../P04详细分工计划书.md)第十节。检测入口已集成触控、溢出、遮挡、文字截断四条规则和 C 的正式报告。联调证据来自桌面浏览器。D 的[标注评估与源码核对](D-独立评估与源码追踪.md)已经归档，鸿蒙窗口行为仍需设备验证。
 
 ## 1.1 背景
 
@@ -41,14 +41,14 @@
 
 | 规则与维护人 | 判定依据和边界 |
 | --- | --- |
-| [触控目标过小](../src/rules/touch.mjs) · C · `small-touch-target` | 可见、可交互且未禁用的元素，宽高任一低于 `minSize` 即报告。默认 44 CSS px 是可调工程初值 |
-| [布局溢出](../src/rules/overflow.mjs) · B · `layout-overflow` | 比较元素与直接父容器四边，越界超过容差时记录方向与距离。对允许且实际可滚动的轴免报，默认容差为 0 CSS px |
+| [触控目标过小](../src/rules/touch.mjs) · C · `small-touch-target` | 对可见、可交互、未禁用目标优先用经命中验证的 `touchBounds`，否则使用 `bounds`。任一边低于默认 44 CSS px 即提示 |
+| [布局溢出](../src/rules/overflow.mjs) · B · `layout-overflow` | 以直接父框计算四边差值。按轴检查首个非 visible 祖先，对可滚到的方向免报。容差默认 0 |
 | [非预期遮挡](../src/rules/overlap.mjs) · B · `unexpected-overlap` | 对可见、可交互、未禁用且能接收指针的目标，检查采样点实际命中的对象。至少有一个点被未许可的外部元素拦截，且拦截比例达到 `minBlockedRatio` 时报告 |
-| [非预期文字截断](../src/rules/text.mjs) · C · `unexpected-text-truncation` | 依据自身内容与可见尺寸之差及 `hidden`、`clip` 样式判断，默认容差为 1 CSS px。符合主动省略条件时默认返回 `level: 'info'` |
+| [文字截断](../src/rules/text.mjs) · C · `unexpected-text-truncation` | 结合文字片段、可见与滚动尺寸和裁剪样式，容差默认 1 CSS px。按方向核对设计允许的省略 |
 
 **如何判读遮挡。** 驱动通过 `document.elementFromPoint` 记录目标可见区中心和四个象限的命中对象。命中目标或其后代时视为正常。配置中的 `allowedOccluders` 默认是空数组，许可项按 `hitSelector` 的精确字符串或祖先路径前缀匹配。`blockedRatio` 等于未许可拦截点数除以总采样点数，阈值 `minBlockedRatio` 取 0 至 1，默认 0。矩形交集仅表示可能受影响的区域。点数比例不能换算成实际遮挡面积，采样点之间的遮挡也可能漏检。
 
-**适用边界。** 文字规则读取 `hasText` 与 `textMetrics`（提交 `876af5c` 起已通过 `hasText === false` 排除无文字纯图形容器），当前仅判定元素自身裁切，尚未直接使用 `clippedBy` 判定跨层祖先裁剪。DOM 矩形无法描述 Canvas 内部绘制的控件。常规检测用截图复核位置，像素差异仅用于 B 的[技术路线对照](./B-技术路线对照.md)。可运行 `npm run route-compare` 重现自建样例实验，见[对照记录](./examples/route/summary.json)。D 已在独立标签集上完成误报与漏报评估，见 [D 的独立评估与源码追踪](./D-独立评估与源码追踪.md)。
+**适用范围**　`hasText` 排除纯图形，`textMetrics.textOverflowPx` 辨别混排装饰越界。规则检查元素自身裁切，祖先裁剪位置留在采集证据中。Canvas 内部、跨域页面和未落入采样点的覆盖仍需人工检查。
 
 ## 2.3 系统结构
 
@@ -243,7 +243,7 @@ sequenceDiagram
 | --- | --- | --- |
 | 入口 → 驱动 | `launchBrowser()`、`createCapture(browser, outputDir)` | 浏览器实例和采集函数，启动失败需检查浏览器安装 |
 | 调度器 → 驱动 | `capture(scenario)`，含 `id`、`url`、`viewport`、`waitFor`、`selectors`、`timeoutMs`、`stableMs`、`scroll`、`deviceScaleFactor` | 成功返回上下文，失败抛出含 `stage` 和 `timings` 的异常 |
-| 入口和测试 → 扫描器 | [`createScanner(plugins)`](../scanner.mjs) 无参默认 `[touchRule, overflowRule, overlapRule]`。[命令行入口](../scan.mjs) 显式传入 `[touchRule, overflowRule, overlapRule, textRule]` | 返回扫描函数，插件 ID 重复或定义无效时拒绝注册 |
+| 入口和测试 → 扫描器 | [createScanner(plugins)](../scanner.mjs) 与[命令行](../scan.mjs)共用 `defaultRules`，包含触控、溢出、遮挡和文字规则 | 返回扫描函数。插件 ID 重复或定义无效时拒绝注册 |
 | 入口 → 调度器 | `scan({ scenarios, concurrency, capture, config, report })`，批次级 `concurrency` 默认 1 | 返回报告回调的结果。省略回调时返回 `{ runs }` |
 
 **交接检查。** B、C 从 `captures/<id>.json` 取同一场景。请求值在 `scenario`，实测值见 `viewport`、`scroll`、`devicePixelRatio`、`visualViewport`。元素的 `selector` 对应页面节点，`bounds` 单位为 CSS px。计时单位为毫秒。
@@ -256,7 +256,8 @@ sequenceDiagram
 | `clippedBy`、`scrollContainer` | 前者记录实际裁剪目标的最近祖先 `{selector, bounds}`，单纯超出视口不会产生该记录。后者记录最近的可滚动容器，要求某轴为 `auto`、`scroll` 或兼容值 `overlay`，且该轴内容尺寸超过可见尺寸。找不到对应祖先时各自为 `null` |
 | `hasText`、`textMetrics` | `hasText` 以布尔值表示是否找到可见的非空白文本节点，跳过脚本、样式、文本框和下拉框等。后者记录自身尺寸样式和 `whiteSpace`、`textOverflow`、`lineClamp`。采集数据不存正文，截图仍可能显示页面内容 |
 | `display`、`fontSize`、`lineHeight`、`pointerEvents` | 浏览器计算后的样式字符串，保留 CSS 单位或关键字 |
-| `hitTests` | 可见区中心和四个象限的 `{x, y, hitSelector, hitBounds, withinTarget}`。命中目标或后代时 `withinTarget` 为真。`hitBounds` 给出命中对象的位置，五点采样可能漏掉局部遮挡 |
+| `hitTests`、`edgeHitTests` | 前者记录中心和四象限核心点。后者为可交互控件的四边补测点。字段包括 `x`、`y`、`hitSelector`、`hitBounds`、`withinTarget`。若核心点无非预期遮挡，再计入边缘点 |
+| `touchBounds`、`scrollAccess` | 前者为扩展热区，后者为分轴滚动可达性，包含选择器和两个方向的可达标记 |
 
 尺寸样式字段为 `clientWidth`、`clientHeight`、`scrollWidth`、`scrollHeight`、`overflowX` 和 `overflowY`。容器滚动位置为 `scrollLeft`、`scrollTop`。
 
@@ -319,9 +320,9 @@ foreach ($round in 1..5) {
 
 ## 3.3 参考与鸿蒙交接记录
 
-本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L72)、[命中采样](../src/driver/dom.mjs#L120)、[插件执行](../src/plugins/runner.mjs#L21)、[遮挡判定](../src/rules/overlap.mjs#L52)和[报告导出](../src/report/report.mjs#L320)。归档时以重跑所用提交固定这些位置。
+本项目可直接核对[断点样式](../fixtures/save.html#L18-L19)、[延迟渲染](../fixtures/save.html#L37-L44)、[场景调度](../src/scheduler/run.mjs#L3)、[稳定等待](../src/driver/browser.mjs#L15)、[页面采集](../src/driver/dom.mjs#L3)、[裁剪与滚动祖先](../src/driver/dom.mjs#L143)、[命中采样](../src/driver/dom.mjs#L210)、[插件执行](../src/plugins/runner.mjs#L21)、[遮挡判定](../src/rules/overlap.mjs#L52)和[报告导出](../src/report/report.mjs#L339)。[源码索引](D-独立评估与源码追踪.md)固定了对应的提交和行号。
 
-当前证据来自桌面浏览器。鸿蒙设备型号、系统版本、窗口能力及源码链路均待 A、D 实测。若设备支持双窗口，可选 [OpenHarmony 窗口管理](https://gitcode.com/openharmony/window_window_manager) 的焦点切换作为追踪对象。
+已按 [OpenHarmony 窗口管理的固定版本](D-独立评估与源码追踪.md)核对焦点切换的 11 个主要步骤及跨进程转发。[6 组离线记录](examples/window/summary.json)来自桌面浏览器。设备窗口能力、实际执行路径与系统日志需另行验证，操作如下。
 
 1. A 记录项目提交号、设备或模拟器、系统构建号、浏览器或 Web 组件版本、窗口模式、页面与场景 ID。
 2. 在两个可聚焦窗口之间切换，再切回原窗口。保存前后窗口焦点、可用视口、操作时间、日志与截图。无法观察的字段标为待验证。

@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant S as runScenarios
+  participant C as capture
+  participant P as Page
+  participant R as runRules
+  participant W as writeReport
+  S->>C: 分配场景与超时预算
+  C->>P: 加载页面并等待稳定
+  P-->>C: 快照 A、视口截图、快照 B
+  opt 两份快照不同
+    C->>P: 预算内重新等待和采集
+  end
+  C-->>S: 同批次证据
+  S->>R: 传入快照与规则参数
+  R-->>S: 问题与单条规则错误
+  S->>W: 按配置顺序交付全部结果
+  W-->>S: 离线报告与统计

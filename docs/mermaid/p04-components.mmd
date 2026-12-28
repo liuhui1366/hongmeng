@@ -1,0 +1,13 @@
+flowchart TB
+  conf["场景配置<br/>config/*.json"] --> cli["入口与校验<br/>main / loadConfig"]
+  cli --> q["有界并发<br/>runScenarios"]
+  q --> cap["浏览器驱动<br/>createCapture"]
+  cap <--> page["浏览器页面<br/>DOM 与截图"]
+  cap --> exec["插件执行器<br/>createRuleRunner"]
+  exec --> rules["四条规则<br/>触控、溢出、遮挡、文字"]
+  exec --> rep["报告生成<br/>writeReport"]
+  rep --> review["离线复核<br/>HTML、JSON、PNG"]
+  rep --> eva["标签匹配与复测<br/>evaluateReport"]
+  labels["人工标签<br/>ground-truth.json"] --> eva
+  classDef external fill:#edf0f2,stroke:#8999a3,color:#273c46
+  class conf,page,labels,review external

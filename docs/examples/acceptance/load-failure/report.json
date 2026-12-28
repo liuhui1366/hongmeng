@@ -35,8 +35,8 @@
         "id": "missing-page"
       },
       "timings": {
-        "loadMs": 216,
-        "totalMs": 237
+        "loadMs": 286,
+        "totalMs": 317
       },
       "status": "failed",
       "stage": "load",
@@ -61,12 +61,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 251,
-        "waitMs": 191,
-        "collectMs": 14,
-        "screenshotMs": 60,
-        "rulesMs": 1,
-        "totalMs": 530
+        "loadMs": 274,
+        "waitMs": 193,
+        "collectMs": 17,
+        "screenshotMs": 58,
+        "rulesMs": 2,
+        "totalMs": 563
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -114,6 +114,7 @@
               "scrollableAxes": []
             },
             "tolerance": 0,
+            "scrollAccess": {},
             "overflow": {
               "top": 0,
               "right": 24,
@@ -127,6 +128,7 @@
           },
           "threshold": 0,
           "unit": "CSS px",
+          "level": "error",
           "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
           "ruleId": "layout-overflow"
         },
@@ -216,13 +218,17 @@
             "clientWidth": 180,
             "clientHeight": 34,
             "scrollWidth": 180,
-            "scrollHeight": 48
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 11
+            }
           },
           "threshold": null,
           "unit": "CSS px",
           "direction": "vertical",
           "level": "error",
-          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "reason": "文本内容被裁切：纵向 11 CSS px 超出可见区，且未设置允许省略",
           "whiteSpace": "normal",
           "textOverflow": "clip",
           "lineClamp": "none",
@@ -278,7 +284,7 @@
     }
   },
   "timings": {
-    "reportMs": 2,
-    "batchMs": 986
+    "reportMs": 5,
+    "batchMs": 1201
   }
 }

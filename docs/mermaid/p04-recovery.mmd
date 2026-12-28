@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant S as runScenarios
+  participant C as capture
+  participant R as runRules
+  participant P as plugin.run
+  participant W as writeReport
+  S->>C: 场景 1，页面不存在
+  C-->>S: failed，记录加载阶段
+  S->>C: 场景 2，页面可用
+  C-->>S: 返回采集快照
+  S->>R: 执行启用的规则
+  loop 按注册顺序逐条执行
+    R->>P: 传入上下文和参数
+    P-->>R: 返回问题或抛出参数错误
+  end
+  R-->>S: partial，保留其他规则结果
+  S->>W: 汇总场景与错误明细

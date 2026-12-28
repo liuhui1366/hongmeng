@@ -38,12 +38,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 238,
-        "waitMs": 192,
-        "collectMs": 11,
-        "screenshotMs": 48,
-        "rulesMs": 1,
-        "totalMs": 501
+        "loadMs": 374,
+        "waitMs": 210,
+        "collectMs": 19,
+        "screenshotMs": 49,
+        "rulesMs": 2,
+        "totalMs": 670
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -91,6 +91,7 @@
               "scrollableAxes": []
             },
             "tolerance": 0,
+            "scrollAccess": {},
             "overflow": {
               "top": 0,
               "right": 24,
@@ -104,6 +105,7 @@
           },
           "threshold": 0,
           "unit": "CSS px",
+          "level": "error",
           "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
           "ruleId": "layout-overflow"
         },
@@ -119,13 +121,17 @@
             "clientWidth": 180,
             "clientHeight": 34,
             "scrollWidth": 180,
-            "scrollHeight": 48
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 11
+            }
           },
           "threshold": null,
           "unit": "CSS px",
           "direction": "vertical",
           "level": "error",
-          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "reason": "文本内容被裁切：纵向 11 CSS px 超出可见区，且未设置允许省略",
           "whiteSpace": "normal",
           "textOverflow": "clip",
           "lineClamp": "none",
@@ -180,7 +186,7 @@
     }
   },
   "timings": {
-    "reportMs": 2,
-    "batchMs": 713
+    "reportMs": 4,
+    "batchMs": 1007
   }
 }

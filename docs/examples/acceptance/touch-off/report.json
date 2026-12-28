@@ -35,12 +35,12 @@
         "id": "normal-only"
       },
       "timings": {
-        "loadMs": 221,
-        "waitMs": 194,
-        "collectMs": 11,
-        "screenshotMs": 41,
+        "loadMs": 399,
+        "waitMs": 833,
+        "collectMs": 18,
+        "screenshotMs": 58,
         "rulesMs": 1,
-        "totalMs": 478
+        "totalMs": 1324
       },
       "screenshot": "screenshots/normal-only.png",
       "status": "ok",
@@ -91,12 +91,12 @@
         "id": "defect-only"
       },
       "timings": {
-        "loadMs": 144,
-        "waitMs": 192,
-        "collectMs": 9,
-        "screenshotMs": 48,
+        "loadMs": 221,
+        "waitMs": 193,
+        "collectMs": 15,
+        "screenshotMs": 87,
         "rulesMs": 1,
-        "totalMs": 404
+        "totalMs": 539
       },
       "screenshot": "screenshots/defect-only.png",
       "status": "ok",
@@ -125,6 +125,7 @@
               "scrollableAxes": []
             },
             "tolerance": 0,
+            "scrollAccess": {},
             "overflow": {
               "top": 0,
               "right": 24,
@@ -138,6 +139,7 @@
           },
           "threshold": 0,
           "unit": "CSS px",
+          "level": "error",
           "reason": "右侧溢出 24 CSS px；超过容器 :root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(2) > :nth-child(2) > :nth-child(1) 的边界（容差 0 CSS px）",
           "ruleId": "layout-overflow"
         },
@@ -227,13 +229,17 @@
             "clientWidth": 180,
             "clientHeight": 34,
             "scrollWidth": 180,
-            "scrollHeight": 48
+            "scrollHeight": 48,
+            "textOverflowPx": {
+              "x": 0,
+              "y": 11
+            }
           },
           "threshold": null,
           "unit": "CSS px",
           "direction": "vertical",
           "level": "error",
-          "reason": "文本内容被裁切：纵向 14 CSS px 超出可见区，且未设置允许省略",
+          "reason": "文本内容被裁切：纵向 11 CSS px 超出可见区，且未设置允许省略",
           "whiteSpace": "normal",
           "textOverflow": "clip",
           "lineClamp": "none",
@@ -288,7 +294,7 @@
     }
   },
   "timings": {
-    "reportMs": 3,
-    "batchMs": 1079
+    "reportMs": 6,
+    "batchMs": 2264
   }
 }

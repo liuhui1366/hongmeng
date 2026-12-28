@@ -1,6 +1,6 @@
 # 成员 C 模块设计与交接（触控、文字截断、报告）
 
-对应 `P04详细分工计划书.md` 第六节与第十节 2.4—2.7 的 C 部分。本稿覆盖当前代码与验证结果，作为后续并入设计文档的素材。
+对应 `P04详细分工计划书.md` 第六节与第十节 2.4—2.7 的 C 部分。本稿保留模块细节，已汇入[完整设计文档](P04项目组-赛道一-开发设计文档.pdf)。
 
 ## 1. 模块与文件
 
@@ -11,7 +11,7 @@
 | `src/report/report.mjs` | 正式报告 `writeReport`：HTML + JSON + captures 落盘、汇总、筛选、截图标注；兼容 B 的 `layout-overflow` 测量结构 |
 | `fixtures/text.html`、`config/text.json` | 文字截断正反例页面与场景配置 |
 | `tests/rules/touch.test.mjs`、`tests/rules/text.test.mjs`、`tests/report/report.test.mjs` | C 的规则与报告单元测试 |
-| `scan.mjs`（A/B 已合入 main 后，C 追加接入改动） | 注册 `textRule`（与 `touchRule`、`overflowRule` 并列），报告回调改为 `writeReport` |
+| `scanner.mjs` 和 `scan.mjs` | 默认启用触控、溢出、遮挡、文字四条规则，命令行调用 `writeReport` 生成报告 |
 | `package.json`、`README.md` | `test:rules` 合并 B/C 测试脚本与使用说明 |
 | `docs/C-设计文档-2.4-2.7.md` / `.docx`、`docs/images/c/`、`docs/mermaid/c-*.mmd` | 设计文档 2.4—2.7 供稿、UI 截图与图源（供 D 汇编） |
 
@@ -19,27 +19,27 @@
 
 ### 2.1 触控目标过小（`small-touch-target`）
 
-- 输入：`elements[]`（A 的 `readPage` 产出）。判定：`interactive && visible && !disabled && (bounds.width < minSize || bounds.height < minSize)`。
+- 对可见、可交互且未禁用的目标，检查 `touchBounds ?? bounds` 的宽高，任一边小于 `minSize` 就报告。
 - 参数：`minSize` 默认 44 CSS px，必须为正有限数，否则抛错。
 - 输出字段：`selector / bounds / measured{width,height} / threshold / unit:'CSS px' / kind:'width'|'height'|'both' / level:'error' / reason`。`kind` 说明触发的是宽、高还是两者。
 - 边界：43×44 报、44×44 不报、44×43 报；隐藏、禁用、非交互不报；无 `bounds` 的元素跳过。
-- 局限：只度量输入矩形（盒模型），命中区域（padding、伪元素、事件代理放大）看不到；`inline` 元素尺寸不可靠。
+- 以 `bounds` 保留原始矩形。对可定位的绝对定位伪元素，候选框须包住目标，且扩展区域的中心及周边九点均命中才采用 `touchBounds`。复杂变换与事件代理仍需复核。
 
 ### 2.2 非预期文字截断（`unexpected-text-truncation`）
 
 先排除 hasText 为 false 的元素，再使用 textMetrics 判断。旧版采集缺少该字段时沿用几何判断，不读取正文。
 
 1. 可见元素且 `hasText !== false`、`textMetrics` 存在；`clientWidth > 0 && clientHeight > 0`（跳过 inline/零尺寸）。
-2. 溢出：`scrollWidth - clientWidth > tolerance`（横向）或 `scrollHeight - clientHeight > tolerance`（纵向），`tolerance` 默认 1 CSS px；且对应 `overflowX/Y ∈ {hidden, clip}`。`auto/scroll/visible` 不算"被裁掉看不见"。
-3. 是否设计允许：`line-clamp` 数值 > 0 且纵向裁切 → 允许；`white-space: nowrap|pre` 且 `text-overflow: ellipsis` 且横向裁切 → 允许。允许项输出 `level:'info'`（报告里折叠显示、不计入问题数），可用 `includeInfo:false` 关闭；其余输出 `level:'error'`。
+2. 分别计算横纵方向的内容尺寸差。差值超过 `tolerance`（默认 1 CSS px）且对应方向为 `hidden` 或 `clip` 时，再核对 `textOverflowPx`。有文字片段测量时，还要求该方向的文字越界量超过容差。
+3. 单行 `nowrap` 或 `pre` 配合 `ellipsis` 允许横向省略，正数 `line-clamp` 允许纵向截行。所有裁切方向都符合设计时输出 `info`，可用 `includeInfo:false` 关闭。若任一方向意外裁切，仍报告 `error`。
 
-输出字段：`selector / bounds / measured{clientWidth,clientHeight,scrollWidth,scrollHeight} / unit:'CSS px' / direction:'horizontal'|'vertical'|'both' / level / reason / whiteSpace / textOverflow / lineClamp`，附带 `visibleBounds`；若驱动以后提供 `text` 会一并带上。
+输出字段：`selector / bounds / measured{clientWidth,clientHeight,scrollWidth,scrollHeight,textOverflowPx?} / unit:'CSS px' / direction:'horizontal'|'vertical'|'both' / level / reason / whiteSpace / textOverflow / lineClamp`，附带 `visibleBounds`。
 
 **判定范围**：
-- 纯图形容器不会触发文字裁切。混排内容仍需结合截图确认实际裁切对象。
+- 快照只保存可渲染文字是否存在和片段的越界距离，既过滤纯图形，又区分装饰带与文字本身越界。正文不会写入快照。
 - 可在采集文件的 clippedBy 中查看最近裁剪祖先。本规则只判断元素自身的裁切。
 - 不检查 `display`，只能靠 `clientWidth/Height > 0` 排除 inline；
-- 阈值容差与"设计允许"的判定是工程初值，最终需结合 D 的标注样例评估（正反例见 `config/text.json`）。
+- 当前回归按默认容差、44 CSS px 触控阈值和允许省略配置复测。详见 [原始标签与复测口径](D-独立评估与源码追踪.md)。
 
 ## 3. 正式报告 `writeReport({ runs, config, outputDir, started })`
 
@@ -72,16 +72,17 @@ npm run scan -- config/save.json
 npm run scan -- config/text.json
 ```
 
-当前分支（已基于 A+B 合入后的 `main` `b957e26` 变基）实测：`smoke` 通过；`test:driver` 8 项通过；`test:rules` 25 项通过（含 B 的 runner/overflow 与 C 的 10 项）；`tests/demo.test.mjs` 2 项通过；`config/save.json` 输出窄屏 1 条/宽屏 0 条；`config/layout.json` 缺陷 1 条、正常 0 条、可滚动 0 条；`config/text.json` 输出 2 条问题 + 2 条设计允许信息；`config/demo.json` 异常组 3 条（触控/溢出/文字）、正常组 0 条；`config/recovery.json` 如设计超时后继续执行（退出码 1）。
+当前 `npm run test:all` 完成冒烟检查和 69 项自动化测试。[综合页验收](examples/acceptance/full/report.json)在桌面、窄屏、仅正常、仅异常分别报告 4、4、0、4 条。`config/text.json` 报告两条缺陷和两条设计允许信息。
 
-## 6. 后续工作（第 6 天设计文档素材）
+## 6. 已归档的设计和演示材料
 
-- 2.4 模块功能描述：触控/文字规则与报告模块的标识、类型、目的、功能、处理，以及调用关系图。
-- 2.5 业务/实现流程：查看问题与导出报告用例的顺序图。
-- 2.6 调用接口/提供接口清单（本文件第 4 节可改写为表格）。
-- 2.7 UI 设计：候选版报告截图，标注筛选区、问题列表、截图定位、运行失败提示。
-- 视频脚本：分工 → 输入场景 → 自动检测 → 缺陷定位 → 实验结果；报告截图交 B 用于答辩 PPT。
+- [设计供稿](C-设计文档-2.4-2.7.md)含 2.4 模块实体、2.5 时序、2.6 接口和 2.7 界面，附[可编辑版](C-设计文档-2.4-2.7.docx)。
+- [视频和分镜](C-项目视频录制流程.md)演示场景筛选、错误定位、回归和性能结果。
+- [部分失败报告](examples/acceptance/overlap-error/index.html)保留触控、溢出和文字结果。[页面缺失报告](examples/acceptance/load-failure/index.html)分别显示失败和继续执行的场景。
+- [390 像素宽的报告](images/c/2-7-report-narrow.png)选中了 `defect-only` 和“非预期遮挡”。顶部保留整批 12 条问题，当前卡片展示 4 条中的 1 条，截图仅保留对应的红框。
 
-## 四规则报告与回归
+## 7. 四规则报告与回归
 
-运行 `npm run test:rules`。真实浏览器中 80 px 宽的纯图形容器包含宽 100 px 的子块，只有同页的超长标题触发文字截断。非预期遮挡报告按遮挡元素列出命中点数，比例按受阻点除以采样点计算。
+用 `npm run check:offline` 打开已归档的本地 HTML。脚本在浏览器断网状态下验证按钮操作、图片解码、附件路径、卡片计数、规则错误、问题与截图红框，并检查页面是否出现横向滚动。运行结果保存在 `artifacts/offline/summary.json`，可与[归档记录](examples/offline/summary.json)对照。
+
+运行 `npm run test:rules`。真实浏览器中，80 px 宽的纯图形容器包含宽 100 px 的子块，只有同页的超长标题触发文字截断。非预期遮挡报告按遮挡元素列出命中点数，比例按受阻点数除以实际采样点数计算。

@@ -1,0 +1,305 @@
+{
+  "passed": true,
+  "labelSetId": "p04-independent-ground-truth-v1",
+  "configPath": "tests/cases/evaluation.config.json",
+  "labelsPath": "tests/labels/ground-truth.json",
+  "rounds": 5,
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "155.0.4283.45",
+    "os": "win32",
+    "node": "v24.18.0"
+  },
+  "consistency": {
+    "allRoundsIdentical": true,
+    "jaccardSimilarity": 1,
+    "findingsPerRound": [
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "infoPerRound": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "timings": {
+    "medianBatchMs": 1160,
+    "minBatchMs": 1135,
+    "maxBatchMs": 1171,
+    "medianReportMs": 4,
+    "medianStageSumMs": {
+      "loadMs": 858,
+      "waitMs": 800,
+      "collectMs": 54,
+      "screenshotMs": 195,
+      "rulesMs": 1
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "batchMs": 1154,
+        "reportMs": 4,
+        "findings": 23,
+        "info": 4,
+        "consistentWithRound1": true,
+        "stageSumMs": {
+          "loadMs": 777,
+          "waitMs": 808,
+          "collectMs": 56,
+          "screenshotMs": 195,
+          "rulesMs": 1,
+          "sceneTotalMs": 1889
+        },
+        "perScenarioMs": {
+          "portal-desktop": 519,
+          "portal-split": 512,
+          "portal-mobile": 418,
+          "boundary-standard": 440
+        }
+      },
+      {
+        "round": 2,
+        "batchMs": 1160,
+        "reportMs": 4,
+        "findings": 23,
+        "info": 4,
+        "consistentWithRound1": true,
+        "stageSumMs": {
+          "loadMs": 880,
+          "waitMs": 780,
+          "collectMs": 53,
+          "screenshotMs": 180,
+          "rulesMs": 1,
+          "sceneTotalMs": 1942
+        },
+        "perScenarioMs": {
+          "portal-desktop": 530,
+          "portal-split": 538,
+          "portal-mobile": 421,
+          "boundary-standard": 453
+        }
+      },
+      {
+        "round": 3,
+        "batchMs": 1164,
+        "reportMs": 4,
+        "findings": 23,
+        "info": 4,
+        "consistentWithRound1": true,
+        "stageSumMs": {
+          "loadMs": 858,
+          "waitMs": 800,
+          "collectMs": 52,
+          "screenshotMs": 198,
+          "rulesMs": 1,
+          "sceneTotalMs": 1955
+        },
+        "perScenarioMs": {
+          "portal-desktop": 550,
+          "portal-split": 524,
+          "portal-mobile": 435,
+          "boundary-standard": 446
+        }
+      },
+      {
+        "round": 4,
+        "batchMs": 1135,
+        "reportMs": 4,
+        "findings": 23,
+        "info": 4,
+        "consistentWithRound1": true,
+        "stageSumMs": {
+          "loadMs": 793,
+          "waitMs": 812,
+          "collectMs": 54,
+          "screenshotMs": 180,
+          "rulesMs": 1,
+          "sceneTotalMs": 1884
+        },
+        "perScenarioMs": {
+          "portal-desktop": 517,
+          "portal-split": 508,
+          "portal-mobile": 415,
+          "boundary-standard": 444
+        }
+      },
+      {
+        "round": 5,
+        "batchMs": 1171,
+        "reportMs": 4,
+        "findings": 23,
+        "info": 4,
+        "consistentWithRound1": true,
+        "stageSumMs": {
+          "loadMs": 926,
+          "waitMs": 769,
+          "collectMs": 56,
+          "screenshotMs": 220,
+          "rulesMs": 1,
+          "sceneTotalMs": 2042
+        },
+        "perScenarioMs": {
+          "portal-desktop": 545,
+          "portal-split": 509,
+          "portal-mobile": 515,
+          "boundary-standard": 473
+        }
+      }
+    ]
+  },
+  "accuracy": {
+    "overall": {
+      "tp": 20,
+      "fp": 3,
+      "fn": 1,
+      "tn": 24,
+      "duplicates": 0,
+      "infoCount": 4,
+      "unexecutedLabels": 0,
+      "labeledPositives": 21,
+      "labeledNegatives": 27,
+      "totalLabels": 48,
+      "falseDiscoveryRatePercent": 13.04,
+      "falsePositiveRatePercent": 11.11,
+      "missRatePercent": 4.76,
+      "precisionPercent": 86.96,
+      "recallPercent": 95.24,
+      "f1Percent": 90.91
+    },
+    "perRule": [
+      {
+        "ruleId": "small-touch-target",
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 6,
+        "duplicates": 0,
+        "infoCount": 0,
+        "unexecutedLabels": 0,
+        "labeledPositives": 5,
+        "labeledNegatives": 7,
+        "falseDiscoveryRatePercent": 16.67,
+        "falsePositiveRatePercent": 14.29,
+        "missRatePercent": 0,
+        "precisionPercent": 83.33,
+        "recallPercent": 100,
+        "f1Percent": 90.91
+      },
+      {
+        "ruleId": "layout-overflow",
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 6,
+        "duplicates": 0,
+        "infoCount": 0,
+        "unexecutedLabels": 0,
+        "labeledPositives": 5,
+        "labeledNegatives": 7,
+        "falseDiscoveryRatePercent": 16.67,
+        "falsePositiveRatePercent": 14.29,
+        "missRatePercent": 0,
+        "precisionPercent": 83.33,
+        "recallPercent": 100,
+        "f1Percent": 90.91
+      },
+      {
+        "ruleId": "unexpected-overlap",
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "tn": 6,
+        "duplicates": 0,
+        "infoCount": 0,
+        "unexecutedLabels": 0,
+        "labeledPositives": 6,
+        "labeledNegatives": 6,
+        "falseDiscoveryRatePercent": 0,
+        "falsePositiveRatePercent": 0,
+        "missRatePercent": 16.67,
+        "precisionPercent": 100,
+        "recallPercent": 83.33,
+        "f1Percent": 90.91
+      },
+      {
+        "ruleId": "unexpected-text-truncation",
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "tn": 6,
+        "duplicates": 0,
+        "infoCount": 4,
+        "unexecutedLabels": 0,
+        "labeledPositives": 5,
+        "labeledNegatives": 7,
+        "falseDiscoveryRatePercent": 16.67,
+        "falsePositiveRatePercent": 14.29,
+        "missRatePercent": 0,
+        "precisionPercent": 83.33,
+        "recallPercent": 100,
+        "f1Percent": 90.91
+      }
+    ]
+  },
+  "discrepancies": {
+    "falsePositives": [
+      {
+        "labelId": "L-TOUCH-12",
+        "scenarioId": "boundary-standard",
+        "ruleId": "small-touch-target",
+        "selector": "#lim-pseudo-touch",
+        "source": "labeled-negative",
+        "rationale": "按钮视觉盒为 28×28 CSS px，但已通过 ::after { inset: -10px } 将实际点击热区扩展至 48×48 CSS px，人工实测触控正常。",
+        "actualReason": "触控区域宽度和高度均低于配置阈值"
+      },
+      {
+        "labelId": "L-OVERFLOW-12",
+        "scenarioId": "boundary-standard",
+        "ruleId": "layout-overflow",
+        "selector": "#lim-nested-overflow",
+        "source": "labeled-negative",
+        "rationale": "虽然直接父层 #lim-mid-wrap 未设滚动，但外层祖先 #lim-outer-scroll 已设 overflow-x:auto 可完整横向滚动查看，人工判定无溢出缺陷。",
+        "actualReason": "右侧溢出 140 CSS px；超过容器 #lim-mid-wrap 的边界（容差 0 CSS px）"
+      },
+      {
+        "labelId": "L-TEXT-12",
+        "scenarioId": "boundary-standard",
+        "ruleId": "unexpected-text-truncation",
+        "selector": "#lim-mixed-card",
+        "source": "labeled-negative",
+        "rationale": "图文混排卡片内“服务正常”四个字完整可见，超出 200px 被裁切的仅是顶部 268px 装饰色带，人工判定无文字截断。",
+        "actualReason": "文本内容被裁切：横向 70 CSS px 超出可见区，且未设置允许省略"
+      }
+    ],
+    "falseNegatives": [
+      {
+        "labelId": "L-OVERLAP-06",
+        "scenarioId": "boundary-standard",
+        "ruleId": "unexpected-overlap",
+        "selector": "#lim-edge-overlap-btn",
+        "category": "boundary",
+        "rationale": "侧贴浮层 #lim-edge-blocker 覆盖按钮最右侧 32×48 CSS px（16% 宽度）并拦截该区点击，属于非预期边缘遮挡。"
+      }
+    ],
+    "duplicates": [],
+    "unexecuted": []
+  },
+  "regressionCheck": {
+    "verified": true,
+    "selector": "#bnd-pure-graphic",
+    "baselineCommit": "3e09615",
+    "fixedCommit": "876af5c",
+    "hasText": false,
+    "clientWidth": 78,
+    "scrollWidth": 116,
+    "legacyWouldAlert": true,
+    "currentAlerts": false
+  }
+}

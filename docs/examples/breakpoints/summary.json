@@ -1,0 +1,220 @@
+{
+  "configPath": "tests/breakpoints/scenarios.json",
+  "labelsPath": "tests/breakpoints/expectations.json",
+  "environment": {
+    "mode": "browser-viewport",
+    "browser": "msedge",
+    "version": "155.0.4283.45",
+    "os": "win32",
+    "node": "v24.18.0"
+  },
+  "passed": true,
+  "results": [
+    {
+      "scenarioId": "w599-h539",
+      "viewport": {
+        "width": 599,
+        "height": 539
+      },
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "scenarioId": "w600-h539",
+      "viewport": {
+        "width": 600,
+        "height": 539
+      },
+      "expected": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "scenarioId": "w601-h539",
+      "viewport": {
+        "width": 601,
+        "height": 539
+      },
+      "expected": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "scenarioId": "w599-h540",
+      "viewport": {
+        "width": 599,
+        "height": 540
+      },
+      "expected": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "scenarioId": "w600-h540",
+      "viewport": {
+        "width": 600,
+        "height": 540
+      },
+      "expected": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "scenarioId": "w601-h540",
+      "viewport": {
+        "width": 601,
+        "height": 540
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "overall": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "tn": 13,
+    "duplicates": 0,
+    "infoCount": 0,
+    "unexecutedLabels": 0,
+    "labeledPositives": 11,
+    "labeledNegatives": 13,
+    "totalLabels": 24,
+    "falseDiscoveryRatePercent": 0,
+    "falsePositiveRatePercent": 0,
+    "missRatePercent": 0,
+    "precisionPercent": 100,
+    "recallPercent": 100,
+    "f1Percent": 100
+  },
+  "perRule": [
+    {
+      "ruleId": "small-touch-target",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "duplicates": 0,
+      "infoCount": 0,
+      "unexecutedLabels": 0,
+      "labeledPositives": 4,
+      "labeledNegatives": 2,
+      "falseDiscoveryRatePercent": 0,
+      "falsePositiveRatePercent": 0,
+      "missRatePercent": 0,
+      "precisionPercent": 100,
+      "recallPercent": 100,
+      "f1Percent": 100
+    },
+    {
+      "ruleId": "layout-overflow",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "duplicates": 0,
+      "infoCount": 0,
+      "unexecutedLabels": 0,
+      "labeledPositives": 2,
+      "labeledNegatives": 4,
+      "falseDiscoveryRatePercent": 0,
+      "falsePositiveRatePercent": 0,
+      "missRatePercent": 0,
+      "precisionPercent": 100,
+      "recallPercent": 100,
+      "f1Percent": 100
+    },
+    {
+      "ruleId": "unexpected-overlap",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "duplicates": 0,
+      "infoCount": 0,
+      "unexecutedLabels": 0,
+      "labeledPositives": 2,
+      "labeledNegatives": 4,
+      "falseDiscoveryRatePercent": 0,
+      "falsePositiveRatePercent": 0,
+      "missRatePercent": 0,
+      "precisionPercent": 100,
+      "recallPercent": 100,
+      "f1Percent": 100
+    },
+    {
+      "ruleId": "unexpected-text-truncation",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "duplicates": 0,
+      "infoCount": 0,
+      "unexecutedLabels": 0,
+      "labeledPositives": 3,
+      "labeledNegatives": 3,
+      "falseDiscoveryRatePercent": 0,
+      "falsePositiveRatePercent": 0,
+      "missRatePercent": 0,
+      "precisionPercent": 100,
+      "recallPercent": 100,
+      "f1Percent": 100
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "browserVersion": "155.0.4283.45",
+  "widths": [
+    320,
+    360,
+    390,
+    768,
+    1280
+  ],
+  "workshopViews": 6,
+  "filterChecks": 350,
+  "externalRequests": 0,
+  "reports": [
+    {
+      "dir": "docs/examples/acceptance/full",
+      "checks": 55
+    },
+    {
+      "dir": "docs/examples/acceptance/touch-off",
+      "checks": 35
+    },
+    {
+      "dir": "docs/examples/acceptance/load-failure",
+      "checks": 35
+    },
+    {
+      "dir": "docs/examples/acceptance/rule-error",
+      "checks": 30
+    },
+    {
+      "dir": "docs/examples/acceptance/overlap-off",
+      "checks": 35
+    },
+    {
+      "dir": "docs/examples/acceptance/overlap-error",
+      "checks": 30
+    },
+    {
+      "dir": "docs/examples/acceptance/overlap-allowed",
+      "checks": 30
+    },
+    {
+      "dir": "docs/examples/evaluation/round-1",
+      "checks": 45
+    },
+    {
+      "dir": "docs/examples/breakpoints",
+      "checks": 55
+    }
+  ]
+}

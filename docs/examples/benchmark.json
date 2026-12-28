@@ -4,9 +4,9 @@
   "environment": {
     "mode": "browser-viewport",
     "browser": "msedge",
-    "version": "159.0.4402.72",
+    "version": "155.0.4283.45",
     "os": "win32",
-    "node": "v20.15.0"
+    "node": "v24.18.0"
   },
   "scenarios": [
     {
@@ -101,127 +101,127 @@
     {
       "round": 1,
       "concurrency": 1,
-      "batchMs": 3727,
-      "reportMs": 17,
+      "batchMs": 2414,
+      "reportMs": 12,
       "sceneMs": {
-        "desktop-pairs": 1320,
-        "mobile-pairs": 819,
-        "normal-only": 687,
-        "defect-only": 544
+        "desktop-pairs": 678,
+        "mobile-pairs": 489,
+        "normal-only": 478,
+        "defect-only": 476
       }
     },
     {
       "round": 1,
       "concurrency": 2,
-      "batchMs": 3066,
-      "reportMs": 12,
+      "batchMs": 1853,
+      "reportMs": 8,
       "sceneMs": {
-        "desktop-pairs": 1611,
-        "mobile-pairs": 1790,
-        "normal-only": 910,
-        "defect-only": 942
+        "desktop-pairs": 836,
+        "mobile-pairs": 846,
+        "normal-only": 692,
+        "defect-only": 693
       }
     },
     {
       "round": 2,
       "concurrency": 2,
-      "batchMs": 3125,
-      "reportMs": 20,
+      "batchMs": 1778,
+      "reportMs": 7,
       "sceneMs": {
-        "desktop-pairs": 1607,
-        "mobile-pairs": 1621,
-        "normal-only": 966,
-        "defect-only": 1050
+        "desktop-pairs": 814,
+        "mobile-pairs": 826,
+        "normal-only": 678,
+        "defect-only": 654
       }
     },
     {
       "round": 2,
       "concurrency": 1,
-      "batchMs": 3564,
-      "reportMs": 14,
+      "batchMs": 2447,
+      "reportMs": 10,
       "sceneMs": {
-        "desktop-pairs": 1372,
-        "mobile-pairs": 675,
-        "normal-only": 576,
-        "defect-only": 554
+        "desktop-pairs": 672,
+        "mobile-pairs": 484,
+        "normal-only": 492,
+        "defect-only": 487
       }
     },
     {
       "round": 3,
       "concurrency": 1,
-      "batchMs": 3663,
-      "reportMs": 15,
+      "batchMs": 2572,
+      "reportMs": 10,
       "sceneMs": {
-        "desktop-pairs": 1400,
-        "mobile-pairs": 686,
-        "normal-only": 577,
-        "defect-only": 600
+        "desktop-pairs": 679,
+        "mobile-pairs": 499,
+        "normal-only": 533,
+        "defect-only": 542
       }
     },
     {
       "round": 3,
       "concurrency": 2,
-      "batchMs": 2978,
-      "reportMs": 15,
+      "batchMs": 1904,
+      "reportMs": 7,
       "sceneMs": {
-        "desktop-pairs": 1741,
-        "mobile-pairs": 1752,
-        "normal-only": 748,
-        "defect-only": 842
+        "desktop-pairs": 857,
+        "mobile-pairs": 869,
+        "normal-only": 699,
+        "defect-only": 699
       }
     },
     {
       "round": 4,
       "concurrency": 2,
-      "batchMs": 2746,
-      "reportMs": 11,
+      "batchMs": 1896,
+      "reportMs": 7,
       "sceneMs": {
-        "desktop-pairs": 1447,
-        "mobile-pairs": 1648,
-        "normal-only": 833,
-        "defect-only": 717
+        "desktop-pairs": 884,
+        "mobile-pairs": 895,
+        "normal-only": 700,
+        "defect-only": 701
       }
     },
     {
       "round": 4,
       "concurrency": 1,
-      "batchMs": 3291,
-      "reportMs": 15,
+      "batchMs": 2430,
+      "reportMs": 25,
       "sceneMs": {
-        "desktop-pairs": 1225,
-        "mobile-pairs": 559,
-        "normal-only": 632,
-        "defect-only": 532
+        "desktop-pairs": 651,
+        "mobile-pairs": 484,
+        "normal-only": 509,
+        "defect-only": 470
       }
     },
     {
       "round": 5,
       "concurrency": 1,
-      "batchMs": 3924,
-      "reportMs": 13,
+      "batchMs": 2470,
+      "reportMs": 16,
       "sceneMs": {
-        "desktop-pairs": 1697,
-        "mobile-pairs": 674,
-        "normal-only": 588,
-        "defect-only": 550
+        "desktop-pairs": 676,
+        "mobile-pairs": 510,
+        "normal-only": 490,
+        "defect-only": 486
       }
     },
     {
       "round": 5,
       "concurrency": 2,
-      "batchMs": 2854,
-      "reportMs": 14,
+      "batchMs": 1791,
+      "reportMs": 9,
       "sceneMs": {
-        "desktop-pairs": 1576,
-        "mobile-pairs": 1809,
-        "normal-only": 777,
-        "defect-only": 660
+        "desktop-pairs": 835,
+        "mobile-pairs": 823,
+        "normal-only": 684,
+        "defect-only": 661
       }
     }
   ],
   "medianBatchMs": {
-    "serialMs": 3663,
-    "parallelMs": 2978
+    "serialMs": 2447,
+    "parallelMs": 1853
   },
-  "reductionPercent": 18.7
+  "reductionPercent": 24.3
 }

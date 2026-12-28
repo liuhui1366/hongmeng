@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "source": "desktop-browser-offline",
+  "browserVersion": "155.0.4283.45",
+  "records": [
+    {
+      "passed": true,
+      "mode": "normal",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 4,
+      "findings": []
+    },
+    {
+      "passed": true,
+      "mode": "defect",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 4,
+      "findings": [
+        {
+          "selector": "#overflow-defect",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#overlap-defect",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#touch-defect",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#text-defect",
+          "ruleId": "unexpected-text-truncation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "mode": "all",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 8,
+      "findings": [
+        {
+          "selector": "#overflow-defect",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#overlap-defect",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#touch-defect",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#text-defect",
+          "ruleId": "unexpected-text-truncation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "mode": "normal",
+      "viewport": {
+        "width": 390,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 4,
+      "findings": []
+    },
+    {
+      "passed": true,
+      "mode": "defect",
+      "viewport": {
+        "width": 390,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 4,
+      "findings": [
+        {
+          "selector": "#overflow-defect",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#overlap-defect",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#touch-defect",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#text-defect",
+          "ruleId": "unexpected-text-truncation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "mode": "all",
+      "viewport": {
+        "width": 390,
+        "height": 720
+      },
+      "devicePixelRatio": 1,
+      "declaredWindowMode": "desktop",
+      "samples": 8,
+      "findings": [
+        {
+          "selector": "#overflow-defect",
+          "ruleId": "layout-overflow"
+        },
+        {
+          "selector": "#overlap-defect",
+          "ruleId": "unexpected-overlap"
+        },
+        {
+          "selector": "#touch-defect",
+          "ruleId": "small-touch-target"
+        },
+        {
+          "selector": "#text-defect",
+          "ruleId": "unexpected-text-truncation"
+        }
+      ]
+    }
+  ],
+  "rejectedIncomplete": true,
+  "rejectedAltered": true,
+  "interruptedOnResize": true
+}
