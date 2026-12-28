@@ -10,7 +10,8 @@
   .box > * { margin: 0; }
   .truncate { height: 44px; overflow: hidden; }
   .hard-cut { white-space: nowrap; overflow: hidden; }
-  .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Keep the larger heading's line box tall enough to isolate horizontal ellipsis. */
+  .ellipsis { line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .scroll { height: 44px; overflow-y: auto; }
 </style>

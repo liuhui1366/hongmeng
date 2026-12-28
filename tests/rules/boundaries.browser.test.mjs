@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { launchBrowser } from '../../src/driver/browser.mjs';
 import { readPage } from '../../src/driver/dom.mjs';
 import { overflowRule } from '../../src/rules/overflow.mjs';
@@ -107,4 +108,22 @@ test('distinguishes uncovered clip-path corners and allowlisted modal children w
   `, 'button');
   assert.deepEqual(ids(overlapRule.run(data)), ['#behind']);
   assert.deepEqual(overlapRule.run(data, { allowedOccluders: ['#dialog'] }), []);
+});
+
+test('text demo separates two real errors from intended ellipsis and clamp without hiding a second clipped axis', async t => {
+  const fixture = await readFile(new URL('../../fixtures/text.html', import.meta.url), 'utf8');
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 } });
+  t.after(() => page.close());
+  await page.setContent(fixture);
+  const context = await page.evaluate(readPage, { selectors: '#truncate, #cut, #ellipsis, #clamp, #scroll' });
+  const findings = textRule.run(context);
+  assert.deepEqual(ids(findings.filter(f => f.level === 'error')), ['#truncate', '#cut']);
+  assert.deepEqual(ids(findings.filter(f => f.level === 'info')), ['#ellipsis', '#clamp']);
+  const short = await sample(t, `
+    <div class="target" style="font:18px/28px sans-serif; width:80px; height:9px;
+      overflow:hidden; white-space:nowrap; text-overflow:ellipsis">deliberately too tall and too wide</div>
+  `);
+  const [clipped] = textRule.run(short);
+  assert.equal(clipped.direction, 'both');
+  assert.equal(clipped.level, 'error');
 });
