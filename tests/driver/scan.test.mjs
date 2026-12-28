@@ -150,24 +150,42 @@ test('concurrency is bounded, opt-in and preserves order after a failure', async
   assert.match(result.runs[1].error, /expected failure/);
 });
 
-test('offline demo report filters overlap findings by scenario and restores all four rules', async () => {
+test('offline report fits narrow screens and filters findings, counts and highlights together', async () => {
   const dir = join(outputDir, 'demo-report');
   execFileSync(process.execPath, ['scan.mjs', 'config/demo.json', dir], { timeout: 90000 });
   const page = await browser.newPage();
   try {
+    await page.context().setOffline(true);
     await page.goto(pathToFileURL(join(dir, 'index.html')).href);
     const cards = page.locator('.card:visible');
     const issues = page.locator('.finding:visible');
+    const boxes = page.locator('.box:visible');
     assert.equal(await cards.count(), 4);
     assert.equal(await issues.count(), 12);
+    assert.equal(await boxes.count(), 12);
+    await page.locator('.config summary').click();
+    for (const width of [320, 390, 480, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const within = await page.locator('#filter-rule').evaluate(select =>
+        select.getBoundingClientRect().right <= select.closest('.filters').getBoundingClientRect().right);
+      assert.ok(within, 'rule picker extends beyond the filters at ' + width);
+    }
+    await page.locator('.config summary').click();
     await page.selectOption('#filter-rule', 'unexpected-overlap');
     assert.deepEqual(await cards.evaluateAll(rows => rows.map(row => row.dataset.scenario)),
       ['desktop-pairs', 'mobile-pairs', 'defect-only']);
     assert.equal(await issues.count(), 3);
+    assert.equal(await boxes.count(), 3);
+    for (const title of await boxes.evaluateAll(nodes => nodes.map(node => node.title))) {
+      assert.match(title, /unexpected-overlap.*#overlap-defect/);
+    }
     for (const text of await issues.allTextContents()) assert.match(text, /#overlap-defect/);
     await page.selectOption('#filter-scenario', 'mobile-pairs');
     assert.equal(await cards.count(), 1);
     assert.equal(await issues.count(), 1);
+    assert.equal(await boxes.count(), 1);
+    assert.equal(await cards.locator('.badge').innerText(), '1 / 4 条问题');
     assert.equal(await cards.locator('img').evaluate(img => img.naturalWidth), 390);
     await page.selectOption('#filter-scenario', 'normal-only');
     assert.equal(await cards.count(), 0);
@@ -175,6 +193,8 @@ test('offline demo report filters overlap findings by scenario and restores all 
     await page.selectOption('#filter-scenario', '');
     await page.selectOption('#filter-rule', '');
     assert.equal(await issues.count(), 12);
+    assert.equal(await boxes.count(), 12);
+    assert.equal(await cards.first().locator('.badge').innerText(), '4 条问题');
     assert.equal(await page.locator('#empty-note').isVisible(), false);
   } finally {
     await page.close();

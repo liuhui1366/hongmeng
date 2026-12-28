@@ -10,6 +10,7 @@
     "benchmark": "node scripts/benchmark.mjs",
     "route-compare": "node scripts/route-compare.mjs",
     "evaluate": "node tests/evaluation/evaluate.mjs",
+    "check:breakpoints": "node scripts/check-breakpoints.mjs",
     "check:window": "node scripts/build-window-check.mjs --check && node scripts/check-window.mjs",
     "verify:window": "node scripts/verify-window.mjs",
     "scan": "node scan.mjs"

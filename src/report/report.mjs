@@ -80,7 +80,7 @@ function overlayBoxes(run) {
       const right = Math.min(width, b.x + b.width);
       const bottom = Math.min(height, b.y + b.height);
       if (right <= left || bottom <= top) return '';
-      return `<span class="box" style="left:${pct(left, width)}%;top:${pct(top, height)}%;`
+      return `<span class="box" data-rule="${escape(finding.ruleId ?? '')}" style="left:${pct(left, width)}%;top:${pct(top, height)}%;`
         + `width:${pct(right - left, width)}%;height:${pct(bottom - top, height)}%" `
         + `title="${escape(finding.ruleId ?? '')} · ${escape(finding.selector ?? '')}"></span>`;
     }).join('');
@@ -233,8 +233,9 @@ body{margin:0;padding:24px;background:#f5f7fa;color:#1f2937;font:14px/1.6 system
 h1{font-size:24px;margin:0 0 8px}
 .summary{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px;color:#374151}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:10px 14px}
-.filters label{display:inline-flex;gap:6px;align-items:center}
+.filters label{display:inline-flex;gap:6px;align-items:center;max-width:100%;white-space:nowrap}
 .filters select,.filters input{font:inherit}
+.filters select{min-width:0;text-overflow:ellipsis}
 main{max-width:1180px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:16px;overflow-wrap:anywhere}
 .card[hidden]{display:none}
@@ -264,8 +265,17 @@ summary{cursor:pointer}
 .rule-errors li[hidden]{display:none}
 .links{display:flex;gap:12px;margin:6px 0 0}
 a{color:#0369a1}
-pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:6px 0 0}
 .empty{max-width:1180px;margin:16px auto;color:#6b7280}
+@media(max-width:480px){
+  body{padding:12px}
+  h1{font-size:21px}
+  .filters{gap:8px 12px;padding:12px}
+  .filters .picker{width:100%}
+  .filters select{flex:1;min-height:44px;padding:0 6px;border:1px solid #b3c2d4;border-radius:6px;background:white;color:inherit}
+  .card{padding:12px}
+  .card header,.links{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -273,8 +283,8 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
   <h1>P04 · 多屏适配检查报告</h1>
   <div class="summary">${summaryText}</div>
   <div class="filters">
-    <label>场景 <select id="filter-scenario"><option value="">全部场景</option>${scenarioOptions}</select></label>
-    <label>规则 <select id="filter-rule"><option value="">全部规则</option>${ruleOptions}</select></label>
+    <label class="picker">场景 <select id="filter-scenario"><option value="">全部场景</option>${scenarioOptions}</select></label>
+    <label class="picker">规则 <select id="filter-rule"><option value="">全部规则</option>${ruleOptions}</select></label>
     <label><input type="checkbox" id="filter-failed"> 只看失败 / 部分失败</label>
     <span>显示 <b id="visible-count">${runs.length}</b> / ${runs.length} 个场景</span>
     <a href="report.json">批次 JSON</a>
@@ -302,6 +312,15 @@ pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
         item.hidden = !ok;
         if (ok) matched = true;
       });
+      Array.prototype.forEach.call(card.querySelectorAll('.allowed, .rule-errors'), function (group) {
+        group.hidden = !group.querySelector('li:not([hidden])');
+      });
+      var badge = card.querySelector('.badge.warn');
+      if (badge) {
+        var total = card.querySelectorAll('.finding.error').length;
+        var kept = card.querySelectorAll('.finding.error:not([hidden])').length;
+        badge.textContent = (rule.value ? kept + ' / ' : '') + total + ' 条问题';
+      }
       if (rule.value && card.dataset.status === 'ok' && !matched) visible = false;
       card.hidden = !visible;
       if (visible) shown += 1;
