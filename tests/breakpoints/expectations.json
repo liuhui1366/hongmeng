@@ -1,0 +1,16 @@
+{
+  "cases": [
+    { "ruleId": "layout-overflow", "selector": "#schedule", "basis": "两侧各留 32 px，宽 599 时可用 535 px，比日程条最小宽度少 1 px。" },
+    { "ruleId": "small-touch-target", "selector": "#save", "basis": "宽度不超过 600 时按钮高 43 px，其他宽度刚好 44 px。" },
+    { "ruleId": "unexpected-text-truncation", "selector": "#notice", "basis": "窗口高度为 539 时两行须知只留一行，不允许省略。" },
+    { "ruleId": "unexpected-overlap", "selector": "#book", "expectedOccluders": ["#badge"], "basis": "窗口同时窄且矮时限时标记拦截按钮右侧点击。" }
+  ],
+  "expected": {
+    "w599-h539": [true, true, true, true],
+    "w600-h539": [false, true, true, true],
+    "w601-h539": [false, false, true, false],
+    "w599-h540": [true, true, false, false],
+    "w600-h540": [false, true, false, false],
+    "w601-h540": [false, false, false, false]
+  }
+}

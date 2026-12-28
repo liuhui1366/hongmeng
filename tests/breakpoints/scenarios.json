@@ -1,0 +1,17 @@
+{
+  "defaults": {
+    "url": "tests/breakpoints/workshop.html",
+    "selectors": "[data-check]",
+    "waitFor": "#book",
+    "deviceScaleFactor": 1
+  },
+  "concurrency": 2,
+  "scenarios": [
+    { "id": "w599-h539", "viewport": { "width": 599, "height": 539 } },
+    { "id": "w600-h539", "viewport": { "width": 600, "height": 539 } },
+    { "id": "w601-h539", "viewport": { "width": 601, "height": 539 } },
+    { "id": "w599-h540", "viewport": { "width": 599, "height": 540 } },
+    { "id": "w600-h540", "viewport": { "width": 600, "height": 540 } },
+    { "id": "w601-h540", "viewport": { "width": 601, "height": 540 } }
+  ]
+}

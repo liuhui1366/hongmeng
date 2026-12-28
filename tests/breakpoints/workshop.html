@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周末工作坊预约 · 断点复核样例</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #153756; background: #f5f7fa; font: 16px/1.5 "Microsoft YaHei", sans-serif }
+    main { margin: 32px }
+    header, footer, #schedule { display: flex; justify-content: space-between; align-items: center }
+    header { color: #27564f; font-size: 14px; font-weight: 600 }
+    h1 { font-size: 28px; margin: 22px 0 12px }
+    button { cursor: pointer; font: inherit; border: none }
+    #save { background: #dfeeeb; color: #154c49; width: 96px; height: 44px; border-radius: 22px }
+    #save[aria-pressed="true"] { color: white; background: #154c49 }
+    .slot { outline: 1px dashed #528b84 }
+    #schedule { width: 100%; min-width: 536px; padding: 18px; background: white }
+    .time { font: 600 23px/1.4 Consolas, monospace }
+    #notice { line-height: 24px; height: 48px; overflow: hidden; margin: 24px 0 }
+    footer { border-top: 1px solid #d1d9dd; padding-top: 26px }
+    .actions { position: relative }
+    #book { width: 176px; height: 48px; border-radius: 8px; background: #105a55; color: white }
+    #badge { display: none; position: absolute; right: 0; top: 0; height: 48px; width: 56px;
+      color: #722713; background: #ffcc9d; font-size: 13px; border-radius: 0 8px 8px 0 }
+    @media (max-width: 600px) {
+      #save { height: 43px }
+    }
+    @media (max-height: 539px) {
+      #notice { height: 24px }
+    }
+    @media (max-width: 600px) and (max-height: 539px) {
+      #badge { display: grid; place-items: center }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>城市工坊　/　周末活动<button id="save" data-check aria-pressed="false">收藏</button></header>
+    <h1>手作装帧体验课</h1>
+    <div class="slot">
+      <div id="schedule" data-check>
+        <span>周六下午</span><span class="time">14:00 — 15:30</span><span>一楼工作室</span>
+      </div>
+    </div>
+    <div id="notice" data-check>请提前十分钟到场，出示预约记录。<br>材料现场领取，离场前请归还工具。</div>
+    <footer>
+      <span>剩余 6 个名额</span>
+      <div class="actions">
+        <button id="book" data-check>预约</button>
+        <span id="badge">限时</span>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const save = document.querySelector('#save');
+    save.onclick = () => {
+      const selected = save.getAttribute('aria-pressed') !== 'true';
+      save.setAttribute('aria-pressed', String(selected));
+      save.textContent = selected ? '已收藏' : '收藏';
+    };
+    const book = document.querySelector('#book');
+    book.onclick = () => { book.textContent = book.textContent === '预约' ? '已预约' : '预约'; };
+  </script>
+</body>
+</html>
